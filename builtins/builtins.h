@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 21:15:28 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/23 21:17:18 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:57:29 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,5 +15,6 @@
 
 void	pwd(void);
 int		cd(char *path);
+void	echo(char *s, int flagN);
 
 #endif
