@@ -2,7 +2,7 @@
 # define AST_H
 
 # include <stdbool.h>
-# include "Libft/libft.h"
+# include "libft/libft.h"
 
 typedef enum	e_node_type
 {
