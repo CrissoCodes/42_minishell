@@ -24,11 +24,14 @@ void	init_env(t_hashtable env, char **env_import)
 	while (env_import && *env_import)
 	{
 		ptr = ft_strchr(*env_import, '=');
-		name = ft_substr(*env_import, 0, ptr - *env_import);	// can fail
-		value = ft_strdup(ptr + 1);								// can fail
-		set_env_var(name, value, true, env);
-		free(name);
-		free(value);
+		if (ptr) // Is it a MUST?
+		{
+			name = ft_substr(*env_import, 0, ptr - *env_import);	// can fail
+			value = ft_strdup(ptr + 1);								// can fail
+			set_env_var(name, value, true, env);
+			free(name);
+			free(value);
+		}
 		env_import++;
 	}
 }
