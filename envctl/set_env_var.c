@@ -40,7 +40,8 @@ void	set_env_var(char *name, char *value, bool export_env, t_hashtable env)
 	{
 		var = (t_envvar *)ft_calloc(1, sizeof(t_envvar));	// can fail
 		var->name = ft_strdup(name);						// can fail
-		var->value = ft_strdup(value);						// can fail
+		if (value)
+			var->value = ft_strdup(value);					// can fail
 		var->export_env = export_env;
 		var_lst = ft_lstnew(var); 							// can fail
 		ft_lstadd_front(&(env[hash(name)]), var_lst);
