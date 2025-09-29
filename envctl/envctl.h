@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   envctl.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/29 14:23:13 by crirodr2          #+#    #+#             */
+/*   Updated: 2025/09/29 14:23:13 by crirodr2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef	ENVCTL_H
+# define ENVCTL_H
+
+# include <stdbool.h>
+# include "libft.h"
+
+typedef struct s_enviroment_variable
+{
+	char	*name;
+	char	*value;
+	bool	export_env;
+}	t_envvar;
+
+# define HASHSIZE 101
+typedef t_list *t_hashtable[HASHSIZE];
+// Remember to init pointers to Null
+
+unsigned int	hash(char *s);
+void			init_env(t_hashtable env, char **env_import);
+void			set_env_var(char *name, char *value, bool export_env,
+					t_hashtable env);
+t_envvar		*lookup_env_var(char *name, t_hashtable env);
+
+#endif
