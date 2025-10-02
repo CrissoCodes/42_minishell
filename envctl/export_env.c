@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 16:00:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:30:36 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:33:16 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,4 +89,5 @@ char	**export_env(t_hashtable env)
 		i++;
 	}
 	assert(explen == 0); // REMOVE
+	return (export);
 }
