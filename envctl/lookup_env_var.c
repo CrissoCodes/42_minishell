@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 22:27:05 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/29 22:27:05 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:28:06 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ t_envvar	*lookup_env_var(char *name, t_hashtable env)
 	key_list = env[hash(name)];
 	while (key_list)
 	{
-		if (!ft_strncmp(((t_envvar *) (key_list->content))->name,
+		if (!ft_strncmp(((t_envvar *)(key_list->content))->name,
 			name, ft_strlen(name)))
-			return ((t_envvar *) (key_list->content));
+			return ((t_envvar *)(key_list->content));
 		key_list = key_list->next;
 	}
 	return (NULL);

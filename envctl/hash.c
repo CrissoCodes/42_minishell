@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 22:25:52 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/29 22:25:52 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:26:43 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,13 @@
 
 unsigned int	hash(char *s)
 {
-	unsigned hashval;
+	unsigned int	hashval;
 
-	for (hashval = 0; *s != '\0'; s++)
+	hashval = 0;
+	while (*s != '\0')
+	{
 		hashval = *s + 31 * hashval;
-	return hashval % HASHSIZE;
+		s++;
+	}
+	return (hashval % HASHSIZE);
 }

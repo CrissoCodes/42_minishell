@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 16:00:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:19:56 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:30:36 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ char	**export_env(t_hashtable env)
 		{
 			if (((t_envvar *)(node->content))->export_env)
 				export[explen--] = sepjoin(((t_envvar *)(node->content))->name,
-					((t_envvar *)(node->content))->value, '=');	// can fail
+						((t_envvar *)(node->content))->value, '=');	// can fail
 			node = node->next;
 		}
 		i++;

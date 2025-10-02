@@ -6,11 +6,11 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 14:23:13 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:20:42 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:24:20 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	ENVCTL_H
+#ifndef ENVCTL_H
 # define ENVCTL_H
 
 # include <stdbool.h>
@@ -24,7 +24,8 @@ typedef struct s_enviroment_variable
 }	t_envvar;
 
 # define HASHSIZE 101
-typedef t_list *t_hashtable[HASHSIZE];
+
+typedef t_list	*t_hashtable[HASHSIZE];
 // Remember to init pointers to Null
 
 unsigned int	hash(char *s);

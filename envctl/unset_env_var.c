@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:20:40 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 15:48:33 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:29:44 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,13 @@ static t_list	**lookup_env_lst(char *name, t_hashtable env)
 	key_list = env[hash(name)];
 	while (key_list)
 	{
-		if (!ft_strncmp(((t_envvar *) (key_list->content))->name,
+		if (!ft_strncmp(((t_envvar *)(key_list->content))->name,
 			name, ft_strlen(name)))
 			return (&key_list);
 		key_list = key_list->next;
 	}
 	return (NULL);
 }
-
 
 void	unset_env_var(char *name, t_hashtable env)
 {
@@ -40,8 +39,8 @@ void	unset_env_var(char *name, t_hashtable env)
 		return ;
 	node = *pos;
 	*pos = node->next;
-	free(((t_envvar *) (node->content))->name);
-	free(((t_envvar *) (node->content))->value);
-	free(((t_envvar *) (node->content)));
+	free(((t_envvar *)(node->content))->name);
+	free(((t_envvar *)(node->content))->value);
+	free(((t_envvar *)(node->content)));
 	free(node);
 }

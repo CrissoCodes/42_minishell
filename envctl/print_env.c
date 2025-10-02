@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:05:52 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 15:18:55 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:28:47 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ void	print_env(t_hashtable env, bool export_only)
 		while (node)
 		{
 			if (!export_only || ((t_envvar *)(node->content))->export_env)
-				ft_printf("%s=%s\n", ((t_envvar *)(node->content))->name, ((t_envvar *)(node->content))->value);
+				ft_printf("%s=%s\n", ((t_envvar *)(node->content))->name,
+					((t_envvar *)(node->content))->value);
 			node = node->next;
 		}
 		i++;
