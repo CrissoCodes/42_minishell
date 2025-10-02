@@ -6,13 +6,27 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:26:14 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/29 23:26:14 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/02 15:59:29 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envctl.h"
 #include "libft.h"
 #include <stdlib.h>
+
+static void	increase_shlvl(t_hashtable env)
+{
+	t_envvar	*shlvl;
+	char		*curr_lvl;
+
+	shlvl = lookup_env_var("SHLVL", env);
+	if (shlvl)
+		curr_lvl = ft_itoa(ft_atoi(shlvl->value) + 1);	// can fail
+	else
+		curr_lvl = ft_itoa(1);							// can fail
+	set_env_var("SHLVL", curr_lvl, true, env);
+	free(curr_lvl);
+}
 
 void	init_env(t_hashtable env, char **env_import)
 {
@@ -34,4 +48,5 @@ void	init_env(t_hashtable env, char **env_import)
 		}
 		env_import++;
 	}
+	increase_shlvl(env);
 }
