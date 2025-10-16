@@ -6,14 +6,15 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/25 19:23:48 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/25 19:23:49 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/16 20:33:55 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include "envctl/envctl.h"
 #include <unistd.h>
 
-void	print_env(const char **env)
+void	env_cmd(const char **env)
 {
 	size_t	i;
 

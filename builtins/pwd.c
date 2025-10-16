@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 20:19:18 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/09/23 20:44:44 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/16 20:35:45 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-void	pwd(void)
+void	pwd_cmd(void)
 {
 	char	*wd;
 
