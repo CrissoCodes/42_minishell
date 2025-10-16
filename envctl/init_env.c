@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:26:14 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 15:59:29 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/16 20:25:59 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,11 @@ void	init_env(t_hashtable env, char **env_import)
 		env_import++;
 	}
 	increase_shlvl(env);
+}
+
+void	init_env_with_environ(t_hashtable env)
+{
+	extern char **environ;
+
+	init_env(env, environ);
 }

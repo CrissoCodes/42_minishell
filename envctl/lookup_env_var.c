@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 22:27:05 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:28:06 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/16 20:23:40 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,14 @@ t_envvar	*lookup_env_var(char *name, t_hashtable env)
 		key_list = key_list->next;
 	}
 	return (NULL);
+}
+
+char	*lookup_env_var_value(char *name, t_hashtable env)
+{
+	t_envvar	*envvar;
+
+	envvar = lookup_env_var(name, env);
+	if (!envvar)
+		return (NULL);
+	return (envvar->value);
 }
