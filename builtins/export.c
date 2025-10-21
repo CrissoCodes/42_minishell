@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 20:37:06 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/16 21:03:56 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/21 14:14:50 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,27 @@ Use:
 
 void	export_cmd(char *argument, t_hashtable env)
 {
-	set_env_var(var_name, var_value, true, env);
+	char	*ptr;
+	char	*name;
+	char	*value;
+
+	if (!argument)
+	{
+		print_env(env, true);
+		return ;
+	}
+	ptr = ft_strchr(argument, '=');
+	if (ptr)
+	{
+		name = ft_substr(argument, 0, ptr - argument);			// can fail
+		value = ft_strdup(ptr + 1);								// can fail
+	}
+	else
+	{
+		name = ft_strdup(argument);								// can fail
+		value = NULL;
+	}
+	set_env_var(name, value, true, env);
+	free(name);
+	free(value);
 }
