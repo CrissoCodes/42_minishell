@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 20:37:06 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/16 21:03:56 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/21 14:14:50 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ void	export_cmd(char *argument, t_hashtable env)
 	if (!argument)
 	{
 		// print the fucking env ALPHABETICALLY
+		print_env(env, true, true);
 		return ;
 	}
 	ptr = ft_strchr(argument, '=');
