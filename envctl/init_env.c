@@ -48,6 +48,7 @@ void	init_env(t_hashtable env, char **env_import)
 		}
 		env_import++;
 	}
+	unset_env_var("_", env);		// I mustn't import the "_" special variable
 	increase_shlvl(env);
 }
 

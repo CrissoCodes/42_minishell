@@ -15,12 +15,38 @@ Use:
 	NAME=VALUE : set_env_var(NAME, VALUE, Null, env)
 	export NAME=VALUE : set_env_var(NAME, VALUE, True, env)
 	export NAME : set_env_var(NAME, Null, True, env)
+	@param
 */
 
 #include "envctl/envctl.h"
 #include <stdbool.h>
 
+/*
+*	@param <argument> Either a NULL pointer or a "NAME" or "NAME=VALUE" string
+*/
 void	export_cmd(char *argument, t_hashtable env)
 {
-	set_env_var(var_name, var_value, true, env);
+	char	*ptr;
+	char	*name;
+	char	*value;
+
+	if (!argument)
+	{
+		// print the fucking env ALPHABETICALLY
+		return ;
+	}
+	ptr = ft_strchr(argument, '=');
+	if (ptr)
+	{
+		name = ft_substr(argument, 0, ptr - argument);		// can fail
+		value = ft_strdup(ptr + 1);							// can fail
+	}
+	else
+	{
+		name = ft_strdup(argument);							// can fail
+		value = NULL;
+	}
+	set_env_var(name, value, true, env);
+	free(name);
+	free(value);
 }

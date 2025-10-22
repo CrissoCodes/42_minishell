@@ -14,7 +14,7 @@
 #include <stdlib.h>
 
 /*
-Use:
+Uses:
 	NAME=VALUE : set_env_var(NAME, VALUE, Null, env)
 	export NAME=VALUE : set_env_var(NAME, VALUE, True, env)
 	export NAME : set_env_var(NAME, Null, True, env)

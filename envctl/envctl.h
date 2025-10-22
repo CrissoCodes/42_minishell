@@ -36,7 +36,7 @@ void			set_env_var(char *name, char *value, bool export_env,
 t_envvar		*lookup_env_var(char *name, t_hashtable env);
 char			*lookup_env_var_value(char *name, t_hashtable env);
 void			unset_env_var(char *name, t_hashtable env);
-void			print_env(t_hashtable env, bool export_only);
+void			print_env(t_hashtable env, bool export_only, bool sorted);
 char			**export_env(t_hashtable env);
 void			clear_env(t_hashtable env);
 
