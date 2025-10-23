@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 20:37:06 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/21 14:14:50 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/23 18:13:00 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ Use:
 
 #include "envctl/envctl.h"
 #include <stdbool.h>
+#include <stdlib.h>
 
 /*
 *	@param <argument> Either a NULL pointer or a "NAME" or "NAME=VALUE" string
