@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:05:52 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:28:47 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:51:42 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,20 @@ static void	print_envar_list(t_list	*list, bool export_only)
 	}
 }
 
-static t_list	*sort_env(t_hashtable env) // This doesn't work :(
+static void	do_nothing(void *a)
+{
+	a = NULL;
+}
+
+static t_list	*sort_env(t_hashtable env)
 {
 	size_t	i;
 	t_list	*hash_lst;
 	t_list	*res_lst;
-	t_list	*res_lst_node;
+	t_list	**res_lst_node;
 	t_list	*new_node;
 
-	res_lst =NULL;
+	res_lst = NULL;
 	i = 0;
 	while (i < HASHSIZE)
 	{
@@ -41,11 +46,12 @@ static t_list	*sort_env(t_hashtable env) // This doesn't work :(
 			new_node = ft_lstnew(hash_lst->content);
 			//if (!new_node)
 				// PANIC
-			res_lst_node = res_lst;
-			ft_printf("%s\n", "AAAAAAAAAAA");		// REMOVE
-			while (res_lst_node && ft_strncmp(res_lst_node->content, new_node->content, -1) < 0)
-				res_lst_node = res_lst_node->next;
-			ft_lstadd_front(&res_lst_node, new_node);
+			res_lst_node = &res_lst;
+			while (*res_lst_node
+				&& ft_strncmp(((t_envvar *)((*res_lst_node)->content))->name,
+					((t_envvar *)(new_node->content))->name , -1) < 0)
+				res_lst_node = &((*res_lst_node)->next);
+			ft_lstadd_front(res_lst_node, new_node);
 			hash_lst = hash_lst->next;
 		}
 		i++;
@@ -60,9 +66,9 @@ void	print_env(t_hashtable env, bool export_only, bool sorted)
 
 	if (sorted)
 	{
-		sorted_lst = sort_env(env);
+		sorted_lst = sort_env(env); // Does not work
 		print_envar_list(sorted_lst, export_only);
-		ft_lstclear(&sorted_lst, (void (*)(void *)) NULL);
+		ft_lstclear(&sorted_lst, do_nothing);
 	}
 	else
 	{
