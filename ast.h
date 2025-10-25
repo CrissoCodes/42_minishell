@@ -13,6 +13,14 @@ typedef enum	e_node_type
 	PARENTHESES,
 	ASSIGNMENT
 }	t_node_type;
+/* Cris comenta:
+Dudas con respecto a la utilidad de un nodo PARENTHESES.
+Creo que el manejo de una subshell se sale de lo que nos pide el subject.
+Si los parentesis en el input sólo sirven para determinar prioridad de ejecución
+(como parece indicar el subject), y no tienen importancia "semantica", este tipo
+de nodo es redundante con la propia estructura del arbol. Tampoco es que estorbe
+para la ejecución de todos modos.
+*/
 
 typedef enum	e_redir_type
 {
@@ -29,6 +37,10 @@ typedef struct	s_command
 	char	**arguments;
 	t_list	*redirs; // lista de t_redir or t_heredoc
 }	t_command;
+/* Cris comenta:
+Si utilizamos t_redir y t_heredoc indistintamente como contenido en la t_list
+*redirs, no tengo manera de saber que tipo de dato estoy recibiendo.
+*/
 
 typedef struct	s_heredoc
 {
