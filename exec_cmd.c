@@ -154,9 +154,9 @@ int	execute_command(t_command *cmd_info, t_hashtable env)
 			if (env_arr)
 				exit_status = execve(cmd_path, cmd_info->arguments, env_arr);
 			perror("Error executing the command");
+			free_arr(&env_arr);
 		}
 		free(cmd_path);
-		free_arr(&env_arr);
 		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
 		clear_env(env);
 		exit(exit_status);
