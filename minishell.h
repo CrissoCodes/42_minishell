@@ -1,0 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/26 03:11:43 by crirodr2          #+#    #+#             */
+/*   Updated: 2025/10/26 03:11:43 by crirodr2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef	MINISHELL_H
+# define MINISHELL_H
+# include "envctl/envctl.h"
+# include "ast.h"
+
+int	execute_command(t_command *cmd_info, t_hashtable env);
+
+#endif
