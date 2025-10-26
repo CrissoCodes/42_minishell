@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:05:52 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/24 18:51:42 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/26 21:19:29 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ static void	print_envar_list(t_list	*list, bool export_only)
 
 static void	do_nothing(void *a)
 {
-	a = a;
+	void	*b;
+	b = a;
 }
 
 static t_list	*sort_env(t_hashtable env)

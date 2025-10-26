@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/25 18:37:04 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/26 20:02:22 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,8 @@ static int	set_redirections(t_list *redirs)
 int	execute_command(t_command *cmd_info, t_hashtable env)
 {
 // Asumes cmd is not a builtin
+// TODO Refactorizar para que el arg sea un nodo del arbol
+// TODO Expamdir los comandos
 	pid_t	cpid;
 	int		wstatus;
 	char	*cmd_path;
@@ -152,8 +154,9 @@ int	execute_command(t_command *cmd_info, t_hashtable env)
 		{
 			env_arr = export_env(env);
 			if (env_arr)
-				exit_status = execve(cmd_path, cmd_info->arguments, env_arr);
+				execve(cmd_path, cmd_info->arguments, env_arr);
 			perror("Error executing the command");
+			exit_status = -1;
 			free_arr(&env_arr);
 		}
 		free(cmd_path);
