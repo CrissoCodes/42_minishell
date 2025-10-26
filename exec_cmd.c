@@ -1,0 +1,105 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec_cmd.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
+/*   Updated: 2025/10/25 18:37:04 by crirodr2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ast.h"
+#include "envctl/envctl.h"
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+/*
+	Steps if t_ast_node->t_node_type==COMMAND:
+		(Pipe  should be set)
+		Expand variables???
+		Set redirections
+
+*/
+
+// Either do this after fork or remember to fix stdin and stdout afterwards
+static int	set_redirections(t_list *redirs)
+{
+// Asumes no heredocs
+	int	tmp_fd;
+	int	err;
+
+	while (redirs)
+	{
+		if (((t_redir *)(redirs->content))->type == REDIR_IN)
+		{
+			tmp_fd = open(((t_redir *)(redirs->content))->file, O_RDONLY);
+			err = tmp_fd < 0 || dup2(tmp_fd, STDIN_FILENO) == -1;
+		}
+		else if (((t_redir *)(redirs->content))->type == REDIR_OUT)
+		{
+			tmp_fd = open(((t_redir *)(redirs->content))->file,
+					(O_CREAT | O_WRONLY | O_TRUNC),
+					(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
+			err = tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1;
+		}
+		else if (((t_redir *)(redirs->content))->type == APPEND)
+		{
+			tmp_fd = open(((t_redir *)(redirs->content))->file,
+					(O_CREAT | O_WRONLY | O_APPEND),
+					(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
+			err = tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1;
+		}
+		if (err)
+		{
+			perror("Redirection error");
+			return (1);
+		}
+		redirs = redirs->next;
+	}
+	return (0);
+}
+
+int	execute_command(t_command *cmd_info, t_hashtable env)
+{
+// Asumes cmd is not a builtin
+	pid_t	cpid;
+	int		wstatus;
+	char	*cmd_path;
+	char	*env_arr;
+	int		exit_status;
+
+	cpid = fork();
+	if (cpid == -1)
+	{
+		perror("Error forking");
+		exit(1);
+	}
+	if (cpid == 0)
+	{
+		set_redirections(cmd_info->redirs);
+		cmd_path = find_cmd_path((cmd_info->arguments)[0]);
+		if (!cmd_path)
+		{
+			ft_putstr_fd("Error: command not found: ", 2);
+			ft_putendl_fd((cmd_info->arguments)[0], 2);
+			exit_status = 127;
+		}
+		else
+		{
+			env_arr = export_env(env);
+			if (env_arr)
+				exit_status = execve(cmd_path, cmd_info->arguments, env_arr);
+			perror("Error executing the command");
+		}
+		free(cmd_path);
+		// free_arr(env_arr);
+		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
+		clear_env(env);
+		exit(exit_status);
+	}
+	wait(&wstatus);
+	return (WEXITSTATUS(wstatus));
+}

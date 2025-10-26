@@ -73,5 +73,9 @@ typedef struct s_ast_node
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
 }	t_ast_node;
+/* Cris comenta:
+A lo mejor podríamos añadir un puntero al parent_node. Por la flexibilidad que
+aporta, sobretodo para liberarlo a la hora de evitar leaks.
+*/
 
 #endif
