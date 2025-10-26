@@ -25,7 +25,7 @@ static void	print_envar_list(t_list	*list, bool export_only)
 
 static void	do_nothing(void *a)
 {
-	a = NULL;
+	a = a;
 }
 
 static t_list	*sort_env(t_hashtable env)
