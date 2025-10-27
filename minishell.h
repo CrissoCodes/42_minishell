@@ -16,5 +16,7 @@
 # include "ast.h"
 
 int	execute_command(t_command *cmd_info, t_hashtable env);
+int	tree_interpreter(t_ast_node *node, t_hashtable env);
+int	do_pipe(t_ast_node *node, t_hashtable env);
 
 #endif
