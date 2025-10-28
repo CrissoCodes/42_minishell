@@ -27,6 +27,7 @@ static void	do_nothing(void *a)
 {
 	void	*b;
 	b = a;
+	a = b;
 }
 
 static t_list	*sort_env(t_hashtable env)

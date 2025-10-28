@@ -124,7 +124,7 @@ static int	set_redirections(t_list *redirs)
 	// Maybe I should also close stuff
 }
 
-int	execute_command(t_command *cmd_info, t_hashtable env)
+int	execute_command_2(t_command *cmd_info, t_hashtable env)
 {
 // Asumes cmd is not a builtin
 // TODO Refactorizar para que el arg sea un nodo del arbol
@@ -167,4 +167,10 @@ int	execute_command(t_command *cmd_info, t_hashtable env)
 	}
 	wait(&wstatus);
 	return (WEXITSTATUS(wstatus));
+}
+
+int	execute_command(t_ast_node *cmd_node, t_hashtable env)
+{
+	// Clean this mess
+	return (execute_command_2(((t_command *)(cmd_node->data)), env));
 }

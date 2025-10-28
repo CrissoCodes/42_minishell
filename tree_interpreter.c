@@ -16,6 +16,7 @@
 
 int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
+	//ft_putchar_fd(node->type+'0', 2); // REMOVE
 	if (node->type == COMMAND)
 		return (execute_command(node, env));
 	else if (node->type == PIPE)
