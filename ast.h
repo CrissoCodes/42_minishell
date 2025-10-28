@@ -3,15 +3,18 @@
 
 # include <stdbool.h>
 # include "libft/libft.h"
+#include "tokens.h"
+# define SUCCESS true
+# define FAILED false
 
 typedef enum	e_node_type
 {
-	COMMAND,
-	PIPE,
-	AND,
-	OR,
-	PARENTHESES,
-	ASSIGNMENT
+	AST_SIMPLE_CMD,
+	AST_PIPE,
+	AST_AND,
+	AST_OR,
+	AST_PARENTHESES,
+	AST_ASSIGNMENT
 }	t_node_type;
 /* Cris comenta:
 Dudas con respecto a la utilidad de un nodo PARENTHESES.
@@ -22,12 +25,12 @@ de nodo es redundante con la propia estructura del arbol. Tampoco es que estorbe
 para la ejecución de todos modos.
 */
 
-typedef enum	e_redir_type
-{
-	REDIR_IN,
-	REDIR_OUT,
-	APPEND,
-}	t_redir_type;
+// typedef enum	e_redir_type
+// {
+// 	REDIR_IN,
+// 	REDIR_OUT,
+// 	APPEND,
+// }	t_redir_type;
 
 
 // Despues de algunas conversasiones con Chatgpt, me dijo que es mejor que todas las redirecciones esten pegadas al comando
@@ -52,8 +55,9 @@ typedef struct	s_heredoc
 
 typedef struct s_redir
 {
-	t_redir_type	type;
-	char		*file;
+	t_token_type	type;
+	int				fd;
+	char			*file;
 }	t_redir;
 
 typedef struct s_assignment
@@ -69,7 +73,7 @@ typedef struct s_assignment
 typedef struct s_ast_node
 {
 	t_node_type			type;
-	void				*data;
+	t_command			*data;
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
 }	t_ast_node;
@@ -77,5 +81,23 @@ typedef struct s_ast_node
 A lo mejor podríamos añadir un puntero al parent_node. Por la flexibilidad que
 aporta, sobretodo para liberarlo a la hora de evitar leaks.
 */
+
+// A recursive descent parser is a top-down parser that processes input based on a set of recursive functions,
+// where each function corresponds to a grammar rule. It parses the input from left to right, constructing a parse tree
+// by matching the grammar's production rules.
+
+t_ast_node	*make_ast(t_token **tokens);
+//void	parse_handle_error(t_ast_node **ast);
+//void	destroy_ast(t_ast_node **ast);
+t_ast_node *parse_simple_cmd(t_token ***tokens, bool *status);
+t_ast_node *parse_cmd(t_token ***tokens, bool *status);
+t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status);
+t_ast_node *parse_pipeline(t_token ***tokens, bool *status);
+//t_ast_node *parse_subshell(t_token **tokens, bool *status);
+t_ast_node *make_astnode(t_node_type type, t_token ***tokens, bool *status);
+void		add_redir(t_list **redirs, t_token ***tokens);
+t_redir	*make_new_redir(t_token ***tokens);
+void		print_tree(t_ast_node *root, int level);
+//void	destroy_ast(t_ast_node	*root);
 
 #endif

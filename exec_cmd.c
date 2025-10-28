@@ -6,11 +6,12 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/26 20:02:22 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:31:58 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ast.h"
+#include "tokens.h"
 #include "envctl/envctl.h"
 #include <fcntl.h>
 #include <unistd.h>
@@ -94,19 +95,19 @@ static int	set_redirections(t_list *redirs)
 
 	while (redirs)
 	{
-		if (((t_redir *)(redirs->content))->type == REDIR_IN)
+		if (((t_redir *)(redirs->content))->type == TOKEN_REDIR_IN)
 		{
 			tmp_fd = open(((t_redir *)(redirs->content))->file, O_RDONLY);
 			err = tmp_fd < 0 || dup2(tmp_fd, STDIN_FILENO) == -1;
 		}
-		else if (((t_redir *)(redirs->content))->type == REDIR_OUT)
+		else if (((t_redir *)(redirs->content))->type == TOKEN_REDIR_OUT)
 		{
 			tmp_fd = open(((t_redir *)(redirs->content))->file,
 					(O_CREAT | O_WRONLY | O_TRUNC),
 					(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
 			err = tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1;
 		}
-		else if (((t_redir *)(redirs->content))->type == APPEND)
+		else if (((t_redir *)(redirs->content))->type == TOKEN_APPEND)
 		{
 			tmp_fd = open(((t_redir *)(redirs->content))->file,
 					(O_CREAT | O_WRONLY | O_APPEND),
