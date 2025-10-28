@@ -1,4 +1,4 @@
-#include "ast.h"
+#include "parsing/ast.h"
 #include <unistd.h>
 #include <stdio.h>
 
@@ -36,7 +36,7 @@ void print_tree( t_ast_node *root, int level )
      padding ( '\t', level );
     while (root->data->arguments[i] != NULL)
     {
-		 
+
 		  printf("%s ", root->data->arguments[i]);
       ++i;
     }
@@ -54,7 +54,7 @@ void print_tree( t_ast_node *root, int level )
 // 	{
 // 		if (node->data != NULL)
 // 		{
-// 			(t_command *)(node->data)->arguments 
+// 			(t_command *)(node->data)->arguments
 // 		}
 // 	}
 // 	if (node->right != NULL)

@@ -6,12 +6,12 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:42:07 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/27 20:42:07 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:57:58 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
-#include "ast.h"
+#include "execution/execution.h"
+#include "parsing/ast.h"
 #include <unistd.h>
 #include <stdio.h>
 

@@ -6,12 +6,12 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/28 19:31:58 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ast.h"
-#include "tokens.h"
+#include "parsing/ast.h"
+#include "parsing/tokens.h"
 #include "envctl/envctl.h"
 #include <fcntl.h>
 #include <unistd.h>

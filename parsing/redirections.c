@@ -1,5 +1,5 @@
-#include "ast.h"
-#include "tokens.h"
+#include "parsing/ast.h"
+#include "parsing/tokens.h"
 #include <stdlib.h>
 #include "libft/libft.h"
 

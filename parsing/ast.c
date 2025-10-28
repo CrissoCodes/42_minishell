@@ -1,4 +1,4 @@
-#include "ast.h"
+#include "parsing/ast.h"
 #include "tokens.h"
 #include <stdlib.h>
 
@@ -29,6 +29,7 @@ t_command	*make_command(t_token ***tokens, bool	*status)
 		++(*tokens);
 	}
 	cmd->arguments[i] = NULL;
+	status = NULL; // REMOVE
 	return(cmd);
 }
 
@@ -43,6 +44,7 @@ t_ast_node	*make_astnode(t_node_type type, t_token ***tokens, bool *status)
 	new->data = NULL;
 	new->left = NULL;
 	new->right = NULL;
+	status = NULL; // REMOVE
 	return(new);
 }
 
@@ -96,8 +98,8 @@ t_ast_node	*parse_pipeline(t_token ***tokens, bool *status)
 		left_node = root;
 		root = make_astnode(AST_PIPE, tokens, status);
 		root->left =left_node;
-		root->right = parse_cmd(tokens, status); 
-	}		
+		root->right = parse_cmd(tokens, status);
+	}
 	return(root);
 }
 
@@ -126,7 +128,7 @@ t_ast_node	*make_ast(t_token **tokens)
 {
 	t_ast_node *root;
 	bool		status;
-	
+
 	status = SUCCESS;
 	root = parse_compoud_cmd(&tokens, &status);
 

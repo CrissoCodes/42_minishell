@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell.h                                        :+:      :+:    :+:   */
+/*   execution/execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	MINISHELL_H
-# define MINISHELL_H
+#ifndef	EXECUTION_H
+# define EXECUTION_H
 # include "envctl/envctl.h"
-# include "ast.h"
+# include "parsing/ast.h"
 
 int	execute_command(t_ast_node *cmd_node, t_hashtable env);
 int	tree_interpreter(t_ast_node *node, t_hashtable env);

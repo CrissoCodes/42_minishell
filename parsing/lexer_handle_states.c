@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_handle_states.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:57:53 by karlarod          #+#    #+#             */
-/*   Updated: 2025/10/15 13:23:52 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokens.h"
+#include "parsing/tokens.h"
 #include "libft/libft.h"
 #include <stdlib.h>
 
@@ -133,5 +133,5 @@ void	lexer_word_state(t_arg_lexer *lexer)
 			lexer_dquote_state(lexer);
 		++lexer->pos;
 	}
-	
+
 }
