@@ -105,30 +105,21 @@ t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status)
 {
 	t_ast_node *left_node;
 	t_ast_node *root;
-	bool		compund;
 
-	compund = false;
 	if (tokens[0][0] == NULL)
 		return (NULL);
-	left_node = parse_pipeline(tokens, status);
-	while(tokens[0][0] != NULL )
+	root = parse_pipeline(tokens, status);
+	while(tokens[0][0] != NULL && (tokens[0][0]->type == TOKEN_AND_IF || tokens[0][0]->type == TOKEN_OR_IF))
 	{
+		left_node = root;
 		if ( tokens[0][0]->type == TOKEN_AND_IF )
 			root = make_astnode(AST_AND, tokens, status);
 		else if (tokens[0][0]->type == TOKEN_OR_IF)
 			root = make_astnode(AST_OR, tokens, status);
-		else
-		{
-			compund = false;
-			break;
-		}
-		compund = true;
 		root->left = left_node;
-		root->right = parse_compoud_cmd(tokens, status);
+		root->right = parse_cmd(tokens, status);
 	}
-	if (compund == true)
-		return(root);
-	return (left_node);
+	return (root);
 }
 
 t_ast_node	*make_ast(t_token **tokens)

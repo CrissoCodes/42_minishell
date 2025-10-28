@@ -157,12 +157,7 @@ int	execute_command_2(t_command *cmd_info, t_hashtable env)
 		{
 			env_arr = export_env(env);
 			if (env_arr)
-			{
-				// ft_printf("path %s\n", cmd_path);
-				// while()
-				// ft_printf(" %s ")
 				execve(cmd_path, cmd_info->arguments, env_arr);
-			}
 			perror("Error executing the command");
 			exit_status = -1;
 			free_arr(&env_arr);

@@ -102,14 +102,14 @@ void redirecitions()
 // ls | grep foo && echo found || echo not found
 void compound_command()
 {
-  char        *line= "ls -l | grep uu || echo no";//funcion
-//    char        *line ="ls -l | grep uu && echo line && echo found || echo no";// falla yo tengo que corregir el arbol
-//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona pero debo corregir arbol
+//  char        *line= "ls -l | grep uu || echo no";//funcion
+   char        *line ="ls -l | grep uu && echo line && echo found || echo no";// funciona
+//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona 
 //    char    *line = "echo hello";//funciona
 
 //   char    *line = "echo hola > errors.log"; //falla se queda como esperando
 
- // char        *line = "ls -l | grep tests | wc -l";//falla se queda como esperando, tal vez falte cerrar un file descriptor, pero no he revisado
+// char        *line = "ls -l | grep tests | wc -l";//falla se queda como esperando, tal vez falte cerrar un file descriptor, pero no he revisado
  //   char    *line = "echo cmd1 && echo cmd2 | echo";// funciona
 
     t_token **tokens;
