@@ -121,6 +121,7 @@ static int	set_redirections(t_list *redirs)
 		redirs = redirs->next;
 	}
 	return (0);
+	// Maybe I should also close stuff
 }
 
 int	execute_command(t_command *cmd_info, t_hashtable env)
