@@ -1,0 +1,37 @@
+
+
+delimiter = WORD;
+
+io_file = '<' , WORD
+		|   '>', WORD 
+		| '>>', WORD;
+
+io_redirection = [fd] io_file
+				| [fd] io_here;
+
+redirect_list = io_redirection | io_redirection, redirect_list;
+
+io_here = '<<' delimiter; 
+
+assignment = NAME, '=', WORD;
+
+NAME =  ('_' | letter), {letter | digit | '_'};
+
+simple_cmd = {io_redirection}, {assignment}, WORD, {WORD}, {io_redirection};
+
+compound_command = pipeline 
+				| pipeline, '&&', compound_command
+	| 			pipeline, '||', compound_command;
+
+cmd = simple_cmd | subshell;
+
+pipeline = cmd
+		| cmd ,'|', pipeline;
+
+
+subshell = '(', compound_command, ')';
+
+
+digit = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' ;
+
+letter = 'a' | 'b' | 'c' | ... | 'z' | 'A' | 'B' | ... | 'Z' ;
