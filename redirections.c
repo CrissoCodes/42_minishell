@@ -3,42 +3,35 @@
 #include <stdlib.h>
 #include "libft/libft.h"
 
-
-t_redir		*make_new_redir(t_token ***tokens)
+bool is_redir(t_token_type type)
 {
-	t_redir	*new;
-
-	new = malloc(sizeof(t_redir));
-	if (new != NULL)
-	{
-		new->type = tokens[0][0]->type;
-		new->fd = tokens[0][0]->fd;
-		++(tokens);
-		if (tokens[0][0] == TOKEN_WORD)
-		{
-			new->file = tokens[0][0]->value;
-			++(*tokens);
-		}
-		else
-			new->file = NULL;
-	}
-	return (new);
+	return (type == TOKEN_REDIR_IN ||
+			type == TOKEN_REDIR_OUT ||
+			type == TOKEN_APPEND ||
+			type == TOKEN_HERE_DOC);
 }
 
-void	add_redir(t_list **redirs, t_token ***tokens)
+void	add_redir(t_list **redirs, t_token ***tokens, bool *status)
 {
-	t_redir	*element;
-	t_list	*new;
+	t_redir	*new_reddir;
+	t_list	*new_node;
 
 	if(tokens[0][0] == NULL)
 		return ;
-	while (tokens[0][0]->type == TOKEN_REDIR_IN
-	|| tokens[0][0]->type == TOKEN_REDIR_OUT
-	|| tokens[0][0]->type == TOKEN_APPEND
-	|| tokens[0][0]->type == TOKEN_HERE_DOC)
+	new_reddir = malloc(sizeof(t_redir));
+	if (new_reddir != NULL)
 	{
-		element = make_new_redir(tokens);
-		new = ft_lstnew(element);
-		ft_lstadd_back(redirs, new);
+		new_reddir->type = tokens[0][0]->type;
+		new_reddir->fd = tokens[0][0]->fd;
+		++(*tokens);
+		if (tokens[0][0] != NULL && tokens[0][0]->type == TOKEN_WORD)
+		{
+			new_reddir->file = tokens[0][0]->value;
+			++(*tokens);
+		}
+		else//probablemante deberia regresar un error
+			new_reddir->file = NULL;
 	}
+	new_node = ft_lstnew(new_reddir);
+	ft_lstadd_back(redirs, new_node);
 }

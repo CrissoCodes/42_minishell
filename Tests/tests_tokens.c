@@ -102,27 +102,30 @@ void redirecitions()
 // ls | grep foo && echo found || echo not found
 void compound_command()
 {
-//  char        *line= "ls -l | grep uu || echo no";//funcion
-   char        *line ="ls -l | grep uu && echo line && echo found || echo no";// funciona
-//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona 
+    char        *line= "ls -l | grep uu || echo no";//funcion
+    // char        *line = "ls -l";
+    // char        *line ="ls -l | grep uu && echo line && echo found || echo no";// falla no imprime nada deberia escirbir no
+//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona
 //    char    *line = "echo hello";//funciona
 
 //   char    *line = "echo hola > errors.log"; //falla se queda como esperando
 
-// char        *line = "ls -l | grep tests | wc -l";//falla se queda como esperando, tal vez falte cerrar un file descriptor, pero no he revisado
+//  char        *line = "ls -l | grep tests | wc -l";//falla se queda como esperando
  //   char    *line = "echo cmd1 && echo cmd2 | echo";// funciona
 
-    t_token **tokens;
-    t_ast_node  *root;
-    t_hashtable env;
+    t_token **tokens = NULL;
+    t_ast_node  *root = NULL;
+    // t_hashtable env;
 
     tokens = tokenize_line(line);
    // print_tokens(tokens);
     root = make_ast(tokens);
-    print_tree(root, 0);
-    init_env_with_environ(env);
-    tree_interpreter(root, env);
+    // print_tree(root, 0);
+    // init_env_with_environ(env);
+    // tree_interpreter(root, env);
     lexer_destroy_tokens(tokens);
+    destroy_ast(root);
+
 
 
     // tokens = tokenize_line(line_2);

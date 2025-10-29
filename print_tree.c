@@ -1,6 +1,7 @@
 #include "ast.h"
 #include <unistd.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 void padding ( char ch, int n )
 {
@@ -34,31 +35,50 @@ void print_tree( t_ast_node *root, int level )
 	if (root->type == AST_SIMPLE_CMD)
 	{
      padding ( '\t', level );
-    while (root->data->arguments[i] != NULL)
+    while (((t_command *)root->data)->arguments[i] != NULL)
     {
 		 
-		  printf("%s ", root->data->arguments[i]);
+		  ft_printf("%s ", ((t_command *)root->data)->arguments[i]);
       ++i;
     }
-    printf("\n");
+    ft_printf("\n");
   }
     print_tree( root->left, level + 1 );
   }
 }
+t_ast_node  *search_root(t_ast_node *node)
+{
+  while (node->root != NULL)
+    node = node->root;
+  return (node);
+}
+void ft_free(void *content)
+{
+  free(content);
+}
 
-// void	destroy_ast(t_ast_node *node)
-// {
-// 	if (node == NULL)
-// 		return;
-// 	if (node->type == AST_SIMPLE_CMD)
-// 	{
-// 		if (node->data != NULL)
-// 		{
-// 			(t_command *)(node->data)->arguments 
-// 		}
-// 	}
-// 	if (node->right != NULL)
-// 	{
-// 		IF (nod)
-// 	}
-// }
+void	destroy_ast(t_ast_node *node)
+{
+  if (node == NULL)
+    return;
+  if (node->left != NULL)
+    destroy_ast(node->left);
+  if (node->right != NULL)
+    destroy_ast(node->right);
+  if (node->type == AST_SIMPLE_CMD)
+  {
+    if (((t_command *)node->data)->assignments != NULL)
+      ft_lstclear(&((t_command *)node->data)->assignments, &ft_free);
+    if(((t_command *)node->data)->arguments != NULL)
+      free(((t_command *)node->data)->arguments);
+    if (((t_command *)node->data)->redirs != NULL)
+      ft_lstclear(&((t_command *)node->data)->redirs, &ft_free);
+    free(node->data);  
+  }
+  if (node->type == AST_ASSIGNMENT)
+  {
+    if (((t_list *)node->data) != NULL)
+      ft_lstclear((t_list **)&node->data, &ft_free);    
+  }
+  free(node);
+}

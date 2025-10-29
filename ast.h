@@ -29,7 +29,9 @@ typedef enum	e_node_type
 // en una lista para luego solo recorrer la lista y aplicar las redirecciones antes de hacer excve al comando
 typedef struct	s_command
 {
+	t_list	*assignments;
 	char	**arguments;
+	int		n_args;
 	t_list	*redirs; // lista de t_redir or t_heredoc
 }	t_command;
 
@@ -61,9 +63,10 @@ typedef struct s_assignment
 typedef struct s_ast_node
 {
 	t_node_type			type;
-	t_command			*data;
+	void				*data;// tal vez seria mejor que todos fueran t_command y solo poner NULL en args cuando no hay comando
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
+	struct s_ast_node	*root;
 }	t_ast_node;
 
 // A recursive descent parser is a top-down parser that processes input based on a set of recursive functions,
@@ -79,9 +82,11 @@ t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status);
 t_ast_node *parse_pipeline(t_token ***tokens, bool *status);
 //t_ast_node *parse_subshell(t_token **tokens, bool *status);
 t_ast_node *make_astnode(t_node_type type, t_token ***tokens, bool *status);
-void		add_redir(t_list **redirs, t_token ***tokens);
-t_redir	*make_new_redir(t_token ***tokens);
+bool is_redir(t_token_type type);
+void		add_redir(t_list **redirs, t_token ***tokens, bool *status);
+bool	is_assignment(char	*str);
+void	add_assignment(t_list **assignment, t_token ***tokens, bool *status);
 void		print_tree(t_ast_node *root, int level);
-//void	destroy_ast(t_ast_node	*root);
+void	destroy_ast(t_ast_node	*root);
 
 #endif

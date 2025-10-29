@@ -13,7 +13,7 @@ CPPFLAGS := -I ../ -I $(LIBFT_DIR) -I $(ENVCTL_DIR) -I $(BUILTINS_DIR)
 
 # --- Sources ---
 SRC_L := ../tokens.c ../lexer_handle_states.c ../ast.c ../do_pipe.c ../exec_cmd.c ../print_tree.c \
-	../redirections.c ../tree_interpreter.c tests_tokens.c
+	../redirections.c ../tree_interpreter.c tests_tokens.c ../assignments.c
 SRC_ENV := $(wildcard $(ENVCTL_DIR)/*.c)
 SRC_BUILTINS := $(wildcard $(BUILTINS_DIR)/*.c)
 
