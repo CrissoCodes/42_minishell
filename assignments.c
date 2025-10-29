@@ -7,7 +7,7 @@ bool is_assignment(char	*str)
 {
 	if (ft_isalpha(*str) == 0 && *str != '_')
 		return(false);
-	++*str;
+	++str;
 	while (*str)
 	{
 		if (*str == '=')

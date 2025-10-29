@@ -120,10 +120,9 @@ void compound_command()
     tokens = tokenize_line(line);
    // print_tokens(tokens);
     root = make_ast(tokens);
-    // print_tree(root, 0);
+    print_tree(root, 0);
     // init_env_with_environ(env);
     // tree_interpreter(root, env);
-    lexer_destroy_tokens(tokens);
     destroy_ast(root);
 
 

@@ -8,41 +8,45 @@ void padding ( char ch, int n )
   int i;
 
   for ( i = 0; i < n*2; i++ )
-    putchar ( ch );
+    ft_printf ("%c", ch );
 }
 
 void print_tree( t_ast_node *root, int level )
 {
   int   i = 0;
   static const char *node_type[] = {
-		"CMD",
-		"PIPE",
-		"&&",
-		"||",
-		"(subshell)"
+    "CMD",
+    "PIPE",
+    "&&",
+    "||",
+    "()",
+    "ASSIGNMENT"
   };
 
-  if ( root == NULL ) {
+  if ( root == NULL )
+  {
     padding ( '\t', level );
     puts ( "NULL" );
   }
-  else {
+  else
+  {
     print_tree( root->right, level + 1 );
-	if(level == 0)
-  		puts("root");
-	padding('\t', level);
+    if(level == 0)
+      puts("root");
+    padding('\t', level);
     printf ( "%s\n", node_type[root->type]);
-	if (root->type == AST_SIMPLE_CMD)
-	{
-     padding ( '\t', level );
-    while (((t_command *)root->data)->arguments[i] != NULL)
+    if (root->type == AST_SIMPLE_CMD)
     {
-		 
-		  ft_printf("%s ", ((t_command *)root->data)->arguments[i]);
-      ++i;
+      padding ( '\t', level );
+
+      while (((t_command *)root->data)->arguments[i] != NULL)
+      {
+      
+        ft_printf("%s ", ((t_command *)root->data)->arguments[i]);
+        ++i;
+      }
+      ft_printf("\n");
     }
-    ft_printf("\n");
-  }
     print_tree( root->left, level + 1 );
   }
 }
@@ -57,14 +61,14 @@ void ft_free(void *content)
   free(content);
 }
 
-void	destroy_ast(t_ast_node *node)
+void	destroy_node(t_ast_node *node)
 {
   if (node == NULL)
     return;
   if (node->left != NULL)
-    destroy_ast(node->left);
+    destroy_node(node->left);
   if (node->right != NULL)
-    destroy_ast(node->right);
+    destroy_node(node->right);
   if (node->type == AST_SIMPLE_CMD)
   {
     if (((t_command *)node->data)->assignments != NULL)
@@ -81,4 +85,12 @@ void	destroy_ast(t_ast_node *node)
       ft_lstclear((t_list **)&node->data, &ft_free);    
   }
   free(node);
+}
+
+void destroy_ast(t_ast_node *node)
+{
+  if (node->root != NULL)
+    node = search_root(node);
+  lexer_destroy_tokens(node->tokens);
+  destroy_node(node);
 }

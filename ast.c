@@ -73,6 +73,7 @@ t_ast_node	*make_astnode( t_node_type type, t_token ***tokens, bool *status)
 	new->left = NULL;
 	new->right = NULL;
 	new->root = NULL;
+	new->tokens = NULL;
 	return(new);
 }
 
@@ -174,9 +175,11 @@ t_ast_node	*make_ast(t_token **tokens)
 {
 	t_ast_node *root;
 	bool		status;
+	t_token		**start;
 	
+	start = tokens;
 	status = SUCCESS;
-	root = parse_compoud_cmd(&tokens, &status);
-
+	root = parse_compoud_cmd(&start, &status);
+	root->tokens = tokens;
 	return (root);
 }

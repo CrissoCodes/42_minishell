@@ -67,6 +67,7 @@ typedef struct s_ast_node
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
 	struct s_ast_node	*root;
+	t_token				**tokens;
 }	t_ast_node;
 
 // A recursive descent parser is a top-down parser that processes input based on a set of recursive functions,
