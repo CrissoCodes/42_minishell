@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/29 21:26:53 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,9 +129,11 @@ int	execute_command_2(t_command *cmd_info, t_hashtable env)
 {
 // Asumes cmd is not a builtin
 // TODO Refactorizar para que el arg sea un nodo del arbol
-// TODO Expamdir los comandos
+// TODO Expandir las variables
+// TODO cmd_args puede ser NULL (solo redirecciones)
+// TODO incluir en el env las assignaciones locales
 	pid_t	cpid;
-	int		wstatus;
+//	int		wstatus;
 	char	*cmd_path;
 	char	**env_arr;
 	int		exit_status;
@@ -166,8 +168,8 @@ int	execute_command_2(t_command *cmd_info, t_hashtable env)
 		clear_env(env);
 		exit(exit_status);
 	}
-	wait(&wstatus);
-	return (WEXITSTATUS(wstatus));
+	//wait(&wstatus);
+	return (cpid);	//return (WEXITSTATUS(wstatus));
 }
 
 int	execute_command(t_ast_node *cmd_node, t_hashtable env)
