@@ -26,15 +26,15 @@ void print_tree( t_ast_node *root, int level )
   if ( root == NULL )
   {
     padding ( '\t', level );
-    puts ( "NULL" );
+    ft_printf ( "NULL\n" );
   }
   else
   {
     print_tree( root->right, level + 1 );
     if(level == 0)
-      puts("root");
+      ft_printf("root\n");
     padding('\t', level);
-    printf ( "%s\n", node_type[root->type]);
+    ft_printf ( "%s\n", node_type[root->type]);
     if (root->type == AST_SIMPLE_CMD)
     {
       padding ( '\t', level );

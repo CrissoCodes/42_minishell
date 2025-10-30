@@ -102,10 +102,10 @@ void redirecitions()
 // ls | grep foo && echo found || echo not found
 void compound_command()
 {
-    char        *line= "ls -l | grep uu || echo no";//funcion
+   char        *line= "ls -l | grep uu || echo no";//funcion
     // char        *line = "ls -l";
-    // char        *line ="ls -l | grep uu && echo line && echo found || echo no";// falla no imprime nada deberia escirbir no
-//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona
+    //  char        *line ="ls -l | grep tests && echo line && echo found || echo no";// falla no imprime nada deberia escirbir no
+  //char        *line= "ls -l | grep tests && echo line && echo found";//funciona
 //    char    *line = "echo hello";//funciona
 
 //   char    *line = "echo hola > errors.log"; //falla se queda como esperando
@@ -118,7 +118,7 @@ void compound_command()
     // t_hashtable env;
 
     tokens = tokenize_line(line);
-   // print_tokens(tokens);
+    print_tokens(tokens);
     root = make_ast(tokens);
     print_tree(root, 0);
     // init_env_with_environ(env);
@@ -147,7 +147,7 @@ void compound_command()
 int	main(void)
 {
     // white_spaces();
-    // quotes();
+    //quotes();
     // redirecitions();
     compound_command();
 
