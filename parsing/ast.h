@@ -3,7 +3,7 @@
 
 # include <stdbool.h>
 # include "libft/libft.h"
-#include "parsing/tokens.h"
+#include "tokens.h"
 # define SUCCESS true
 # define FAILED false
 
@@ -37,7 +37,9 @@ para la ejecución de todos modos.
 // en una lista para luego solo recorrer la lista y aplicar las redirecciones antes de hacer excve al comando
 typedef struct	s_command
 {
+	t_list	*assignments;
 	char	**arguments;
+	int		n_args;
 	t_list	*redirs; // lista de t_redir or t_heredoc
 }	t_command;
 /* Cris comenta:
@@ -73,9 +75,11 @@ typedef struct s_assignment
 typedef struct s_ast_node
 {
 	t_node_type			type;
-	t_command			*data;
+	void				*data;// tal vez seria mejor que todos fueran t_command y solo poner NULL en args cuando no hay comando
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
+	struct s_ast_node	*root;
+	t_token				**tokens;
 }	t_ast_node;
 /* Cris comenta:
 A lo mejor podríamos añadir un puntero al parent_node. Por la flexibilidad que
@@ -95,9 +99,11 @@ t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status);
 t_ast_node *parse_pipeline(t_token ***tokens, bool *status);
 //t_ast_node *parse_subshell(t_token **tokens, bool *status);
 t_ast_node *make_astnode(t_node_type type, t_token ***tokens, bool *status);
-void		add_redir(t_list **redirs, t_token ***tokens);
-t_redir	*make_new_redir(t_token ***tokens);
+bool is_redir(t_token_type type);
+void		add_redir(t_list **redirs, t_token ***tokens, bool *status);
+bool	is_assignment(char	*str);
+void	add_assignment(t_list **assignment, t_token ***tokens, bool *status);
 void		print_tree(t_ast_node *root, int level);
-//void	destroy_ast(t_ast_node	*root);
+void	destroy_ast(t_ast_node	*root);
 
 #endif
