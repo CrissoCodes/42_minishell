@@ -3,7 +3,8 @@
 
 # include <stdbool.h>
 # include "libft/libft.h"
-#include "tokens.h"
+# include "tokens.h"
+# include "envctl/envctl.h"
 # define SUCCESS true
 # define FAILED false
 
@@ -63,7 +64,7 @@ typedef struct s_assignment
 typedef struct s_ast_node
 {
 	t_node_type			type;
-	void				*data;// tal vez seria mejor que todos fueran t_command y solo poner NULL en args cuando no hay comando
+	void				*data;
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
 	struct s_ast_node	*root;
@@ -89,5 +90,6 @@ bool	is_assignment(char	*str);
 void	add_assignment(t_list **assignment, t_token ***tokens, bool *status);
 void		print_tree(t_ast_node *root, int level);
 void	destroy_ast(t_ast_node	*root);
+t_token	**expand_variable(t_command *cmd, t_token **tokens, t_hashtable env);
 
 #endif

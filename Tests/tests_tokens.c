@@ -102,10 +102,10 @@ void redirecitions()
 // ls | grep foo && echo found || echo not found
 void compound_command()
 {
-   char        *line= "ls -l | grep uu || echo no";//funcion
+    char        *line= "ls -l | grep uu || echo no";//funcion
     // char        *line = "ls -l";
-    //  char        *line ="ls -l | grep tests && echo line && echo found || echo no";// falla no imprime nada deberia escirbir no
-  //char        *line= "ls -l | grep tests && echo line && echo found";//funciona
+    // char        *line ="ls -l | grep uu && echo line && echo found || echo no";// falla no imprime nada deberia escirbir no
+//  char        *line= "ls -l | grep tests && echo line && echo found";//funciona
 //    char    *line = "echo hello";//funciona
 
 //   char    *line = "echo hola > errors.log"; //falla se queda como esperando
@@ -115,14 +115,15 @@ void compound_command()
 
     t_token **tokens = NULL;
     t_ast_node  *root = NULL;
-    // t_hashtable env;
+    t_hashtable env;
 
     tokens = tokenize_line(line);
-    print_tokens(tokens);
+
     root = make_ast(tokens);
-    print_tree(root, 0);
-    // init_env_with_environ(env);
-    // tree_interpreter(root, env);
+
+    init_env_with_environ(env);
+    tree_interpreter(root, env);
+
     destroy_ast(root);
 
 
@@ -143,12 +144,38 @@ void compound_command()
 // Subshell
 // (echo one && echo two) | grep two
 // (true && (false || echo "inside subshell"))
+void    variables()
+{
+    //char    *line = "";
+    char    *line = "echo $AAA $PATH";
+    //char        *line = "echo hola$HHHH";
+    t_token **tokens = NULL;
+    t_ast_node  *root = NULL;
+    t_command   *cmd;
+    t_hashtable env;
+
+    tokens = tokenize_line(line);
+    print_tokens(tokens);
+    
+    root = make_ast(tokens);
+    print_tree(root, 0);
+    cmd = (t_command *)root->data;
+
+    init_env_with_environ(env);
+    tokens = expand_variable(cmd, tokens, env);
+    root->tokens = tokens;
+    print_tokens(tokens);
+    print_tree(root, 0);
+    tree_interpreter(root, env);
+
+    destroy_ast(root);   
+}
 
 int	main(void)
 {
     // white_spaces();
-    //quotes();
+    // quotes();
     // redirecitions();
-    compound_command();
-
+    //compound_command();
+    variables();
 }

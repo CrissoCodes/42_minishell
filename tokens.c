@@ -20,6 +20,8 @@ void	lexer_destroy_tokens(t_token **tokens)
 	size_t	i;
 
 	i = 0;
+	if (tokens == NULL)
+		return;
 	while (tokens[i] != NULL)
 	{
 		if (tokens[i] != NULL)
@@ -146,6 +148,8 @@ void	print_tokens(t_token	**tokens)
 		"DOLLAR",
 		"TOK_EOF"
 	};
+	if (tokens == NULL)
+		return;
 	while ( tokens[i] != NULL)
 	{
 		if (tokens[i]->fd != -1)
@@ -161,6 +165,8 @@ t_token	**tokenize_line(char	*line)
 	t_arg_lexer	lexer;
 
 	lexer = (t_arg_lexer){};
+	if (*line == '\0')
+		return (NULL);
 	lexer_init(&lexer, line);
 	if(lexer.status != LEX_OK)
 		return(lexer_handle_error(&lexer), NULL);
