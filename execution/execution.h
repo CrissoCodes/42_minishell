@@ -15,8 +15,9 @@
 # include "envctl/envctl.h"
 # include "parsing/ast.h"
 
-int	execute_command(t_ast_node *cmd_node, t_hashtable env);
-int	tree_interpreter(t_ast_node *node, t_hashtable env);
-int	do_pipe(t_ast_node *node, t_hashtable env);
+int		execute_command(t_ast_node *cmd_node, t_hashtable env);
+int		tree_interpreter(t_ast_node *node, t_hashtable env);
+int		do_pipe(t_ast_node *node, t_hashtable env);
+char	*find_path(char *cmd_name, int mode, t_hashtable env);
 
 #endif

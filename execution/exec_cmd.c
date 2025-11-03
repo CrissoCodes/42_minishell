@@ -11,8 +11,10 @@
 /* ************************************************************************** */
 
 #include "parsing/ast.h"
-#include "parsing/tokens.h"
+//#include "parsing/tokens.h"
 #include "envctl/envctl.h"
+#include "execution.h"
+#include "utils/utils.h"
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -28,62 +30,6 @@
 		Set redirections
 
 */
-
-static void	free_arr(char	***arr) // REMOVE
-{
-	size_t	i;
-
-	if (!(*arr))
-		return ;
-	i = 0;
-	while ((*arr)[i])
-		free((*arr)[i++]);
-	free(*arr);
-	*arr = NULL;
-}
-
-static char	*path_join(char *root, char *branch)
-{
-// Imported directly from pipex. Needs revision.
-	char	*path;
-	size_t	len_root;
-	size_t	len_branch;
-
-	len_root = ft_strlen(root);
-	len_branch = ft_strlen(branch);
-	path = ft_calloc(len_root + len_branch + 2, sizeof(char));
-	if (!path)
-		return (perror("Error allocating memory"), NULL);
-	ft_strlcpy(path, root, len_root + 1);
-	path[len_root] = '/';
-	ft_strlcat(path, branch, len_branch + len_root + 2);
-	return (path);
-}
-
-static char	*find_cmd_path(char *cmd_name, t_hashtable env)
-{
-// Imported directly from pipex. Needs revision.
-	char	**path;
-	char	*cmd_path;
-	size_t	tmp;
-
-	if (cmd_name[0] == '/' || cmd_name[0] == '.')
-		return (cmd_name);
-	cmd_path = NULL;
-	path = ft_split(lookup_env_var_value("PATH", env), ':');
-	tmp = 0;
-	while (path && path[tmp])
-	{
-		cmd_path = path_join(path[tmp], cmd_name);
-		if (!access(cmd_path, X_OK))
-			break ;
-		free(cmd_path);
-		cmd_path = NULL;
-		tmp++;
-	}
-	free_arr(&path);
-	return (cmd_path);
-}
 
 // Either do this after fork or remember to fix stdin and stdout afterwards
 // Asumes no heredocs
@@ -135,7 +81,7 @@ static int	exec_wrap(char	**cmd_args, t_hashtable env)
 	char	*cmd_path;
 	char	**env_arr;
 
-	cmd_path = find_cmd_path(cmd_args[0], env);
+	cmd_path = find_path(cmd_args[0], X_OK, env);
 	if (!cmd_path)
 	{
 		ft_putstr_fd("Error: command not found: ", 2);
