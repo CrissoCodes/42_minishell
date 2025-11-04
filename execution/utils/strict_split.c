@@ -58,8 +58,6 @@ char	**strict_split(char const *s, char c)
 	windex = 0;
 	while (windex < wcount)
 	{
-//		while (*s == c)
-//			s++;
 		wlen = 0;
 		while (s[wlen] != c && s[wlen] != '\0')
 			wlen++;

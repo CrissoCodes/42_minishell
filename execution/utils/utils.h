@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	UTILS_H
+#ifndef UTILS_H
 # define UTILS_H
 
 char	**strict_split(char const *s, char c);
-void	free_arr(char	***arr);
+void	free_arr(char ***arr);
 
 #endif

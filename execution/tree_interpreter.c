@@ -35,24 +35,24 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 	int	wstatus;
 
 	if (node->type == AST_SIMPLE_CMD)
-		return (execute_command(node, env));
+		return (execute_command(node, env));					// returning a pid
 	else if (node->type == AST_PIPE)
-		return (do_pipe(node, env));
+		return (do_pipe(node, env));							// returning a pid
 	else if (node->type == AST_AND || node->type == AST_OR)
 	{
-		pid = tree_interpreter(node->left, env);	// Careful! Handle error returns
+		pid = tree_interpreter(node->left, env);				// Careful! Handle error returns
 		waitpid(pid, &wstatus, 0);
 		if ((node->type == AST_AND && !WEXITSTATUS(wstatus))
 			|| (node->type == AST_OR && WEXITSTATUS(wstatus)))
-			return (tree_interpreter(node->right, env));
+			return (tree_interpreter(node->right, env));		// returning cascade
 	}
 	else if (node->type == AST_PARENTHESES)
-		return (tree_interpreter(node->left, env));
+		return (tree_interpreter(node->left, env));				// returning cascade
 	else if (node->type == AST_ASSIGNMENT)
 	{
 		if (!(node->root && node->root->type == AST_PIPE))
 			set_assignations((t_list *)(node->data), env);
-		return (0);
+		return (0);												// returning a status code
 	}
-	return (1);
+	return (1);													// returning a status code
 }
