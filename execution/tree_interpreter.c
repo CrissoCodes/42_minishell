@@ -33,7 +33,7 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
 	int	pid;
 	int	wstatus;
-	//ft_putchar_fd(node->type+'0', 2); // REMOVE
+
 	if (node->type == AST_SIMPLE_CMD)
 		return (execute_command(node, env));
 	else if (node->type == AST_PIPE)
@@ -50,7 +50,8 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 		return (tree_interpreter(node->left, env));
 	else if (node->type == AST_ASSIGNMENT)
 	{
-		set_assignations((t_list *)(node->data), env);
+		if (!(node->root && node->root->type == AST_PIPE))
+			set_assignations((t_list *)(node->data), env);
 		return (0);
 	}
 	return (1);

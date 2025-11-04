@@ -28,7 +28,7 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 	err = err || !tmp_stdfd || (dup2(pipefd[1], STDOUT_FILENO) == -1);
 	if (pipefd[1] != -1)
 		close(pipefd[1]);
-	ret = err || tree_interpreter(node->left, env); // or forcing execute_command
+	ret = err || tree_interpreter(node->left, env);
 	err = err || (dup2(tmp_stdfd, STDOUT_FILENO) == -1);
 	close(tmp_stdfd);
 	tmp_stdfd = dup(STDIN_FILENO);
