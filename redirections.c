@@ -11,23 +11,23 @@ bool is_redir(t_token_type type)
 			type == TOKEN_HERE_DOC);
 }
 
-void	add_redir(t_list **redirs, t_token ***tokens, bool *status)
+void	add_redir(t_list **redirs, t_token **tokens, bool *status, int *indx)
 {
 	t_redir	*new_reddir;
 	t_list	*new_node;
 
-	if(tokens[0][0] == NULL)
+	if(tokens[*indx] == NULL)
 		return ;
 	new_reddir = malloc(sizeof(t_redir));
 	if (new_reddir != NULL)
 	{
-		new_reddir->type = tokens[0][0]->type;
-		new_reddir->fd = tokens[0][0]->fd;
-		++(*tokens);
-		if (tokens[0][0] != NULL && tokens[0][0]->type == TOKEN_WORD)
+		new_reddir->type = tokens[*indx]->type;
+		new_reddir->fd = tokens[*indx]->fd;
+		++*indx;
+		if (tokens[*indx] != NULL && tokens[*indx]->type == TOKEN_WORD)
 		{
-			new_reddir->file = tokens[0][0]->value;
-			++(*tokens);
+			new_reddir->file = ft_strdup(tokens[*indx]->value);
+			++*indx;
 		}
 		else//probablemante deberia regresar un error
 			new_reddir->file = NULL;

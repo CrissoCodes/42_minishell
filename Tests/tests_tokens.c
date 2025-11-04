@@ -147,26 +147,30 @@ void compound_command()
 void    variables()
 {
     //char    *line = "";
-    char    *line = "echo $AAA $PATH";
+   char    *line = "echo $SHELL && echo $HOME";
+  
     //char        *line = "echo hola$HHHH";
     t_token **tokens = NULL;
     t_ast_node  *root = NULL;
-    t_command   *cmd;
-    t_hashtable env;
+    t_command   *cmd_rght;
+    t_command *cmd_lft;
+     t_hashtable env;
 
     tokens = tokenize_line(line);
     print_tokens(tokens);
     
     root = make_ast(tokens);
-    print_tree(root, 0);
-    cmd = (t_command *)root->data;
+    
+   cmd_rght = (t_command *)root->right->data;
+   cmd_lft = (t_command *)root->left->data;
 
     init_env_with_environ(env);
-    tokens = expand_variable(cmd, tokens, env);
-    root->tokens = tokens;
-    print_tokens(tokens);
+    expand_variable(cmd_lft, env);
+    expand_variable(cmd_rght, env);
+
+//     print_tokens(tokens);
     print_tree(root, 0);
-    tree_interpreter(root, env);
+   tree_interpreter(root, env);
 
     destroy_ast(root);   
 }

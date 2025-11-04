@@ -68,7 +68,6 @@ typedef struct s_ast_node
 	struct s_ast_node	*left;
 	struct s_ast_node	*right;
 	struct s_ast_node	*root;
-	t_token				**tokens;
 }	t_ast_node;
 
 // A recursive descent parser is a top-down parser that processes input based on a set of recursive functions,
@@ -78,18 +77,19 @@ typedef struct s_ast_node
 t_ast_node	*make_ast(t_token **tokens);
 //void	parse_handle_error(t_ast_node **ast);
 //void	destroy_ast(t_ast_node **ast);
-t_ast_node *parse_simple_cmd(t_token ***tokens, bool *status);
-t_ast_node *parse_cmd(t_token ***tokens, bool *status);
-t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status);
-t_ast_node *parse_pipeline(t_token ***tokens, bool *status);
+t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node *parse_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node *parse_compoud_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node *parse_pipeline(t_token **tokens, bool *status, int *indx);
 //t_ast_node *parse_subshell(t_token **tokens, bool *status);
-t_ast_node *make_astnode(t_node_type type, t_token ***tokens, bool *status);
+t_ast_node *make_astnode(t_node_type type, t_token **tokens, bool *status, int *indx);
 bool is_redir(t_token_type type);
-void		add_redir(t_list **redirs, t_token ***tokens, bool *status);
+void		add_redir(t_list **redirs, t_token **tokens, bool *status, int *indx);
 bool	is_assignment(char	*str);
-void	add_assignment(t_list **assignment, t_token ***tokens, bool *status);
+void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx);
 void		print_tree(t_ast_node *root, int level);
 void	destroy_ast(t_ast_node	*root);
-t_token	**expand_variable(t_command *cmd, t_token **tokens, t_hashtable env);
+void expand_variable(t_command *cmd, t_hashtable env);
+void del_args(char **args);
 
 #endif
