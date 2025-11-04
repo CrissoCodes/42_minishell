@@ -46,7 +46,12 @@ char	*find_path(char *file_name, int mode, t_hashtable env)
 	size_t	tmp;
 
 	if (file_name[0] == '/' || file_name[0] == '.')
-		return (file_name);
+	{
+		file_path = ft_strdup(file_name);
+		if (!file_path)
+			perror("Error allocating memory");
+		return (file_path);
+	}
 	file_path = NULL;
 	path = strict_split(lookup_env_var_value("PATH", env), ':');
 	tmp = 0;
