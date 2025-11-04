@@ -161,7 +161,7 @@ t_ast_node *parse_compoud_cmd(t_token **tokens, bool *status, int *indx)
 		else if (tokens[*indx]->type == TOKEN_OR_IF)
 			root = make_astnode(AST_OR, tokens, status, indx);
 		root->left = left_node;
-		root->right = parse_cmd(tokens, status, indx);
+		root->right = parse_pipeline(tokens, status, indx);
 		root->left->root = root;
 		root->right->root = root;
 	}
