@@ -26,10 +26,10 @@ static void	close_pipe(int pipefd[2])
 		close(pipefd[1]);
 }
 
-static pid_t	redir_and_cascade(bool rigth, int pipefd[2], t_ast_node *node,
+static int	redir_and_cascade(bool rigth, int pipefd[2], t_ast_node *node,
 	t_hashtable env)
 {
-	pid_t		cpid;
+	int			exit_status;
 	int			oldfd;
 	int			newfd;
 	t_ast_node	*next_node;
@@ -49,15 +49,15 @@ static pid_t	redir_and_cascade(bool rigth, int pipefd[2], t_ast_node *node,
 	if (dup2(oldfd, newfd) == -1)
 		return (perror("Pipe error: dup2"), close_pipe(pipefd), -1);
 	close_pipe(pipefd);
-	cpid = tree_interpreter(next_node, env);
-	return (cpid);
+	exit_status = tree_interpreter(next_node, env);
+	return (exit_status);
 }
 
 static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 	t_hashtable env)
 {
 	pid_t	pipe_pid;
-	pid_t	subp_pid;
+	pid_t	exit_status;
 	int		wstatus;
 
 	pipe_pid = fork();
@@ -65,14 +65,11 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 		return (perror("Error forking"), close_pipe(pipefd), -1);
 	if (pipe_pid == 0)
 	{
-		subp_pid = redir_and_cascade(rigth, pipefd, node, env);
+		exit_status = redir_and_cascade(rigth, pipefd, node, env);
 		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
 		destroy_ast(node);
 		clear_env(env);
-		if (subp_pid == -1)
-			exit(-1);
-		waitpid(subp_pid, &wstatus, 0);
-		exit(WEXITSTATUS(wstatus));
+		exit(exit_status);
 	}
 	return (pipe_pid);
 }
@@ -81,7 +78,6 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 {
 	int		pipefd[2];
 	pid_t	pipe_pid;
-	pid_t	subp_pid;
 	int		wstatus;
 
 	if (pipe(pipefd) == -1)
@@ -97,5 +93,10 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 		return (-1);
 	}
 	close_pipe(pipefd);
-	return (pipe_pid);
+	if (!(node->root) || node->root->type != AST_PIPE)
+	{
+		waitpid(pipe_pid, &wstatus, 0);
+		return (WEXITSTATUS(wstatus));
+	}
+	return (0);
 }

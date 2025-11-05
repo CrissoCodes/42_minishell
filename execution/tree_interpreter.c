@@ -13,8 +13,6 @@
 #include "parsing/ast.h"
 #include "envctl/envctl.h"
 #include "execution/execution.h"
-#include <sys/types.h>
-#include <sys/wait.h>
 
 static void	set_assignations(t_list *assig, t_hashtable env)
 {
@@ -32,26 +30,25 @@ static void	set_assignations(t_list *assig, t_hashtable env)
 int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
 	int	pid;
-	int	wstatus;
+	int	exit_status;
 
 	if (node->type == AST_SIMPLE_CMD)
-		return (execute_command(node, env));					// returning a pid
+		return (execute_command(node, env));
 	else if (node->type == AST_PIPE)
-		return (do_pipe(node, env));							// returning a pid
+		return (do_pipe(node, env));
 	else if (node->type == AST_AND || node->type == AST_OR)
 	{
-		pid = tree_interpreter(node->left, env);				// Careful! Handle error returns
-		waitpid(pid, &wstatus, 0);
-		if ((node->type == AST_AND && !WEXITSTATUS(wstatus))
-			|| (node->type == AST_OR && WEXITSTATUS(wstatus)))
-			return (tree_interpreter(node->right, env));		// returning cascade
+		exit_status = tree_interpreter(node->left, env);
+		if ((node->type == AST_AND && !exit_status)
+			|| (node->type == AST_OR && exit_status))
+			return (tree_interpreter(node->right, env));
 	}
 	else if (node->type == AST_PARENTHESES)
-		return (tree_interpreter(node->left, env));				// returning cascade
+		return (tree_interpreter(node->left, env));
 	else if (node->type == AST_ASSIGNMENT)
 	{
 		set_assignations((t_list *)(node->data), env);
-		return (0);												// returning a status code
+		return (0);
 	}
-	return (1);													// returning a status code
+	return (1);
 }

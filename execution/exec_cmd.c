@@ -23,14 +23,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-/*
-	Steps if t_ast_node->t_node_type==COMMAND:
-		(Pipe  should be set)
-		Expand variables???
-		Set redirections
-
-*/
-
 // Either do this after fork or remember to fix stdin and stdout afterwards
 // Asumes no heredocs
 static int	set_redirections(t_list *redirs_lst)
@@ -60,7 +52,8 @@ static int	set_redirections(t_list *redirs_lst)
 		redirs_lst = redirs_lst->next;
 	}
 	return (0);
-} // Culpo al límite de lineas por lo ilegible que es esta función
+}
+// Culpo al límite de lineas por lo ilegible que es esta función
 
 static void	set_assignations(t_list *assig, t_hashtable env)
 {
@@ -107,6 +100,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	t_command	*cmd_info;
 	pid_t		cpid;
 	int			exit_status;
+	int			wstatus;
 
 	cmd_info = (t_command *)(cmd_node->data);
 	cpid = fork();
@@ -127,5 +121,6 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		clear_env(env);
 		exit(exit_status);
 	}
-	return (cpid);
+	waitpid(cpid, &wstatus, 0);
+	return (WEXITSTATUS(wstatus));
 }
