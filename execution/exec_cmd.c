@@ -108,6 +108,10 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		return (perror("Error forking"), -1);
 	if (cpid == 0)
 	{
+		expand_variable(cmd_info, env);						// Testing
+		for (size_t i = 0; cmd_info->arguments[i] ; i++)	// REMOVE
+			ft_printf("[%s]\n", cmd_info->arguments[i]);	// REMOVE
+
 		set_redirections(cmd_info->redirs);
 		set_assignations(cmd_info->assignments, env);
 		if (cmd_info->arguments == NULL)
