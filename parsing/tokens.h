@@ -5,7 +5,7 @@
 # include <stdbool.h>
 # include <stddef.h>
 # define IFS " \t\n"
-# define OPERATORS "<>|&()$"
+# define OPERATORS "<>|&()"
 
 typedef enum	e_lex_exit_status
 {
@@ -25,7 +25,6 @@ typedef enum	e_token_type
 	TOKEN_PIPE,
 	TOKEN_AND_IF,
 	TOKEN_OR_IF,
-	//TOKEN_ASSIGNMENT,
 	TOKEN_REDIR_IN,
 	TOKEN_REDIR_OUT,
 	TOKEN_APPEND,
@@ -34,7 +33,6 @@ typedef enum	e_token_type
 	TOKEN_L_PAREN,
 	TOKEN_R_PAREN,
 	TOKEN_UNKNOWN,
-	TOKEN_DOLLAR,
 	TOKEN_EOF
 
 }	t_token_type;

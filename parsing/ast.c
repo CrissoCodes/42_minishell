@@ -2,31 +2,29 @@
 #include "tokens.h"
 #include <stdlib.h>
 
-int	count_args(t_token **tokens)
+int	count_args(t_token **tokens, int indx)
 {
 	int	num;
-	int index;
 
 	num = 0;
-	index = 0;
-	while (tokens[index] != NULL )
+	while (tokens[indx] != NULL )
 	{
-		if (tokens[index]->type == TOKEN_WORD && is_assignment(tokens[index]->value) == false)
+		if (tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == false)
 		{
 			++num;
-			++index;
+			++indx;
 		}
-		else if(tokens[index]->type == TOKEN_WORD && is_assignment(tokens[index]->value) == true)
-			++index;
-		else if (is_redir(tokens[index]->type))
-			++index;
+		else if(tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == true)
+			++indx;
+		else if (is_redir(tokens[indx]->type))
+			indx = indx +2;
 		else
 			return(num);
 	}
 	return (num);
 }
 
-t_command	*make_command(t_token ***tokens, int n, bool *status)
+t_command	*make_command(t_token **tokens, int n, bool *status, int *indx)
 {
 	t_command	*cmd;
 	int			i;
@@ -43,42 +41,40 @@ t_command	*make_command(t_token ***tokens, int n, bool *status)
 	}
 	cmd->redirs = NULL;
 	cmd->assignments = NULL;
-	while(tokens[0][0] != NULL)
+	while(tokens[*indx] != NULL)
 	{
-		if (tokens[0][0]->type == TOKEN_WORD && is_assignment(tokens[0][0]->value) == false)
+		if (tokens[*indx]->type == TOKEN_WORD && is_assignment(tokens[*indx]->value) == false)
 		{
-			cmd->arguments[i] = tokens[0][0]->value;
+			cmd->arguments[i] = ft_strdup(tokens[*indx]->value);
 			++i;
-			++(*tokens);
+			++*indx;
 		}
-		else if (tokens[0][0]->type == TOKEN_WORD && is_assignment(tokens[0][0]->value) == true && i == 0)
-			add_assignment(&cmd->assignments, tokens, status);
-		else if (is_redir(tokens[0][0]->type))
-			add_redir(&cmd->redirs, tokens, status);
+		else if (tokens[*indx]->type == TOKEN_WORD && is_assignment(tokens[*indx]->value) == true && i == 0)
+			add_assignment(&cmd->assignments, tokens, status, indx);
+		else if (is_redir(tokens[*indx]->type))
+			add_redir(&cmd->redirs, tokens, status, indx);
 		else
 			break;
 	}
 	return(cmd);
 }
 
-t_ast_node	*make_astnode( t_node_type type, t_token ***tokens, bool *status)
+t_ast_node	*make_astnode( t_node_type type, t_token **tokens, bool *status, int *indx)
 {
 	t_ast_node	*new;
 
 	new = malloc(sizeof(t_ast_node));
 	new->type = type;
 	if (new->type != AST_SIMPLE_CMD && new->type != AST_ASSIGNMENT)
-		++(*tokens);
+		++(*indx);
 	new->data = NULL;
 	new->left = NULL;
 	new->right = NULL;
 	new->root = NULL;
-	new->tokens = NULL;
-	status = false; // REMOVE: Warning silencer
 	return(new);
 }
 
-t_ast_node *parse_simple_cmd(t_token ***tokens, bool *status)
+t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)
 {
 	t_ast_node	*node;
 	t_command	*cmd;
@@ -86,86 +82,86 @@ t_ast_node *parse_simple_cmd(t_token ***tokens, bool *status)
 	int			n;
 
 	assignments = NULL;
-	if (tokens[0][0] == NULL )
+	if (tokens[*indx] == NULL )
 		return(NULL);
-	n = count_args(*tokens);
-	if (n != 0 || is_redir(tokens[0][0]->type))
+	n = count_args(tokens, *indx);
+	if (n != 0 || is_redir(tokens[*indx]->type))
 	{
-		cmd = make_command(tokens, n, status);
-		node = make_astnode(AST_SIMPLE_CMD, tokens, status);
+		cmd = make_command(tokens, n, status, indx);
+		node = make_astnode(AST_SIMPLE_CMD, tokens, status, indx);
 		node->data = cmd;
 	}
 	else
 	{
-		while(tokens[0][0] != NULL && tokens[0][0]->type == TOKEN_WORD)
+		while(tokens[*indx] != NULL && tokens[*indx]->type == TOKEN_WORD)
 		{
- 			if (is_assignment(tokens[0][0]->value) == true)
-				add_assignment(&assignments, tokens, status);
+ 			if (is_assignment(tokens[*indx]->value) == true)
+				add_assignment(&assignments, tokens, status, indx);
 			else
 				break;
 		}
-		node = make_astnode(AST_ASSIGNMENT, tokens, status);
+		node = make_astnode(AST_ASSIGNMENT, tokens, status, indx);
 		node->data = assignments;
 	}
 	return(node);
 }
 
-t_ast_node *parse_cmd(t_token ***tokens, bool *status)
+t_ast_node *parse_cmd(t_token **tokens, bool *status, int *indx)
 {
 	t_ast_node *node;
 
-	if (tokens[0][0] == NULL)
+	if (tokens[*indx] == NULL)
 		return (NULL);
-	if (tokens[0][0]->type == TOKEN_L_PAREN)
+	if (tokens[*indx]->type == TOKEN_L_PAREN)
 	{
-		node = make_astnode(AST_PARENTHESES, tokens, status);
-		node->left = parse_compoud_cmd(tokens, status);
-		if (tokens[0][0]->type == TOKEN_R_PAREN)
-			++(*tokens);
+		node = make_astnode(AST_PARENTHESES, tokens, status, indx);
+		node->left = parse_compoud_cmd(tokens, status, indx);
+		if (tokens[*indx]->type == TOKEN_R_PAREN)
+			++*indx;
 		node->left->root = node;
 	}
 	else
-		node = parse_simple_cmd(tokens, status);
+		node = parse_simple_cmd(tokens, status, indx);
 	return (node);
 }
 
-t_ast_node	*parse_pipeline(t_token ***tokens, bool *status)
+t_ast_node	*parse_pipeline(t_token **tokens, bool *status, int *indx)
 {
 	t_ast_node	*left_node;
 	t_ast_node	*root;
 
-	if (tokens[0][0] == NULL)
+	if (tokens[*indx] == NULL)
 		return (NULL);
-	root = parse_cmd(tokens, status);
-	while (tokens[0][0] != NULL && tokens[0][0]->type == TOKEN_PIPE)
+	root = parse_cmd(tokens, status, indx);
+	while (tokens[*indx] != NULL && tokens[*indx]->type == TOKEN_PIPE)
 	{
 		left_node = root;
-		root = make_astnode(AST_PIPE, tokens, status);
+		root = make_astnode(AST_PIPE, tokens, status, indx);
 		root->left =left_node;
-		root->right = parse_cmd(tokens, status);
+		root->right = parse_cmd(tokens, status, indx);
 		root->left->root = root;
 		root->right->root = root;
-	}
+	}		
 	return(root);
 }
 
-t_ast_node *parse_compoud_cmd(t_token ***tokens, bool *status)
+t_ast_node *parse_compoud_cmd(t_token **tokens, bool *status, int *indx)
 {
 	t_ast_node *left_node;
 	t_ast_node *root;
 
-	if (tokens[0][0] == NULL)
+	if (tokens[*indx] == NULL)
 		return (NULL);
-	root = parse_pipeline(tokens, status);
-	while(tokens[0][0] != NULL && (tokens[0][0]->type == TOKEN_AND_IF || tokens[0][0]->type == TOKEN_OR_IF))
+	root = parse_pipeline(tokens, status, indx);
+	while(tokens[*indx] != NULL && (tokens[*indx]->type == TOKEN_AND_IF || tokens[*indx]->type == TOKEN_OR_IF))
 	{
 		left_node = root;
-		if ( tokens[0][0]->type == TOKEN_AND_IF )
-			root = make_astnode(AST_AND, tokens, status);
-		else if (tokens[0][0]->type == TOKEN_OR_IF)
-			root = make_astnode(AST_OR, tokens, status);
+		if ( tokens[*indx]->type == TOKEN_AND_IF )
+			root = make_astnode(AST_AND, tokens, status, indx);
+		else if (tokens[*indx]->type == TOKEN_OR_IF)
+			root = make_astnode(AST_OR, tokens, status, indx);
 		root->left = left_node;
-		root->right = parse_cmd(tokens, status);
+		root->right = parse_pipeline(tokens, status, indx);
 		root->left->root = root;
 		root->right->root = root;
 	}
@@ -176,11 +172,11 @@ t_ast_node	*make_ast(t_token **tokens)
 {
 	t_ast_node *root;
 	bool		status;
-	t_token		**start;
-
-	start = tokens;
+	int			indx;
+	
 	status = SUCCESS;
-	root = parse_compoud_cmd(&start, &status);
-	root->tokens = tokens;
+	indx = 0;
+	root = parse_compoud_cmd(tokens, &status, &indx);
+	lexer_destroy_tokens(tokens);
 	return (root);
 }

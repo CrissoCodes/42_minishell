@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:57:53 by karlarod          #+#    #+#             */
-/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:24:35 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,14 +66,14 @@ void	lexer_dquote_state(t_arg_lexer *lexer)
 			lexer->state = LEX_IN_WORD;
 			return;
 		}
-		else if (lexer->line[lexer->pos] == '$')
-		{
-			lexer_operator_state(lexer);
-			if (lexer->line[lexer->pos] == '\0')
-				lexer->previous_token = TOKEN_EOF;
-			else
-				lexer->start_word = &lexer->line[lexer->pos];
-		}
+		// else if (lexer->line[lexer->pos] == '$')
+		// {
+		// 	lexer_operator_state(lexer);
+		// 	if (lexer->line[lexer->pos] == '\0')
+		// 		lexer->previous_token = TOKEN_EOF;
+		// 	else
+		// 		lexer->start_word = &lexer->line[lexer->pos];
+		// }
 		++lexer->pos;
 	}
 }
@@ -101,8 +101,8 @@ void	lexer_operator_state(t_arg_lexer *lexer)
 			lexer_make_token(lexer, TOKEN_L_PAREN);
 		else if (*lexer->start_word == ')')
 			lexer_make_token(lexer, TOKEN_R_PAREN);
-		else if (*lexer->start_word == '$')
-			lexer_make_token(lexer, TOKEN_DOLLAR);
+		// else if (*lexer->start_word == '$')
+		// 	lexer_make_token(lexer, TOKEN_DOLLAR);
 	}
 	else
 	{

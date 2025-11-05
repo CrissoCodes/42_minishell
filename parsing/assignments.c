@@ -19,7 +19,7 @@ bool is_assignment(char	*str)
 	return (false);
 }
 
-void		add_assignment(t_list **assignment, t_token ***tokens, bool *status)
+void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx)
 {
 	t_assignment *new_assignment;
 	t_list *new_node;
@@ -27,13 +27,13 @@ void		add_assignment(t_list **assignment, t_token ***tokens, bool *status)
 	new_assignment = malloc(sizeof(t_assignment));
 	if (new_assignment != NULL)
 	{
-		new_assignment->name = tokens[0][0]->value;
-		new_assignment->value = ft_strchr(tokens[0][0]->value, '=');
+		new_assignment->export_env = false;
+		new_assignment->name = ft_strdup(tokens[*indx]->value);
+		new_assignment->value = ft_strchr(tokens[*indx]->value, '=');
 		*new_assignment->value = '\0';
 		++new_assignment->value;
-		++(*tokens);
+		++*indx;
 	}
 	new_node = ft_lstnew(new_assignment);
 	ft_lstadd_back(assignment, new_node);
-	status = false; // REMOVE: Warning silencer
 }
