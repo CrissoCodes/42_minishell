@@ -10,18 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "envctl/envctl.h"
 #include "libft.h"
 #include <unistd.h>
 #include <stdio.h>
 
-int	cd_cmd(char *path)
+// Std behavior: cd <no arg> = cd $HOME. Doesn't seem necessary to implement per subject spacifications
+int	cd_cmd(char **cmd_args, t_hashtable env)
 {
-	int	ret;
+	int		ret;
+	char	*path;
+	int		n_args;
 
+	n_args = 0;
+	while (cmd_args[n_args] != NULL)
+		n_args++;
+	if (n_args != 2)
+	{
+		if (n_args > 2)
+			ft_putendl_fd("builtins: cd: too many arguments", STDERR_FILENO);
+		if (n_args < 2)
+			ft_putendl_fd("builtins: cd: missing argument", STDERR_FILENO);
+		return (1);
+	}
+	path = cmd_args[1];
 	ret = chdir(path);
 	if (ret)
-	{
-		perror("cd_cmd");
-	}
+		perror("builtins: cd");
+	env = NULL;
 	return (ret);
 }
