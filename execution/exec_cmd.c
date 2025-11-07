@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins/builtins.h"
 #include "parsing/ast.h"
 //#include "parsing/tokens.h"
 #include "envctl/envctl.h"
@@ -68,7 +69,7 @@ static void	set_assignations(t_list *assig, t_hashtable env)
 	}
 }
 
-static int	exec_wrap(char	**cmd_args, t_hashtable env)
+static int	exec_wrap(char **cmd_args, t_hashtable env)
 {
 	int		exit_status;
 	char	*cmd_path;
@@ -112,8 +113,8 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		set_assignations(cmd_info->assignments, env);
 		if (cmd_info->arguments == NULL)
 			exit_status = 0;
-		//else if ((cmd_info->arguments)[0] is builtin)
-		//	exit_status = builtin result
+		else if (is_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
+			exit_status = exec_builtin(cmd_info->arguments, env);
 		else
 			exit_status = exec_wrap(cmd_info->arguments, env);
 		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
