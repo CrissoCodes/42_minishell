@@ -12,6 +12,8 @@
 
 #include "builtins/builtins.h"
 
+#include "libft.h" // REMOVE
+
 int	exec_builtin(char **cmd_args, t_hashtable env)
 {
 	int					exit_status;
@@ -28,6 +30,7 @@ int	exec_builtin(char **cmd_args, t_hashtable env)
 		NULL
 	};
 
+	ft_putendl_fd(cmd_args[0], 2); // REMOVE
 	bin_i = is_builtin(cmd_args[0]);
 	if (bin_i)
 		exit_status = builtins[bin_i](cmd_args, env);

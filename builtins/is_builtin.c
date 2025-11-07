@@ -17,7 +17,7 @@
 t_builtin_type	is_builtin(char *cmd)
 {
 	int			i;
-	const char	**builtins = {
+	const char	*builtins[] = {
 		"echo",
 		"cd",
 		"pwd",
@@ -28,7 +28,7 @@ t_builtin_type	is_builtin(char *cmd)
 		NULL
 	};
 
-	i = 1;
+	i = 0;
 	while (builtins[i])
 	{
 		if (!ft_strncmp(builtins[i], cmd, ft_strlen(cmd)))
