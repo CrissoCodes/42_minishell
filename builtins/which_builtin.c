@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   is_builtin.c                                       :+:      :+:    :+:   */
+/*   which_builtin.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -14,7 +14,7 @@
 #include "libft.h"
 #include <stddef.h>
 
-t_builtin_type	is_builtin(char *cmd)
+t_builtin_type	which_builtin(char *cmd)
 {
 	int			i;
 	const char	*builtins[] = {
@@ -32,7 +32,7 @@ t_builtin_type	is_builtin(char *cmd)
 	while (builtins[i])
 	{
 		if (!ft_strncmp(builtins[i], cmd, ft_strlen(cmd)))
-			return (i + 1); // enum builtin_cmd 0 is NOT_BUILTIN
+			return (i); // enum builtin_cmd 0 is NOT_BUILTIN
 		i++;
 	}
 	return (NOT_BUILTIN);

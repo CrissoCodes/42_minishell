@@ -19,7 +19,6 @@ int	exec_builtin(char **cmd_args, t_hashtable env)
 	int					exit_status;
 	t_builtin_type		bin_i;
 	const t_builtin_cmd	builtins[] = {
-		&is_builtin,			// 0 = NOT_BUILTIN
 		&echo_cmd,
 		&cd_cmd,
 		&pwd_cmd,
@@ -30,9 +29,9 @@ int	exec_builtin(char **cmd_args, t_hashtable env)
 		NULL
 	};
 
-	ft_putendl_fd(cmd_args[0], 2); // REMOVE
-	bin_i = is_builtin(cmd_args[0]);
-	if (bin_i)
+	bin_i = which_builtin(cmd_args[0]);
+	ft_printf("%s : %i\n", cmd_args[0], bin_i); // REMOVE
+	if (bin_i != NOT_BUILTIN)
 		exit_status = builtins[bin_i](cmd_args, env);
 	else
 		exit_status = 1;	// THIS IS SO WRONG

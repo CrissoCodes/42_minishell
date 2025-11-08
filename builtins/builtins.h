@@ -17,8 +17,8 @@
 
 typedef enum e_builtin_type
 {
-	NOT_BUILTIN = 0,
-	ECHO_CMD,
+	NOT_BUILTIN = -1,
+	ECHO_CMD = 0,
 	CD_CMD,
 	PWD_CMD,
 	EXPORT_CMD,
@@ -29,7 +29,7 @@ typedef enum e_builtin_type
 
 typedef int	(*t_builtin_cmd)(char **cmd_args, t_hashtable env);
 
-t_builtin_type	is_builtin(char *cmd);
+t_builtin_type	which_builtin(char *cmd);
 int				exec_builtin(char **cmd_args, t_hashtable env);
 int				pwd_cmd(char **cmd_args, t_hashtable env);
 int				cd_cmd(char **cmd_args, t_hashtable env);

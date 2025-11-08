@@ -113,7 +113,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		set_assignations(cmd_info->assignments, env);
 		if (cmd_info->arguments == NULL)
 			exit_status = 0;
-		else if (is_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
+		else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
 			exit_status = exec_builtin(cmd_info->arguments, env);
 		else
 			exit_status = exec_wrap(cmd_info->arguments, env);
