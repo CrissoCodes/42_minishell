@@ -72,6 +72,11 @@ t_ast_node	*make_astnode( t_node_type type, t_token **tokens, bool *status, int 
 	new->right = NULL;
 	new->root = NULL;
 	return(new);
+	// Werror silencers
+	status = status;
+	status = NULL;
+	tokens = tokens;
+	tokens = NULL;
 }
 
 t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)
@@ -141,7 +146,7 @@ t_ast_node	*parse_pipeline(t_token **tokens, bool *status, int *indx)
 		root->right = parse_cmd(tokens, status, indx);
 		root->left->root = root;
 		root->right->root = root;
-	}		
+	}
 	return(root);
 }
 
@@ -173,7 +178,7 @@ t_ast_node	*make_ast(t_token **tokens)
 	t_ast_node *root;
 	bool		status;
 	int			indx;
-	
+
 	status = SUCCESS;
 	indx = 0;
 	root = parse_compoud_cmd(tokens, &status, &indx);

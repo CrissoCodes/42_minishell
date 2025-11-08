@@ -47,7 +47,6 @@ int	echo_cmd(char **cmd_args, t_hashtable env)
 {
 	char	**text;
 	int		flagN;
-	int		i;
 
 	flagN = 0;
 	text = get_flags(cmd_args, "n", &flagN);
@@ -60,6 +59,8 @@ int	echo_cmd(char **cmd_args, t_hashtable env)
 	}
 	if (flagN == 0)
 		ft_putchar_fd('\n', STDOUT_FILENO);
-	env = NULL;
 	return (0);
+	// Werror silencers
+	env = env;
+	env = NULL;
 }

@@ -34,4 +34,7 @@ void	add_redir(t_list **redirs, t_token **tokens, bool *status, int *indx)
 	}
 	new_node = ft_lstnew(new_reddir);
 	ft_lstadd_back(redirs, new_node);
+	// Werror silencers
+	status = status;
+	status = NULL;
 }

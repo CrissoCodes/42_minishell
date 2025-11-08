@@ -29,7 +29,6 @@ static void	set_assignations(t_list *assig, t_hashtable env)
 
 int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
-	int	pid;
 	int	exit_status;
 
 	if (node->type == AST_SIMPLE_CMD)

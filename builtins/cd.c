@@ -37,6 +37,8 @@ int	cd_cmd(char **cmd_args, t_hashtable env)
 	ret = chdir(path);
 	if (ret)
 		perror("builtins: cd");
-	env = NULL;
 	return (ret);
+	// Werror silencers
+	env = env;
+	env = NULL;
 }
