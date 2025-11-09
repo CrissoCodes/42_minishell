@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 19:07:12 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/05 19:07:12 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:05:44 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	exec_builtin(char **cmd_args, t_hashtable env)
 	};
 
 	bin_i = which_builtin(cmd_args[0]);
-	ft_printf("%s : %i\n", cmd_args[0], bin_i); // REMOVE
+	//ft_printf("%s : %i\n", cmd_args[0], bin_i); // REMOVE
 	if (bin_i != NOT_BUILTIN)
 		exit_status = builtins[bin_i](cmd_args, env);
 	else

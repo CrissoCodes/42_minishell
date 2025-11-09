@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 18:49:35 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:01:50 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,8 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	int			stdio_bckup[2];
 
 	cmd_info = (t_command *)(cmd_node->data);
-	set_redirections(cmd_info->redirs, stdio_bckup);
+	if (set_redirections(cmd_info->redirs, stdio_bckup))
+		return (1);
 	if (cmd_info->arguments == NULL)
 		exit_status = 0;
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
