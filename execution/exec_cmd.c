@@ -10,11 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "execution.h"
 #include "builtins/builtins.h"
 #include "parsing/ast.h"
-//#include "parsing/tokens.h"
 #include "envctl/envctl.h"
-#include "execution.h"
 #include "utils/utils.h"
 #include <fcntl.h>
 #include <unistd.h>
@@ -23,38 +22,6 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-
-// Either do this after fork or remember to fix stdin and stdout afterwards
-// Asumes no heredocs
-static int	set_redirections(t_list *redirs_lst)
-{
-	t_redir	*redir;
-	int		tmp_fd;
-	int		err;
-
-	while (redirs_lst)
-	{
-		redir = (t_redir *)(redirs_lst->content);
-		if (redir->type == TOKEN_REDIR_IN)
-			tmp_fd = open(redir->file, O_RDONLY);
-		else if (redir->type == TOKEN_REDIR_OUT || redir->type == TOKEN_APPEND)
-			tmp_fd = open(redir->file, (O_CREAT | O_WRONLY
-						| O_TRUNC * (redir->type == TOKEN_REDIR_OUT)
-						| O_APPEND * (redir->type == TOKEN_APPEND)),
-					(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
-		err = (tmp_fd < 0
-				|| dup2(tmp_fd,
-					(STDIN_FILENO * (redir->type == TOKEN_REDIR_IN)
-						| STDOUT_FILENO * !(redir->type == TOKEN_REDIR_IN))
-					) == -1);
-		if (err)
-			return (perror("Redirection error"), 1);
-		close(tmp_fd);
-		redirs_lst = redirs_lst->next;
-	}
-	return (0);
-}
-// Culpo al límite de lineas por lo ilegible que es esta función
 
 static void	set_assignations(t_list *assig, t_hashtable env)
 {
@@ -71,7 +38,6 @@ static void	set_assignations(t_list *assig, t_hashtable env)
 
 static int	exec_wrap(char **cmd_args, t_hashtable env)
 {
-	int		exit_status;
 	char	*cmd_path;
 	char	**env_arr;
 
@@ -80,18 +46,14 @@ static int	exec_wrap(char **cmd_args, t_hashtable env)
 	{
 		ft_putstr_fd("Error: command not found: ", 2);
 		ft_putendl_fd((cmd_args)[0], 2);
-		exit_status = 127;
+		return (127);
 	}
-	else
-	{
-		env_arr = export_env(env);
-		execve(cmd_path, cmd_args, env_arr);
-		perror("Error executing the command");
-		exit_status = -1;
-		free_arr(&env_arr);
-	}
+	env_arr = export_env(env);
+	execve(cmd_path, cmd_args, env_arr);
+	perror("Error executing the command");
+	free_arr(&env_arr);
 	free(cmd_path);
-	return (exit_status);
+	return (-1);
 }
 
 // TODO integrate builtins
@@ -102,26 +64,31 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	pid_t		cpid;
 	int			exit_status;
 	int			wstatus;
+	int			stdio_bckup[2];
 
 	cmd_info = (t_command *)(cmd_node->data);
-	cpid = fork();
-	if (cpid == -1)
-		return (perror("Error forking"), -1);
-	if (cpid == 0)
+	set_redirections(cmd_info->redirs, stdio_bckup);
+	if (cmd_info->arguments == NULL)
+		exit_status = 0;
+	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
+		exit_status = exec_builtin(cmd_info->arguments, env);	// Builtins musnt be before a fork, but must be after redirections and assignation T.T
+	else
 	{
-		set_redirections(cmd_info->redirs);
-		set_assignations(cmd_info->assignments, env);
-		if (cmd_info->arguments == NULL)
-			exit_status = 0;
-		else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
-			exit_status = exec_builtin(cmd_info->arguments, env);
-		else
+		cpid = fork();
+		if (cpid == -1)
+			return (perror("Error forking"), -1);
+		if (cpid == 0)
+		{
+			set_assignations(cmd_info->assignments, env);
 			exit_status = exec_wrap(cmd_info->arguments, env);
-		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
-		destroy_ast(cmd_node);
-		clear_env(env);
-		exit(exit_status);
+			// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
+			destroy_ast(cmd_node);
+			clear_env(env);
+			exit(exit_status);
+		}
+		waitpid(cpid, &wstatus, 0);
+		exit_status = WEXITSTATUS(wstatus);
 	}
-	waitpid(cpid, &wstatus, 0);
-	return (WEXITSTATUS(wstatus));
+	undo_redirections(stdio_bckup);
+	return (exit_status);
 }
