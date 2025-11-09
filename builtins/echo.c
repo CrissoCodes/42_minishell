@@ -23,7 +23,7 @@ static char	**get_flags(char **cmd_args, char *flag_list, int *flag_buff)
 
 	*flag_buff = 0;
 	text = cmd_args + 1;
-	while (text && (*text)[0] == '-' && ft_strchr(flag_list, (*text)[1]))
+	while (*text && (*text)[0] == '-' && ft_strchr(flag_list, (*text)[1]))
 	{
 		i = 1;
 		while ((*text)[i] && ft_strchr(flag_list, (*text)[i]))
