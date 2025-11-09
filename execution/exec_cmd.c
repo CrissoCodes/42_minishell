@@ -23,17 +23,44 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-static void	set_assignations(t_list *assig, t_hashtable env)
+static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 {
-	while (assig)
+	t_envvar		*ptr;
+	t_envvar		bckup;
+	t_assignment	*loc_var;
+
+	while (loc_env)
 	{
-		set_env_var(
-			((t_assignment *)(assig->content))->name,
-			((t_assignment *)(assig->content))->value,
-			true,
-			env);
-		assig = assig->next;
+		loc_var = (t_assignment *)(loc_env->content);
+		bckup.name = loc_var->name;
+		bckup.value = loc_var->value;
+		bckup.export_env = loc_var->export_env;
+		ft_printf("%s : %s : %i\n", bckup.name, bckup.value, bckup.export_env);	// REMOVE
+		ptr = lookup_env_var(loc_var->name, env);
+		if (ptr)
+		{
+			loc_var->value = ft_strdup(ptr->value);
+			loc_var->export_env = ptr->export_env;
+		}
+		else
+			loc_var->value = NULL;
+		if (bckup.value == NULL)
+			unset_env_var(bckup.name, env);
+		else
+			set_env_var(bckup.name, bckup.value, bckup.export_env, env);
+		free(bckup.value);
+		loc_env = loc_env->next;
 	}
+}
+
+static int	builtin_wrap(t_command *cmd_info, t_hashtable env)
+{
+	int	exit_status;
+
+	exchange_temp_env(env, cmd_info->assignments);
+	exit_status = exec_builtin(cmd_info->arguments, env);
+	exchange_temp_env(env, cmd_info->assignments);
+	return (exit_status);
 }
 
 static int	exec_wrap(char **cmd_args, t_hashtable env)
@@ -46,17 +73,16 @@ static int	exec_wrap(char **cmd_args, t_hashtable env)
 	{
 		ft_putstr_fd("Error: command not found: ", 2);
 		ft_putendl_fd((cmd_args)[0], 2);
-		return (127);
+		return (127);		// If cmd_name found but not executable exit status shall be 126
 	}
 	env_arr = export_env(env);
 	execve(cmd_path, cmd_args, env_arr);
 	perror("Error executing the command");
 	free_arr(&env_arr);
 	free(cmd_path);
-	return (-1);
+	return (1);
 }
 
-// TODO integrate builtins
 // TODO Expandir las variables
 int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 {
@@ -71,7 +97,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	if (cmd_info->arguments == NULL)
 		exit_status = 0;
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
-		exit_status = exec_builtin(cmd_info->arguments, env);	// Builtins musnt be before a fork, but must be after redirections and assignation T.T
+		exit_status = builtin_wrap(cmd_info, env);
 	else
 	{
 		cpid = fork();
@@ -79,7 +105,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 			return (perror("Error forking"), -1);
 		if (cpid == 0)
 		{
-			set_assignations(cmd_info->assignments, env);
+			set_assignations(cmd_info->assignments, env, true);
 			exit_status = exec_wrap(cmd_info->arguments, env);
 			// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
 			destroy_ast(cmd_node);
