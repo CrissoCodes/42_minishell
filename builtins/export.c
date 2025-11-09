@@ -10,14 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-Use:
-	NAME=VALUE : set_env_var(NAME, VALUE, Null, env)
-	export NAME=VALUE : set_env_var(NAME, VALUE, True, env)
-	export NAME : set_env_var(NAME, Null, True, env)
-	@param
-*/
-
 #include "envctl/envctl.h"
 #include <stdbool.h>
 #include <stdlib.h>
@@ -25,30 +17,35 @@ Use:
 /*
 *	@param <argument> Either a NULL pointer or a "NAME" or "NAME=VALUE" string
 */
-void	export_cmd(char *argument, t_hashtable env)
+int	export_cmd(char **cmd_args, t_hashtable env)
 {
 	char	*ptr;
 	char	*name;
 	char	*value;
 
-	if (!argument)
+	if (!*(++cmd_args))
 	{
-		// print the fucking env ALPHABETICALLY
+		// print the fucking env ALPHABETICALLY maybe touch format too
 		print_env(env, true, true);
-		return ;
+		return (0);
 	}
-	ptr = ft_strchr(argument, '=');
-	if (ptr)
+	while (*cmd_args)
 	{
-		name = ft_substr(argument, 0, ptr - argument);		// can fail
-		value = ft_strdup(ptr + 1);							// can fail
+		ptr = ft_strchr(*cmd_args, '=');
+		if (ptr)
+		{
+			name = ft_substr(*cmd_args, 0, ptr - *cmd_args);		// can fail
+			value = ft_strdup(ptr + 1);							// can fail
+		}
+		else
+		{
+			name = ft_strdup(*cmd_args);							// can fail
+			value = NULL;
+		}
+		set_env_var(name, value, true, env);
+		free(name);
+		free(value);
+		cmd_args++;
 	}
-	else
-	{
-		name = ft_strdup(argument);							// can fail
-		value = NULL;
-	}
-	set_env_var(name, value, true, env);
-	free(name);
-	free(value);
+	return (0);
 }
