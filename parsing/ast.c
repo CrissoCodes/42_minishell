@@ -50,7 +50,7 @@ t_command	*make_command(t_token **tokens, int n, bool *status, int *indx)
 			++*indx;
 		}
 		else if (tokens[*indx]->type == TOKEN_WORD && is_assignment(tokens[*indx]->value) == true && i == 0)
-			add_assignment(&cmd->assignments, tokens, status, indx);
+			add_assignment(&cmd->assignments, tokens, status, indx, true);
 		else if (is_redir(tokens[*indx]->type))
 			add_redir(&cmd->redirs, tokens, status, indx);
 		else
@@ -72,11 +72,6 @@ t_ast_node	*make_astnode( t_node_type type, t_token **tokens, bool *status, int 
 	new->right = NULL;
 	new->root = NULL;
 	return(new);
-	// Werror silencers
-	status = status;
-	status = NULL;
-	tokens = tokens;
-	tokens = NULL;
 }
 
 t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)
@@ -101,7 +96,7 @@ t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)
 		while(tokens[*indx] != NULL && tokens[*indx]->type == TOKEN_WORD)
 		{
  			if (is_assignment(tokens[*indx]->value) == true)
-				add_assignment(&assignments, tokens, status, indx);
+				add_assignment(&assignments, tokens, status, indx, false);
 			else
 				break;
 		}
