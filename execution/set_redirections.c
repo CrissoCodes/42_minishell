@@ -1,0 +1,76 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_redirections.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/09 00:03:42 by crirodr2          #+#    #+#             */
+/*   Updated: 2025/11/09 00:03:42 by crirodr2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+#include "parsing/ast.h"
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <stdio.h>
+
+static int	open_redir_file(t_redir *redir)
+{
+	int	fd;
+
+	if (redir->type == TOKEN_REDIR_IN)
+		fd = open(redir->file, O_RDONLY);
+	else if (redir->type == TOKEN_REDIR_OUT)
+		fd = open(redir->file, (O_CREAT | O_WRONLY | O_TRUNC),
+				(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
+	else if (redir->type == TOKEN_APPEND)
+		fd = open(redir->file, (O_CREAT | O_WRONLY | O_APPEND),
+				(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
+	return (fd);
+}
+
+int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
+{
+	t_redir	*redir;
+	int		tmp_fd;
+	int		err;
+
+	if (stdio_bckup)
+	{
+		stdio_bckup[0] = dup(STDIN_FILENO);
+		stdio_bckup[1] = dup(STDOUT_FILENO);
+	}
+	while (redirs_lst)
+	{
+		redir = (t_redir *)(redirs_lst->content);
+		tmp_fd = open_redir_file(redir);
+		if (redir->type == TOKEN_REDIR_IN)
+			err = (tmp_fd < 0 || dup2(tmp_fd, STDIN_FILENO) == -1);
+		else
+			err = (tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1);
+		if (err)
+			return (perror("Redirection error"), 1);
+		close(tmp_fd);
+		redirs_lst = redirs_lst->next;
+	}
+	return (0);
+}
+
+int	undo_redirections(int stdio_bckup[2])
+{
+	int	err;
+
+	err = 0;
+	if (dup2(stdio_bckup[0], STDIN_FILENO) == -1)
+		err = 1;
+	if (dup2(stdio_bckup[1], STDOUT_FILENO) == -1)
+		err = 1;
+	close(stdio_bckup[0]);
+	close(stdio_bckup[1]);
+	if (err)
+		return (perror("Redirection error"), 1);
+	return (0);
+}

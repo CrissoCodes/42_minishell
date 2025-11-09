@@ -10,15 +10,28 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "envctl/envctl.h"
 #include "libft.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include <stdio.h>
 
-void	pwd_cmd(void)
+int	pwd_cmd(char **cmd_args, t_hashtable env)
 {
 	char	*wd;
 
 	wd = getcwd(NULL, 0);
+	if (!wd)
+	{
+		perror("builtin: pwd");
+		return (1);
+	}
 	ft_putendl_fd(wd, STDOUT_FILENO);
 	free(wd);
+	return (0);
+	// Werror silencers
+	cmd_args = cmd_args;
+	cmd_args = NULL;
+	env = env;
+	env = NULL;
 }

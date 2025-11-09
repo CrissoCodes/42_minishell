@@ -58,7 +58,6 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 {
 	pid_t	pipe_pid;
 	pid_t	exit_status;
-	int		wstatus;
 
 	pipe_pid = fork();
 	if (pipe_pid == -1)

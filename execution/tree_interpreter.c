@@ -14,22 +14,8 @@
 #include "envctl/envctl.h"
 #include "execution/execution.h"
 
-static void	set_assignations(t_list *assig, t_hashtable env)
-{
-	while (assig)
-	{
-		set_env_var(
-			((t_assignment *)(assig->content))->name,
-			((t_assignment *)(assig->content))->value,
-			false,				// force false export? or use what is given?
-			env);
-		assig = assig->next;
-	}
-}
-
 int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
-	int	pid;
 	int	exit_status;
 
 	if (node->type == AST_SIMPLE_CMD)
@@ -47,7 +33,7 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 		return (tree_interpreter(node->left, env));
 	else if (node->type == AST_ASSIGNMENT)
 	{
-		set_assignations((t_list *)(node->data), env);
+		set_assignations((t_list *)(node->data), env, false);
 		return (0);
 	}
 	return (1);

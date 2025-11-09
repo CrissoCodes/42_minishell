@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing/tokens.h"
+#include "tokens.h"
 #include "libft/libft.h"
 #include <stdlib.h>
 

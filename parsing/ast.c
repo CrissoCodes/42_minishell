@@ -9,12 +9,12 @@ int	count_args(t_token **tokens, int indx)
 	num = 0;
 	while (tokens[indx] != NULL )
 	{
-		if (tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == false)
+		if (tokens[indx]->type == TOKEN_WORD && (is_assignment(tokens[indx]->value) == false || num > 0))
 		{
 			++num;
 			++indx;
 		}
-		else if(tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == true)
+		else if(tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == true && num == 0)
 			++indx;
 		else if (is_redir(tokens[indx]->type))
 			indx = indx +2;
@@ -43,7 +43,7 @@ t_command	*make_command(t_token **tokens, int n, bool *status, int *indx)
 	cmd->assignments = NULL;
 	while(tokens[*indx] != NULL)
 	{
-		if (tokens[*indx]->type == TOKEN_WORD && is_assignment(tokens[*indx]->value) == false)
+		if (tokens[*indx]->type == TOKEN_WORD && (is_assignment(tokens[*indx]->value) == false || i > 0))
 		{
 			cmd->arguments[i] = ft_strdup(tokens[*indx]->value);
 			++i;
@@ -72,6 +72,11 @@ t_ast_node	*make_astnode( t_node_type type, t_token **tokens, bool *status, int 
 	new->right = NULL;
 	new->root = NULL;
 	return(new);
+	// Werror silencers
+	status = status;
+	status = NULL;
+	tokens = tokens;
+	tokens = NULL;
 }
 
 t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)
@@ -141,7 +146,7 @@ t_ast_node	*parse_pipeline(t_token **tokens, bool *status, int *indx)
 		root->right = parse_cmd(tokens, status, indx);
 		root->left->root = root;
 		root->right->root = root;
-	}		
+	}
 	return(root);
 }
 
@@ -173,7 +178,7 @@ t_ast_node	*make_ast(t_token **tokens)
 	t_ast_node *root;
 	bool		status;
 	int			indx;
-	
+
 	status = SUCCESS;
 	indx = 0;
 	root = parse_compoud_cmd(tokens, &status, &indx);
