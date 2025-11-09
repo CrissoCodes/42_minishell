@@ -63,24 +63,33 @@ static int	builtin_wrap(t_command *cmd_info, t_hashtable env)
 	return (exit_status);
 }
 
-static int	exec_wrap(char **cmd_args, t_hashtable env)
+static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 {
 	char	*cmd_path;
 	char	**env_arr;
+	int		exit_status;
 
-	cmd_path = find_path(cmd_args[0], X_OK, env);
+	set_assignations(cmd_info->assignments, env, true);
+	cmd_path = find_path((cmd_info->arguments)[0], X_OK, env);
 	if (!cmd_path)
 	{
 		ft_putstr_fd("Error: command not found: ", 2);
-		ft_putendl_fd((cmd_args)[0], 2);
-		return (127);		// If cmd_name found but not executable exit status shall be 126
+		ft_putendl_fd((cmd_info->arguments)[0], 2);
+		exit_status = 127;		// If cmd_name found but not executable exit status shall be 126
 	}
-	env_arr = export_env(env);
-	execve(cmd_path, cmd_args, env_arr);
-	perror("Error executing the command");
-	free_arr(&env_arr);
-	free(cmd_path);
-	return (1);
+	else
+	{
+		env_arr = export_env(env);
+		execve(cmd_path, cmd_info->arguments, env_arr);
+		perror("Error executing the command");
+		free_arr(&env_arr);
+		free(cmd_path);
+		exit_status = 1;
+	}
+	// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
+	// destroy_ast(cmd_node); // Probably Ill store a root ptr in the env spetial vars
+	clear_env(env);
+	// exit(exit_status); // PUT BACK
 }
 
 // TODO Expandir las variables
@@ -105,12 +114,9 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 			return (perror("Error forking"), -1);
 		if (cpid == 0)
 		{
-			set_assignations(cmd_info->assignments, env, true);
-			exit_status = exec_wrap(cmd_info->arguments, env);
-			// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
-			destroy_ast(cmd_node);
-			clear_env(env);
-			exit(exit_status);
+			exec_wrap(cmd_info, env);
+			destroy_ast(cmd_node); // REMOVE
+			exit(2); // REMOVE
 		}
 		waitpid(cpid, &wstatus, 0);
 		exit_status = WEXITSTATUS(wstatus);
