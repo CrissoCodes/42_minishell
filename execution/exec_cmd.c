@@ -48,9 +48,9 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 			loc_var->value = NULL;
 			loc_var->export_env = false;
 		}
-		if (bckup.value == NULL && bckup.export_env == false)	// export can create VALUE=null but then export_env must be true
+		//if (bckup.value == NULL && bckup.export_env == false)	// export can create VALUE=null but then export_env must be true
 			unset_env_var(bckup.name, env);
-		else
+		if (!(bckup.value == NULL && bckup.export_env == false))
 			set_env_var(bckup.name, bckup.value, bckup.export_env, env);
 		free(bckup.value);
 		loc_env = loc_env->next;

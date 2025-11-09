@@ -12,7 +12,12 @@
 
 #include "envctl/envctl.h"
 
-void	unset_cmd(char *name, t_hashtable env)
+int	unset_cmd(char **cmd_args, t_hashtable env)
 {
-	unset_env_var(name, env);
+	while (*cmd_args)
+	{
+		unset_env_var(*cmd_args, env);
+		cmd_args++;
+	}
+	return (0);
 }
