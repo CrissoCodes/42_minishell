@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/02 19:47:52 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 18:45:56 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,13 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 	{
 		loc_var = (t_assignment *)(loc_env->content);
 		bckup.name = loc_var->name;
-		bckup.value = ft_strdup("abc");//loc_var->value;
+		bckup.value = loc_var->value;
 		bckup.export_env = loc_var->export_env;
-		ft_printf("in - %s : %s : %i\n", bckup.name, bckup.value, bckup.export_env);	// REMOVE
+		//ft_printf("in - %s : %s : %i\n", bckup.name, bckup.value, bckup.export_env);	// REMOVE
 		ptr = lookup_env_var(loc_var->name, env);
 		if (ptr)
 		{
-			ft_printf("env - %s : %s : %i\n", ptr->name, ptr->value, ptr->export_env);	// REMOVE
+			//ft_printf("env - %s : %s : %i\n", ptr->name, ptr->value, ptr->export_env);	// REMOVE
 			loc_var->value = ft_strdup(ptr->value);
 			loc_var->export_env = ptr->export_env;
 		}
