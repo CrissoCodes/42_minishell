@@ -36,7 +36,7 @@ void	remove_quotes(char *str, t_expansion *parameters)
 			len = ft_strlen(parameters->start_quotes);
 			ft_memmove(parameters->start_quotes, parameters->start_quotes + 1, len);
 		}
-	}	
+	}
 }
 
 int	count_new_args(char *new)
@@ -224,7 +224,7 @@ void expand_args(t_command	*cmd, t_hashtable env)
 			}
 		}
 		if (parameters.in_quotes == true)
-		{	
+		{
 			remove_quotes(cmd->arguments[i], &parameters);
 			++i;
 		}
@@ -270,7 +270,7 @@ void	expand_redirs(t_command *cmd, t_hashtable env)
 void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 {
 	t_expansion	parameters;
-	
+
 
 	parameters = (t_expansion){};
 	while (lst_assignment != NULL)
@@ -284,8 +284,17 @@ void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 			free(((t_assignment *)lst_assignment->content)->value);
 			is_quoted(parameters.line, &parameters);
 			((t_assignment *)lst_assignment->content)->value = parameters.line;
-			set_env_var(((t_assignment *)lst_assignment->content)->name, ((t_assignment *)lst_assignment->content)->value, ((t_assignment *)lst_assignment->content)->export_env, env);
 		}
+		ft_printf("Stored var: name[%s]\tvalue[%s]\texport:[%i]\n",
+			((t_assignment *)lst_assignment->content)->name,
+			((t_assignment *)lst_assignment->content)->value,
+			((t_assignment *)lst_assignment->content)->export_env
+		);	// REMOVE
+		set_env_var(
+			((t_assignment *)lst_assignment->content)->name,
+			((t_assignment *)lst_assignment->content)->value,
+			((t_assignment *)lst_assignment->content)->export_env,
+			env);
 		lst_assignment = lst_assignment->next;
 
 	}
@@ -301,8 +310,6 @@ void expand_cmd(t_command *cmd, t_hashtable env)
 	expand_args(cmd, env);
 	if (lst_assignment != NULL)
 		expand_assignment(lst_assignment, env);
-	
 	if (lst_redir != NULL)
 		expand_redirs(cmd, env);
-
 }

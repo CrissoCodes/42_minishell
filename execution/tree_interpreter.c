@@ -6,11 +6,12 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 19:41:26 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/02 19:52:06 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:22:26 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing/ast.h"
+#include "parsing/expansion.h"
 #include "envctl/envctl.h"
 #include "execution/execution.h"
 
@@ -33,7 +34,8 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 		return (tree_interpreter(node->left, env));
 	else if (node->type == AST_ASSIGNMENT)
 	{
-		set_assignations((t_list *)(node->data), env, false);
+		expand_assignment((t_list *)(node->data), env);
+		//set_assignations((t_list *)(node->data), env, false);
 		return (0);
 	}
 	return (1);

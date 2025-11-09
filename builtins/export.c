@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 20:37:06 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/23 18:13:00 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:14:27 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	export_cmd(char **cmd_args, t_hashtable env)
 		print_env(env, true, true);
 		return (0);
 	}
-	while (*cmd_args)
+	while (*cmd_args) // Check that the assignment is valid, parsing has some code I can bring here
 	{
 		ptr = ft_strchr(*cmd_args, '=');
 		if (ptr)

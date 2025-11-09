@@ -15,8 +15,8 @@ typedef struct s_expansion
 }	t_expansion;
 
 
-void expand_cmd(t_command *cmd, t_hashtable env);
-void del_args(char **args);
+void	expand_cmd(t_command *cmd, t_hashtable env);
+void	del_args(char **args);
 void	remove_quotes(char *str, t_expansion *parameters);
 void	expand_assignment(t_list *assign, t_hashtable env );
 void	is_expandable(char *arg, t_expansion *parameters);
