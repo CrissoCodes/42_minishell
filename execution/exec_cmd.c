@@ -33,18 +33,22 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 	{
 		loc_var = (t_assignment *)(loc_env->content);
 		bckup.name = loc_var->name;
-		bckup.value = loc_var->value;
+		bckup.value = ft_strdup("abc");//loc_var->value;
 		bckup.export_env = loc_var->export_env;
-		ft_printf("%s : %s : %i\n", bckup.name, bckup.value, bckup.export_env);	// REMOVE
+		ft_printf("in - %s : %s : %i\n", bckup.name, bckup.value, bckup.export_env);	// REMOVE
 		ptr = lookup_env_var(loc_var->name, env);
 		if (ptr)
 		{
+			ft_printf("env - %s : %s : %i\n", ptr->name, ptr->value, ptr->export_env);	// REMOVE
 			loc_var->value = ft_strdup(ptr->value);
 			loc_var->export_env = ptr->export_env;
 		}
 		else
+		{
 			loc_var->value = NULL;
-		if (bckup.value == NULL)
+			loc_var->export_env = false;
+		}
+		if (bckup.value == NULL && bckup.export_env == false)	// export can create VALUE=null but then export_env must be true
 			unset_env_var(bckup.name, env);
 		else
 			set_env_var(bckup.name, bckup.value, bckup.export_env, env);
@@ -55,8 +59,15 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 
 static int	builtin_wrap(t_command *cmd_info, t_hashtable env)
 {
-	int	exit_status;
+	int		exit_status;
+	t_list	*assig;
 
+	assig = cmd_info->assignments;
+	while (assig)
+	{
+		((t_assignment *)(assig->content))->export_env = true; // This could be done during parsing
+		assig = assig->next;
+	}
 	exchange_temp_env(env, cmd_info->assignments);
 	exit_status = exec_builtin(cmd_info->arguments, env);
 	exchange_temp_env(env, cmd_info->assignments);
@@ -90,6 +101,7 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	// destroy_ast(cmd_node); // Probably Ill store a root ptr in the env spetial vars
 	clear_env(env);
 	// exit(exit_status); // PUT BACK
+	exit_status = exit_status;
 }
 
 // TODO Expandir las variables
