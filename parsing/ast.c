@@ -9,12 +9,12 @@ int	count_args(t_token **tokens, int indx)
 	num = 0;
 	while (tokens[indx] != NULL )
 	{
-		if (tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == false)
+		if (tokens[indx]->type == TOKEN_WORD && (is_assignment(tokens[indx]->value) == false || num > 0))
 		{
 			++num;
 			++indx;
 		}
-		else if(tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == true)
+		else if(tokens[indx]->type == TOKEN_WORD && is_assignment(tokens[indx]->value) == true && num == 0)
 			++indx;
 		else if (is_redir(tokens[indx]->type))
 			indx = indx +2;
@@ -43,7 +43,7 @@ t_command	*make_command(t_token **tokens, int n, bool *status, int *indx)
 	cmd->assignments = NULL;
 	while(tokens[*indx] != NULL)
 	{
-		if (tokens[*indx]->type == TOKEN_WORD && is_assignment(tokens[*indx]->value) == false)
+		if (tokens[*indx]->type == TOKEN_WORD && (is_assignment(tokens[*indx]->value) == false || i > 0))
 		{
 			cmd->arguments[i] = ft_strdup(tokens[*indx]->value);
 			++i;
