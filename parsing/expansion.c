@@ -284,6 +284,7 @@ void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 			free(((t_assignment *)lst_assignment->content)->value);
 			is_quoted(parameters.line, &parameters);
 			((t_assignment *)lst_assignment->content)->value = parameters.line;
+			set_env_var(((t_assignment *)lst_assignment->content)->name, ((t_assignment *)lst_assignment->content)->value, ((t_assignment *)lst_assignment->content)->export_env, env);
 		}
 		lst_assignment = lst_assignment->next;
 
@@ -298,8 +299,10 @@ void expand_cmd(t_command *cmd, t_hashtable env)
 	lst_redir = cmd->redirs;
 	lst_assignment = cmd->assignments;
 	expand_args(cmd, env);
-	if (lst_redir != NULL)
-		expand_redirs(cmd, env);
 	if (lst_assignment != NULL)
 		expand_assignment(lst_assignment, env);
+	
+	if (lst_redir != NULL)
+		expand_redirs(cmd, env);
+
 }

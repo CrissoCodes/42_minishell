@@ -86,7 +86,7 @@ t_ast_node *make_astnode(t_node_type type, t_token **tokens, bool *status, int *
 bool is_redir(t_token_type type);
 void		add_redir(t_list **redirs, t_token **tokens, bool *status, int *indx);
 bool	is_assignment(char	*str);
-void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx);
+void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx, bool export);
 void		print_tree(t_ast_node *root, int level);
 void	destroy_ast(t_ast_node	*root);
 
