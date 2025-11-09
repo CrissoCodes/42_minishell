@@ -45,7 +45,7 @@ void print_tree( t_ast_node *root, int level )
 
       while (((t_command *)root->data)->arguments[i] != NULL)
       {
-      
+
         ft_printf("%s ", ((t_command *)root->data)->arguments[i]);
         ++i;
       }
@@ -76,6 +76,7 @@ void del_assingment(void *ptr)
 
   assignment = (t_assignment *)ptr;
   free(assignment->name);
+  free(assignment->value);
   free(assignment);
 }
 void del_args(char  **args)
@@ -107,12 +108,12 @@ void	destroy_node(t_ast_node *node)
       del_args(((t_command *)node->data)->arguments);
     if (((t_command *)node->data)->redirs != NULL)
       ft_lstclear(&(((t_command *)node->data)->redirs), del_reddir);
-    free(node->data);  
+    free(node->data);
   }
   if (node->type == AST_ASSIGNMENT)
   {
     if (((t_list *)node->data) != NULL)
-      ft_lstclear((t_list **)&node->data, del_assingment);    
+      ft_lstclear((t_list **)&node->data, del_assingment);
   }
   free(node);
 }

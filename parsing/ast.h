@@ -17,14 +17,6 @@ typedef enum	e_node_type
 	AST_PARENTHESES,
 	AST_ASSIGNMENT
 }	t_node_type;
-/* Cris comenta:
-Dudas con respecto a la utilidad de un nodo PARENTHESES.
-Creo que el manejo de una subshell se sale de lo que nos pide el subject.
-Si los parentesis en el input sólo sirven para determinar prioridad de ejecución
-(como parece indicar el subject), y no tienen importancia "semantica", este tipo
-de nodo es redundante con la propia estructura del arbol. Tampoco es que estorbe
-para la ejecución de todos modos.
-*/
 
 // typedef enum	e_redir_type
 // {
@@ -43,10 +35,6 @@ typedef struct	s_command
 	int		n_args;
 	t_list	*redirs; // lista de t_redir or t_heredoc
 }	t_command;
-/* Cris comenta:
-Si utilizamos t_redir y t_heredoc indistintamente como contenido en la t_list
-*redirs, no tengo manera de saber que tipo de dato estoy recibiendo.
-*/
 
 typedef struct	s_heredoc
 {
@@ -81,10 +69,6 @@ typedef struct s_ast_node
 	struct s_ast_node	*right;
 	struct s_ast_node	*root;
 }	t_ast_node;
-/* Cris comenta:
-A lo mejor podríamos añadir un puntero al parent_node. Por la flexibilidad que
-aporta, sobretodo para liberarlo a la hora de evitar leaks.
-*/
 
 // A recursive descent parser is a top-down parser that processes input based on a set of recursive functions,
 // where each function corresponds to a grammar rule. It parses the input from left to right, constructing a parse tree
@@ -105,7 +89,5 @@ bool	is_assignment(char	*str);
 void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx);
 void		print_tree(t_ast_node *root, int level);
 void	destroy_ast(t_ast_node	*root);
-void expand_variable(t_command *cmd, t_hashtable env);
-void del_args(char **args);
 
 #endif

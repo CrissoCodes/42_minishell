@@ -29,10 +29,11 @@ void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *in
 	{
 		new_assignment->export_env = false;
 		new_assignment->name = ft_strdup(tokens[*indx]->value);
-		new_assignment->value = ft_strchr(tokens[*indx]->value, '=');
+		new_assignment->value = ft_strchr(new_assignment->name, '=');
 		*new_assignment->value = '\0';
-		++new_assignment->value;
+		new_assignment->value = ft_strdup(new_assignment->value + 1);
 		++*indx;
+		ft_printf(" new value = %s name = %s\n", new_assignment->value, new_assignment->name);
 	}
 	new_node = ft_lstnew(new_assignment);
 	ft_lstadd_back(assignment, new_node);
