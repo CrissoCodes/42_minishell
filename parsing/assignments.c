@@ -37,4 +37,7 @@ void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *in
 	}
 	new_node = ft_lstnew(new_assignment);
 	ft_lstadd_back(assignment, new_node);
+	// Werror silencers
+	status = status;
+	status = NULL;
 }

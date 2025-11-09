@@ -72,6 +72,11 @@ t_ast_node	*make_astnode( t_node_type type, t_token **tokens, bool *status, int 
 	new->right = NULL;
 	new->root = NULL;
 	return(new);
+	// Werror silencers
+	status = status;
+	status = NULL;
+	tokens = tokens;
+	tokens = NULL;
 }
 
 t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx)

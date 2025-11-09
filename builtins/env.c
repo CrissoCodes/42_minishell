@@ -12,7 +12,11 @@
 
 #include "envctl/envctl.h"
 
-void	env_cmd(t_hashtable env)
+int	env_cmd(char **cmd_args, t_hashtable env)
 {
 	print_env(env, true, false);
+	return (0);
+	// Werror silencers
+	cmd_args = cmd_args;
+	cmd_args = NULL;
 }

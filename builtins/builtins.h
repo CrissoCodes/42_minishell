@@ -13,12 +13,29 @@
 #ifndef BUILTINS_H
 # define BUILTINS_H
 # include "envctl/envctl.h"
+# include <stdbool.h>
 
-void	pwd_cmd(void);
-int		cd_cmd(char *path);
-void	echo_cmd(char *s, int flagN);
-void	env_cmd(t_hashtable env);
-void	unset_cmd(char *name, t_hashtable env);
-void	export_cmd(char *argument, t_hashtable env);
+typedef enum e_builtin_type
+{
+	NOT_BUILTIN = -1,
+	ECHO_CMD = 0,
+	CD_CMD,
+	PWD_CMD,
+	EXPORT_CMD,
+	UNSET_CMD,
+	ENV_CMD,
+	EXIT_CMD
+}	t_builtin_type;
+
+typedef int	(*t_builtin_cmd)(char **cmd_args, t_hashtable env);
+
+t_builtin_type	which_builtin(char *cmd);
+int				exec_builtin(char **cmd_args, t_hashtable env);
+int				pwd_cmd(char **cmd_args, t_hashtable env);
+int				cd_cmd(char **cmd_args, t_hashtable env);
+int				echo_cmd(char **cmd_args, t_hashtable env);
+int				env_cmd(char **cmd_args, t_hashtable env);
+int				unset_cmd(char **cmd_args, t_hashtable env);
+int				export_cmd(char **cmd_args, t_hashtable env);
 
 #endif
