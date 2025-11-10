@@ -284,8 +284,8 @@ void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 			free(((t_assignment *)lst_assignment->content)->value);
 			is_quoted(parameters.line, &parameters);
 			((t_assignment *)lst_assignment->content)->value = parameters.line;
-			set_env_var(((t_assignment *)lst_assignment->content)->name, ((t_assignment *)lst_assignment->content)->value, ((t_assignment *)lst_assignment->content)->export_env, env);
 		}
+		set_env_var(((t_assignment *)lst_assignment->content)->name, ((t_assignment *)lst_assignment->content)->value, ((t_assignment *)lst_assignment->content)->export_env, env);
 		lst_assignment = lst_assignment->next;
 
 	}
