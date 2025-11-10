@@ -286,19 +286,8 @@ void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 			is_quoted(parameters.line, &parameters);
 			assignment->value = parameters.line;
 		}
-		/*ft_printf("Stored var: name[%s]\tvalue[%s]\texport:[%i]\n",
-			assignment->name,
-			assignment->value,
-			assignment->export_env
-		);	// REMOVE
-		set_env_var(
-			assignment->name,
-			assignment->value,
-			assignment->export_env,
-			env);*/
 		switch_enviroment_variable(env, assignment);
 		lst_assignment = lst_assignment->next;
-
 	}
 }
 
