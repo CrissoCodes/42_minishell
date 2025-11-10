@@ -2,6 +2,7 @@
 # define EXPANSION_H
 
 # include "ast.h"
+# include "envctl/envctl.h"
 
 typedef struct s_expansion
 {

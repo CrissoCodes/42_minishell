@@ -269,32 +269,34 @@ void	expand_redirs(t_command *cmd, t_hashtable env)
 }
 void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 {
-	t_expansion	parameters;
-
+	t_expansion		parameters;
+	t_assignment	*assignment;
 
 	parameters = (t_expansion){};
 	while (lst_assignment != NULL)
 	{
+		assignment = (t_assignment *)lst_assignment->content;
 		parameters.in_quotes = false;
-		is_expandable(((t_assignment *)lst_assignment->content)->value, &parameters);
+		is_expandable(assignment->value, &parameters);
 		if (parameters.name != NULL && parameters.expand_var == true)
 		{
-			substitute_var(((t_assignment *)lst_assignment->content)->value, env, &parameters);
+			substitute_var(assignment->value, env, &parameters);
 			//no tokeniza solo hace split
-			free(((t_assignment *)lst_assignment->content)->value);
+			free(assignment->value);
 			is_quoted(parameters.line, &parameters);
-			((t_assignment *)lst_assignment->content)->value = parameters.line;
+			assignment->value = parameters.line;
 		}
-		ft_printf("Stored var: name[%s]\tvalue[%s]\texport:[%i]\n",
-			((t_assignment *)lst_assignment->content)->name,
-			((t_assignment *)lst_assignment->content)->value,
-			((t_assignment *)lst_assignment->content)->export_env
+		/*ft_printf("Stored var: name[%s]\tvalue[%s]\texport:[%i]\n",
+			assignment->name,
+			assignment->value,
+			assignment->export_env
 		);	// REMOVE
 		set_env_var(
-			((t_assignment *)lst_assignment->content)->name,
-			((t_assignment *)lst_assignment->content)->value,
-			((t_assignment *)lst_assignment->content)->export_env,
-			env);
+			assignment->name,
+			assignment->value,
+			assignment->export_env,
+			env);*/
+		switch_enviroment_variable(env, assignment);
 		lst_assignment = lst_assignment->next;
 
 	}
@@ -308,8 +310,8 @@ void expand_cmd(t_command *cmd, t_hashtable env)
 	lst_redir = cmd->redirs;
 	lst_assignment = cmd->assignments;
 	expand_args(cmd, env);
-	if (lst_assignment != NULL)
-		expand_assignment(lst_assignment, env);
 	if (lst_redir != NULL)
 		expand_redirs(cmd, env);
+	if (lst_assignment != NULL)
+		expand_assignment(lst_assignment, env);
 }

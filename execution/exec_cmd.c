@@ -24,7 +24,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
+/*static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 {
 	t_envvar		*ptr;
 	t_envvar		bckup;
@@ -56,22 +56,22 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 		free(bckup.value);
 		loc_env = loc_env->next;
 	}
-}
+}*/
 
 static int	builtin_wrap(t_command *cmd_info, t_hashtable env)
 {
 	int		exit_status;
 	t_list	*assig;
 
-	assig = cmd_info->assignments;
+	/*assig = cmd_info->assignments;
 	while (assig)
 	{
 		((t_assignment *)(assig->content))->export_env = true; // This could be done during parsing
 		assig = assig->next;
-	}
-	exchange_temp_env(env, cmd_info->assignments);
+	}*/
+	//exchange_temp_env(env, cmd_info->assignments);
 	exit_status = exec_builtin(cmd_info->arguments, env);
-	exchange_temp_env(env, cmd_info->assignments);
+	//exchange_temp_env(env, cmd_info->assignments);
 	return (exit_status);
 }
 
@@ -137,5 +137,6 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		exit_status = WEXITSTATUS(wstatus);
 	}
 	undo_redirections(stdio_bckup);
+	switch_enviroment(env, cmd_info->assignments);
 	return (exit_status);
 }
