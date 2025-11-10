@@ -286,6 +286,8 @@ void	expand_assignment(t_list *lst_assignment, t_hashtable env)
 			is_quoted(parameters.line, &parameters);
 			assignment->value = parameters.line;
 		}
+		if (parameters.in_quotes == true)
+			remove_quotes(assignment->value, &parameters);
 		switch_enviroment_variable(env, assignment);
 		lst_assignment = lst_assignment->next;
 	}
