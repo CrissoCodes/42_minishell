@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:58:04 by karlarod          #+#    #+#             */
-/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/11 22:40:37 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,8 +165,8 @@ t_token	**tokenize_line(char	*line)
 	t_arg_lexer	lexer;
 
 	lexer = (t_arg_lexer){};
-	if (*line == '\0')
-		return (NULL);
+	//if (*line == '\0') // This caused a segfault on make_ast when empty line
+	//	return (NULL);
 	lexer_init(&lexer, line);
 	if(lexer.status != LEX_OK)
 		return(lexer_handle_error(&lexer), NULL);

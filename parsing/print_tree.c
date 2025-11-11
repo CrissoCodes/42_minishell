@@ -120,6 +120,8 @@ void	destroy_node(t_ast_node *node)
 
 void destroy_ast(t_ast_node *node)
 {
+  if (!node)
+    return ;
   if (node->root != NULL)
     node = search_root(node);
   destroy_node(node);
