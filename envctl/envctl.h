@@ -15,6 +15,7 @@
 
 # include <stdbool.h>
 # include "libft.h"
+# include "parsing/ast.h"
 
 typedef struct s_enviroment_variable
 {
@@ -39,5 +40,8 @@ void			unset_env_var(char *name, t_hashtable env);
 void			print_env(t_hashtable env, bool export_only, bool sorted);
 char			**export_env(t_hashtable env);
 void			clear_env(t_hashtable env);
+int				switch_enviroment(t_hashtable env, t_list *loc_env);
+int				switch_enviroment_variable(t_hashtable env,
+					t_assignment *loc_var);
 
 #endif

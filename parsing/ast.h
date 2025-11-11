@@ -4,7 +4,7 @@
 # include <stdbool.h>
 # include "libft/libft.h"
 # include "tokens.h"
-# include "envctl/envctl.h"
+//# include "envctl/envctl.h"
 # define SUCCESS true
 # define FAILED false
 
@@ -77,17 +77,17 @@ typedef struct s_ast_node
 t_ast_node	*make_ast(t_token **tokens);
 //void	parse_handle_error(t_ast_node **ast);
 //void	destroy_ast(t_ast_node **ast);
-t_ast_node *parse_simple_cmd(t_token **tokens, bool *status, int *indx);
-t_ast_node *parse_cmd(t_token **tokens, bool *status, int *indx);
-t_ast_node *parse_compoud_cmd(t_token **tokens, bool *status, int *indx);
-t_ast_node *parse_pipeline(t_token **tokens, bool *status, int *indx);
+t_ast_node	*parse_simple_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node	*parse_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node	*parse_compoud_cmd(t_token **tokens, bool *status, int *indx);
+t_ast_node	*parse_pipeline(t_token **tokens, bool *status, int *indx);
 //t_ast_node *parse_subshell(t_token **tokens, bool *status);
-t_ast_node *make_astnode(t_node_type type, t_token **tokens, bool *status, int *indx);
-bool is_redir(t_token_type type);
+t_ast_node	*make_astnode(t_node_type type, t_token **tokens, bool *status, int *indx);
+bool		is_redir(t_token_type type);
 void		add_redir(t_list **redirs, t_token **tokens, bool *status, int *indx);
-bool	is_assignment(char	*str);
-void	add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx, bool export);
+bool		is_assignment(char	*str);
+void		add_assignment(t_list **assignment, t_token **tokens, bool *status, int *indx, bool export);
 void		print_tree(t_ast_node *root, int level);
-void	destroy_ast(t_ast_node	*root);
+void		destroy_ast(t_ast_node	*root);
 
 #endif

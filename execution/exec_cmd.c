@@ -6,13 +6,14 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 18:45:56 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:25:31 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 #include "builtins/builtins.h"
 #include "parsing/ast.h"
+#include "parsing/expansion.h"
 #include "envctl/envctl.h"
 #include "utils/utils.h"
 #include <fcntl.h>
@@ -23,7 +24,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
+/*static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 {
 	t_envvar		*ptr;
 	t_envvar		bckup;
@@ -55,22 +56,22 @@ static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 		free(bckup.value);
 		loc_env = loc_env->next;
 	}
-}
+}*/
 
 static int	builtin_wrap(t_command *cmd_info, t_hashtable env)
 {
 	int		exit_status;
 	t_list	*assig;
 
-	assig = cmd_info->assignments;
+	/*assig = cmd_info->assignments;
 	while (assig)
 	{
 		((t_assignment *)(assig->content))->export_env = true; // This could be done during parsing
 		assig = assig->next;
-	}
-	exchange_temp_env(env, cmd_info->assignments);
+	}*/
+	//exchange_temp_env(env, cmd_info->assignments);
 	exit_status = exec_builtin(cmd_info->arguments, env);
-	exchange_temp_env(env, cmd_info->assignments);
+	//exchange_temp_env(env, cmd_info->assignments);
 	return (exit_status);
 }
 
@@ -80,7 +81,7 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	char	**env_arr;
 	int		exit_status;
 
-	set_assignations(cmd_info->assignments, env, true);
+	//set_assignations(cmd_info->assignments, env, true);
 	cmd_path = find_path((cmd_info->arguments)[0], X_OK, env);
 	if (!cmd_path)
 	{
@@ -114,7 +115,9 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	int			stdio_bckup[2];
 
 	cmd_info = (t_command *)(cmd_node->data);
-	set_redirections(cmd_info->redirs, stdio_bckup);
+	expand_cmd(cmd_info, env);
+	if (set_redirections(cmd_info->redirs, stdio_bckup))
+		return (1);
 	if (cmd_info->arguments == NULL)
 		exit_status = 0;
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
@@ -134,5 +137,6 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		exit_status = WEXITSTATUS(wstatus);
 	}
 	undo_redirections(stdio_bckup);
+	switch_enviroment(env, cmd_info->assignments);
 	return (exit_status);
 }

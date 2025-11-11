@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 00:03:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 00:03:42 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/09 20:03:00 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,22 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <stdio.h>
+
+int	undo_redirections(int stdio_bckup[2])
+{
+	int	err;
+
+	err = 0;
+	if (dup2(stdio_bckup[0], STDIN_FILENO) == -1)
+		err = 1;
+	if (dup2(stdio_bckup[1], STDOUT_FILENO) == -1)
+		err = 1;
+	close(stdio_bckup[0]);
+	close(stdio_bckup[1]);
+	if (err)
+		return (perror("Redirection error"), 1);
+	return (0);
+}
 
 static int	open_redir_file(t_redir *redir)
 {
@@ -52,25 +68,14 @@ int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
 		else
 			err = (tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1);
 		if (err)
-			return (perror("Redirection error"), 1);
+		{
+			perror("Redirection error");
+			undo_redirections(stdio_bckup);
+			return (1);
+		}
 		close(tmp_fd);
 		redirs_lst = redirs_lst->next;
 	}
 	return (0);
 }
 
-int	undo_redirections(int stdio_bckup[2])
-{
-	int	err;
-
-	err = 0;
-	if (dup2(stdio_bckup[0], STDIN_FILENO) == -1)
-		err = 1;
-	if (dup2(stdio_bckup[1], STDOUT_FILENO) == -1)
-		err = 1;
-	close(stdio_bckup[0]);
-	close(stdio_bckup[1]);
-	if (err)
-		return (perror("Redirection error"), 1);
-	return (0);
-}
