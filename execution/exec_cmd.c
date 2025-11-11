@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 20:25:31 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/11 23:19:17 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <readline/readline.h>
 
 /*static void	exchange_temp_env(t_hashtable env, t_list *loc_env)
 {
@@ -101,6 +102,7 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
 	// destroy_ast(cmd_node); // Probably Ill store a root ptr in the env spetial vars
 	clear_env(env);
+	rl_clear_history();
 	// exit(exit_status); // PUT BACK
 	exit_status = exit_status;
 }

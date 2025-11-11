@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 19:41:26 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 20:22:26 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/11 22:23:43 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {
 	int	exit_status;
 
+	if (!node)
+		return (0);
 	if (node->type == AST_SIMPLE_CMD)
 		return (execute_command(node, env));
 	else if (node->type == AST_PIPE)
