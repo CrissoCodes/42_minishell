@@ -47,6 +47,7 @@ void	lexer_squote_state(t_arg_lexer *lexer)
 		else if (lexer->line[lexer->pos] == '\'' && lexer->state == LEX_IN_SQUOTES)
 		{
 			lexer->state = LEX_IN_WORD;
+			++lexer->pos;
 			return;
 		}
 		++lexer->pos;
@@ -64,6 +65,7 @@ void	lexer_dquote_state(t_arg_lexer *lexer)
 		else if (lexer->line[lexer->pos] == '"' && lexer->state == LEX_IN_DQUOTES)
 		{
 			lexer->state = LEX_IN_WORD;
+			++lexer->pos;
 			return;
 		}
 		// else if (lexer->line[lexer->pos] == '$')
