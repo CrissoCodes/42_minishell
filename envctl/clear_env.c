@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "envctl.h"
+#include "parsing/ast.h"
 #include "libft.h"
 #include <stdlib.h>
 
@@ -24,6 +25,11 @@ static void	del_envvar(void *envar)
 	free(var);
 }
 
+static void	destroy_ast_mask(void *root)
+{
+	destroy_ast((t_ast_node *)root);
+}
+
 void	clear_env(t_hashtable env)
 {
 	size_t	i;
@@ -34,5 +40,7 @@ void	clear_env(t_hashtable env)
 		ft_lstclear(&env[i], del_envvar);
 		i++;
 	}
+	ft_lstclear(&env[EXITSTAT_VAR], del_envvar);
+	ft_lstclear(&env[AST_VAR], destroy_ast_mask);
 	ft_bzero(env, sizeof(t_hashtable));
 }

@@ -25,8 +25,10 @@ typedef struct s_enviroment_variable
 }	t_envvar;
 
 # define HASHSIZE 101
+# define EXITSTAT_VAR (HASHSIZE + 1)
+# define AST_VAR (HASHSIZE + 2)
 
-typedef t_list	*t_hashtable[HASHSIZE];
+typedef t_list	*t_hashtable[HASHSIZE + 2];
 // Remember to init pointers to Null
 
 unsigned int	hash(char *s);
@@ -43,5 +45,7 @@ void			clear_env(t_hashtable env);
 int				switch_enviroment(t_hashtable env, t_list *loc_env);
 int				switch_enviroment_variable(t_hashtable env,
 					t_assignment *loc_var);
+void			set_exit_status_var(int value, t_hashtable env);
+void			store_ast(t_ast_node *root, t_hashtable env);
 
 #endif
