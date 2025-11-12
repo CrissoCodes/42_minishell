@@ -63,9 +63,11 @@ int	main(void)
 		tokens = tokenize_line(input);
 		//print_tokens(tokens);				// REMOVE
 		root = make_ast(tokens);
+		store_ast(root, env);
 		//print_tree(root, 0);				// REMOVE
 		tree_interpreter(root, env);
-		destroy_ast(root);
+		//destroy_ast(root);
+		store_ast(NULL, env);
 		while (wait(NULL) != -1)
 			continue ;
 	}

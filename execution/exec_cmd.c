@@ -132,7 +132,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		if (cpid == 0)
 		{
 			exec_wrap(cmd_info, env);
-			destroy_ast(cmd_node); // REMOVE
+			//destroy_ast(cmd_node); // REMOVE
 			exit(2); // REMOVE
 		}
 		waitpid(cpid, &wstatus, 0);
@@ -140,5 +140,6 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	}
 	undo_redirections(stdio_bckup);
 	switch_enviroment(env, cmd_info->assignments);
+	set_exit_status_var(exit_status, env);
 	return (exit_status);
 }
