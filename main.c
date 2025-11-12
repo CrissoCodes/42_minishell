@@ -25,13 +25,8 @@
 
 char	*rl_gets(void)
 {
-	static char *line_read = (char *) NULL;
+	char *line_read;
 
-	if (line_read)
-	{
-		free(line_read);
-		line_read = (char *) NULL;
-	}
 	line_read = readline("\n> ");
 	if (line_read && *line_read)
 		add_history(line_read);
@@ -49,11 +44,6 @@ int	main(void)
 	while (1)
 	{
 		input = rl_gets();
-		if (!ft_strncmp("exit", input, 5))
-		{
-			free(input);
-			break ;
-		}
 		/*if (!input)
 			ft_printf("[%s]\n", "(null)");
 		else if (!input[0])
@@ -61,6 +51,7 @@ int	main(void)
 		else
 			ft_printf("[%s]\n", input);*/
 		tokens = tokenize_line(input);
+		free(input);
 		//print_tokens(tokens);				// REMOVE
 		root = make_ast(tokens);
 		store_ast(root, env);
@@ -71,7 +62,5 @@ int	main(void)
 		while (wait(NULL) != -1)
 			continue ;
 	}
-	rl_clear_history();
-	clear_env(env);
-	return(EXIT_SUCCESS);
+	return(EXIT_FAILURE);
 }

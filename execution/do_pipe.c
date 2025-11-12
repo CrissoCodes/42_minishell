@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <readline/readline.h>
 
 static void	close_pipe(int pipefd[2])
 {
@@ -68,6 +69,7 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
 		//destroy_ast(node);
 		clear_env(env);
+		rl_clear_history();
 		exit(exit_status);
 	}
 	return (pipe_pid);

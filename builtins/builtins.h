@@ -37,5 +37,6 @@ int				echo_cmd(char **cmd_args, t_hashtable env);
 int				env_cmd(char **cmd_args, t_hashtable env);
 int				unset_cmd(char **cmd_args, t_hashtable env);
 int				export_cmd(char **cmd_args, t_hashtable env);
+int				exit_cmd(char **cmd_args, t_hashtable env);
 
 #endif

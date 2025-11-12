@@ -25,7 +25,7 @@ int	exec_builtin(char **cmd_args, t_hashtable env)
 		&export_cmd,
 		&unset_cmd,
 		&env_cmd,
-//		&exit_cmd,
+		&exit_cmd,
 		NULL
 	};
 
