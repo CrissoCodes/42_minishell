@@ -25,8 +25,8 @@ typedef struct s_enviroment_variable
 }	t_envvar;
 
 # define HASHSIZE 101
-# define EXITSTAT_VAR (HASHSIZE + 1)
-# define AST_VAR (HASHSIZE + 2)
+# define EXITSTAT_VAR (HASHSIZE)
+# define AST_VAR (HASHSIZE + 1)
 
 typedef t_list	*t_hashtable[HASHSIZE + 2];
 // Remember to init pointers to Null
