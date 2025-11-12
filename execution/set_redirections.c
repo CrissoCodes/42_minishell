@@ -78,4 +78,3 @@ int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
 	}
 	return (0);
 }
-

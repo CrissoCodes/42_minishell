@@ -29,7 +29,6 @@ typedef struct s_enviroment_variable
 # define AST_VAR (HASHSIZE + 1)
 
 typedef t_list	*t_hashtable[HASHSIZE + 2];
-// Remember to init pointers to Null
 
 unsigned int	hash(char *s);
 void			init_env(t_hashtable env, char **env_import);

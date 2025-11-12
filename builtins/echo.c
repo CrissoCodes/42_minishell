@@ -46,10 +46,10 @@ static char	**get_flags(char **cmd_args, char *flag_list, int *flag_buff)
 int	echo_cmd(char **cmd_args, t_hashtable env)
 {
 	char	**text;
-	int		flagN;
+	int		flag_n;
 
-	flagN = 0;
-	text = get_flags(cmd_args, "n", &flagN);
+	flag_n = 0;
+	text = get_flags(cmd_args, "n", &flag_n);
 	while (*text)
 	{
 		ft_putstr_fd(*text, STDOUT_FILENO);
@@ -57,7 +57,7 @@ int	echo_cmd(char **cmd_args, t_hashtable env)
 		if (*text)
 			ft_putchar_fd(' ', STDOUT_FILENO);
 	}
-	if (flagN == 0)
+	if (flag_n == 0)
 		ft_putchar_fd('\n', STDOUT_FILENO);
 	return (0);
 	// Werror silencers

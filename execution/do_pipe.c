@@ -66,8 +66,6 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 	if (pipe_pid == 0)
 	{
 		exit_status = redir_and_cascade(rigth, pipefd, node, env);
-		// Clean up EVERYTHING, full on exit command : the env, the tree, any allocation when interpreting the tree, the history, the prompt (maybe I can isolate part of it forking and premptively clearing everything unecessary, but then how do I handle upstream changes to the enviroment?)
-		//destroy_ast(node);
 		clear_env(env);
 		rl_clear_history();
 		exit(exit_status);
@@ -86,14 +84,10 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 		return (perror("Error creating the pipe"), -1);
 	pipe_pid = set_half_pipe(false, pipefd, node, env);
 	if (pipe_pid == -1)
-	{
-		return (-1);
-	}
+		return (1);
 	pipe_pid = set_half_pipe(true, pipefd, node, env);
 	if (pipe_pid == -1)
-	{
-		return (-1);
-	}
+		return (1);
 	close_pipe(pipefd);
 	if (!(node->root) || node->root->type != AST_PIPE)
 	{

@@ -25,6 +25,6 @@ void	store_ast(t_ast_node *root, t_hashtable env)
 
 	if (env[AST_VAR])
 		ft_lstclear(&(env[AST_VAR]), destroy_ast_mask);
-	var_lst = ft_lstnew(root); 							// can fail
+	var_lst = ft_lstnew(root);							// can fail
 	ft_lstadd_front(&(env[AST_VAR]), var_lst);
 }

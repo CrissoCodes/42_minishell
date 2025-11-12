@@ -26,6 +26,7 @@ static void	print_envar_list(t_list	*list, bool export_only)
 static void	do_nothing(void *a)
 {
 	void	*b;
+
 	b = a;
 	a = b;
 }
@@ -51,7 +52,7 @@ static t_list	*sort_env(t_hashtable env)
 			res_lst_node = &res_lst;
 			while (*res_lst_node
 				&& ft_strncmp(((t_envvar *)((*res_lst_node)->content))->name,
-					((t_envvar *)(new_node->content))->name , -1) < 0)
+				((t_envvar *)(new_node->content))->name, -1) < 0)
 				res_lst_node = &((*res_lst_node)->next);
 			ft_lstadd_front(res_lst_node, new_node);
 			hash_lst = hash_lst->next;

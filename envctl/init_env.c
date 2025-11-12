@@ -55,7 +55,7 @@ void	init_env(t_hashtable env, char **env_import)
 
 void	init_env_with_environ(t_hashtable env)
 {
-	extern char **environ;
+	extern char	**environ;
 
 	init_env(env, environ);
 }

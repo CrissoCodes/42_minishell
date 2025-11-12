@@ -31,7 +31,7 @@ void	set_exit_status_var(int value, t_hashtable env)
 		var->name = ft_strdup(name);						// can fail
 		var->value = ft_itoa(value);					// can fail
 		var->export_env = false;
-		var_lst = ft_lstnew(var); 							// can fail
+		var_lst = ft_lstnew(var);							// can fail
 		ft_lstadd_front(&(env[EXITSTAT_VAR]), var_lst);
 	}
 }

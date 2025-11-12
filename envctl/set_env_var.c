@@ -13,12 +13,6 @@
 #include "envctl.h"
 #include <stdlib.h>
 
-/*
-Uses:
-	NAME=VALUE : set_env_var(NAME, VALUE, Null, env)
-	export NAME=VALUE : set_env_var(NAME, VALUE, True, env)
-	export NAME : set_env_var(NAME, Null, True, env)
-*/
 void	set_env_var(char *name, char *value, bool export_env, t_hashtable env)
 {
 	t_envvar	*var;
@@ -44,7 +38,7 @@ void	set_env_var(char *name, char *value, bool export_env, t_hashtable env)
 		if (value)
 			var->value = ft_strdup(value);					// can fail
 		var->export_env = export_env;
-		var_lst = ft_lstnew(var); 							// can fail
+		var_lst = ft_lstnew(var);							// can fail
 		ft_lstadd_front(&(env[hash(name)]), var_lst);
 	}
 }

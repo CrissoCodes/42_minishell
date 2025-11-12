@@ -25,7 +25,7 @@
 
 char	*rl_gets(void)
 {
-	char *line_read;
+	char	*line_read;
 
 	line_read = readline("\n> ");
 	if (line_read && *line_read)
@@ -62,5 +62,7 @@ int	main(void)
 		while (wait(NULL) != -1)
 			continue ;
 	}
-	return(EXIT_FAILURE);
+	clear_env(env);
+	rl_clear_history();
+	return (EXIT_FAILURE);
 }
