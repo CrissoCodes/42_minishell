@@ -122,7 +122,7 @@ void lexer_init(t_arg_lexer	*lexer, char *line)
 {
 	lexer->line = line;
 	lexer->size = 32;
-	lexer->tokens = malloc(32 * sizeof(t_token));
+	lexer->tokens = ft_calloc(32, sizeof(t_token));
 	if (lexer->tokens == NULL)
 		lexer->status = LEX_ERR_ALLOC;
 }

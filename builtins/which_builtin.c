@@ -31,7 +31,7 @@ t_builtin_type	which_builtin(char *cmd)
 	i = 0;
 	while (builtins[i])
 	{
-		if (!ft_strncmp(builtins[i], cmd, ft_strlen(cmd)))
+		if (!ft_strncmp(builtins[i], cmd, -1))
 			return (i); // enum builtin_cmd 0 is NOT_BUILTIN
 		i++;
 	}

@@ -27,7 +27,8 @@ char	*rl_gets(void)
 {
 	char	*line_read;
 
-	line_read = readline("\n> ");
+	line_read = readline("> ");
+	//line_read = readline("");
 	if (line_read && *line_read)
 		add_history(line_read);
 	return (line_read);

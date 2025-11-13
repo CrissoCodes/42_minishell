@@ -17,14 +17,14 @@ t_envvar	*lookup_env_var(char *name, t_hashtable env)
 {
 	t_list	*key_list;
 
-	if (!ft_strncmp(name, "?", ft_strlen(name)))
+	if (!ft_strncmp(name, "?", -1))
 		key_list = env[EXITSTAT_VAR];
 	else
 		key_list = env[hash(name)];
 	while (key_list)
 	{
 		if (!ft_strncmp(((t_envvar *)(key_list->content))->name,
-			name, ft_strlen(name)))
+			name, -1))
 			return ((t_envvar *)(key_list->content));
 		key_list = key_list->next;
 	}

@@ -34,8 +34,8 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	cmd_path = find_path((cmd_info->arguments)[0], X_OK, env);
 	if (!cmd_path)
 	{
-		ft_putstr_fd("Error: command not found: ", 2);
-		ft_putendl_fd((cmd_info->arguments)[0], 2);
+		ft_putstr_fd((cmd_info->arguments)[0], 2);
+		ft_putendl_fd(": command not found", 2);
 		exit_status = 127;		// If cmd_name found but not executable exit status shall be 126
 	}
 	else
@@ -64,7 +64,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	expand_cmd(cmd_info, env);
 	if (set_redirections(cmd_info->redirs, stdio_bckup))
 		return (1);
-	if (cmd_info->arguments == NULL)
+	if (cmd_info->arguments == NULL || cmd_info->arguments[0] == NULL)
 		exit_status = 0;
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
 		exit_status = exec_builtin(cmd_info->arguments, env);

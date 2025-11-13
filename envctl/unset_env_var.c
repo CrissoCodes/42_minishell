@@ -22,7 +22,7 @@ static t_list	**lookup_env_lst(char *name, t_hashtable env)
 	while (*key_list)
 	{
 		if (!ft_strncmp(((t_envvar *)((*key_list)->content))->name,
-			name, ft_strlen(name)))
+			name, -1))
 			return (key_list);
 		key_list = &((*key_list)->next);
 	}
