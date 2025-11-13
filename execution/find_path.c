@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include <sys/stat.h>
 
 static char	*path_join(char *root, char *branch)
 {
@@ -39,7 +40,19 @@ static char	*path_join(char *root, char *branch)
 	return (path);
 }
 
-char	*find_path(char *file_name, int mode, t_hashtable env)
+static int	is_exe(char *path)
+{
+	struct stat file;
+
+	if (access(path, X_OK))
+		return (0);
+	stat(path, &file);
+	if (S_ISREG(file.st_mode))
+		return (1);
+	return (0);
+}
+
+char	*find_path(char *file_name, t_hashtable env)
 {
 	char	**path;
 	char	*file_path;
@@ -58,7 +71,7 @@ char	*find_path(char *file_name, int mode, t_hashtable env)
 	while (path && path[tmp])
 	{
 		file_path = path_join(path[tmp], file_name);
-		if (!access(file_path, mode))
+		if (is_exe(file_path))
 			break ;
 		free(file_path);
 		file_path = NULL;
