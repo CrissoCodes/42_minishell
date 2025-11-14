@@ -22,8 +22,19 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include <sys/wait.h>
+#include <signal.h>
 
-char	*rl_gets(void)
+static void	sigint_handler(int signal)
+{
+		//rl_on_new_line();
+		//rl_redisplay();
+		ft_putendl_fd("", 1);
+		rl_replace_line("", 0);
+		rl_on_new_line();
+		rl_redisplay();
+}
+
+static char	*rl_gets(void)
 {
 	char	*line_read;
 
@@ -41,16 +52,20 @@ int	main(void)
 	t_token		**tokens;
 	t_ast_node	*root;
 
+	signal(SIGQUIT, SIG_IGN);
+	signal(SIGINT, sigint_handler);
 	init_env_with_environ(env);
 	while (1)
 	{
 		input = rl_gets();
-		/*if (!input)
-			ft_printf("[%s]\n", "(null)");
+		if (!input)
+			ft_printf("INPUT: [%s]\n", "(null)");
 		else if (!input[0])
-			ft_printf("[%s]\n", "(nill)");
+			ft_printf("INPUT: [%s]\n", "(nill)");
 		else
-			ft_printf("[%s]\n", input);*/
+			ft_printf("INPUT: [%s]\n", input);
+		if (!input)
+			break ;
 		tokens = tokenize_line(input);
 		free(input);
 		//print_tokens(tokens);				// REMOVE
@@ -65,5 +80,5 @@ int	main(void)
 	}
 	clear_env(env);
 	rl_clear_history();
-	return (EXIT_FAILURE);
+	return (EXIT_SUCCESS);
 }

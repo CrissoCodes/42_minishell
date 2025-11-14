@@ -14,6 +14,7 @@
 #include "libft.h"
 #include <unistd.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 // Std behavior: cd <no arg> = cd $HOME. Doesn't seem necessary to implement per subject spacifications
 int	cd_cmd(char **cmd_args, t_hashtable env)
