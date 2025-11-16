@@ -24,11 +24,7 @@ int	export_cmd(char **cmd_args, t_hashtable env)
 	char	*value;
 
 	if (!*(++cmd_args))
-	{
-		// print the fucking env ALPHABETICALLY maybe touch format too
-		print_env(env, true, true);
-		return (0);
-	}
+		return (print_env(env, true), 0);
 	while (*cmd_args) // Check that the assignment is valid, parsing has some code I can bring here
 	{
 		ptr = ft_strchr(*cmd_args, '=');

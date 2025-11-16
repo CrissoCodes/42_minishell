@@ -58,12 +58,12 @@ int	main(void)
 	while (1)
 	{
 		input = rl_gets();
-		if (!input)
+		/*if (!input)
 			ft_printf("INPUT: [%s]\n", "(null)");
 		else if (!input[0])
 			ft_printf("INPUT: [%s]\n", "(nill)");
 		else
-			ft_printf("INPUT: [%s]\n", input);
+			ft_printf("INPUT: [%s]\n", input);*/
 		if (!input)
 			break ;
 		tokens = tokenize_line(input);

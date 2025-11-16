@@ -13,22 +13,37 @@
 #include "envctl.h"
 #include "libft.h"
 
-t_envvar	*lookup_env_var(char *name, t_hashtable env)
+t_envvar	*lookup_env_lst(char *name, t_list	*env_lst)
 {
-	t_list	*key_list;
-
-	if (!ft_strncmp(name, "?", -1))
-		key_list = env[EXITSTAT_VAR];
-	else
-		key_list = env[hash(name)];
-	while (key_list)
+	while (env_lst)
 	{
-		if (!ft_strncmp(((t_envvar *)(key_list->content))->name,
+		if (!ft_strncmp(((t_envvar *)(env_lst->content))->name,
 			name, -1))
-			return ((t_envvar *)(key_list->content));
-		key_list = key_list->next;
+			return ((t_envvar *)(env_lst->content));
+		env_lst = env_lst->next;
 	}
 	return (NULL);
+}
+
+t_envvar	*lookup_tmp_var(char *name, t_hashtable env)
+{
+	t_envvar	*envar;
+
+	envar = lookup_env_lst(name, env[TMP_VAR]);
+	return (envar);
+}
+
+t_envvar	*lookup_env_var(char *name, t_hashtable env)
+{
+	t_envvar	*envar;
+
+	if (!ft_strncmp(name, "?", -1))
+		return (lookup_env_lst("?", env[EXITSTAT_VAR]));
+	envar = lookup_env_lst(name, env[TMP_VAR]);
+	if (envar)
+		return (envar);
+	envar = lookup_env_lst(name, env[hash(name)]);
+	return (envar);
 }
 
 char	*lookup_env_var_value(char *name, t_hashtable env)

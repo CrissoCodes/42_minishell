@@ -20,7 +20,7 @@ void	set_env_var(char *name, char *value, bool export_env, t_hashtable env)
 
 	if (!name)
 		return ;
-	var = lookup_env_var(name, env);
+	var = lookup_env_lst(name, env[hash(name)]);
 	if (var)
 	{
 		if (value)

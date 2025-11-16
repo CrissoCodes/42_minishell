@@ -50,19 +50,37 @@ static size_t	get_export_len(t_hashtable env)
 	t_list	*node;
 
 	size = 0;
+	node = env[TMP_VAR];
+	while (node)
+	{
+		size++;
+		node = node->next;
+	}
 	i = 0;
 	while (i < HASHSIZE)
 	{
 		node = env[i];
 		while (node)
 		{
-			if (((t_envvar *)(node->content))->export_env)
+			if (((t_envvar *)(node->content))->export_env
+				&& ((t_envvar *)(node->content))->value
+				&& !lookup_tmp_var(((t_envvar *)(node->content))->name, env))
 				size++;
 			node = node->next;
 		}
 		i++;
 	}
 	return (size);
+}
+
+static void	helper_export(char	**export, t_list *node, size_t *explen)
+{
+	while (node)
+	{
+		export[(*explen)--] = sepjoin(((t_envvar *)(node->content))->name,
+				((t_envvar *)(node->content))->value, '=');	// can fail
+		node = node->next;
+	}
 }
 
 char	**export_env(t_hashtable env)
@@ -75,13 +93,16 @@ char	**export_env(t_hashtable env)
 	explen = get_export_len(env);
 	export = (char **)ft_calloc(explen + 1, sizeof(char *));	// can fail
 	export[explen--] = NULL;
+	helper_export(export, env[TMP_VAR], &explen);
 	i = 0;
 	while (i < HASHSIZE)
 	{
 		node = env[i];
 		while (node)
 		{
-			if (((t_envvar *)(node->content))->export_env)
+			if (((t_envvar *)(node->content))->export_env
+				&& ((t_envvar *)(node->content))->value
+				&& !lookup_tmp_var(((t_envvar *)(node->content))->name, env))
 				export[explen--] = sepjoin(((t_envvar *)(node->content))->name,
 						((t_envvar *)(node->content))->value, '=');	// can fail
 			node = node->next;

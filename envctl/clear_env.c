@@ -40,6 +40,7 @@ void	clear_env(t_hashtable env)
 		ft_lstclear(&env[i], del_envvar);
 		i++;
 	}
+	ft_lstclear(&env[TMP_VAR], del_envvar);
 	ft_lstclear(&env[EXITSTAT_VAR], del_envvar);
 	ft_lstclear(&env[AST_VAR], destroy_ast_mask);
 	ft_bzero(env, sizeof(t_hashtable));

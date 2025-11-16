@@ -37,6 +37,7 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 	else if (node->type == AST_ASSIGNMENT)
 	{
 		expand_assignment((t_list *)(node->data), env);
+		lock_tmp_vars(env);
 		set_exit_status_var(0, env);
 		return (0);
 	}

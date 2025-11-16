@@ -106,7 +106,7 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		exit_status = WEXITSTATUS(wstatus);
 	}
 	undo_redirections(stdio_bckup);
-	switch_enviroment(env, cmd_info->assignments);
+	clear_tmp_vars(env);
 	set_exit_status_var(exit_status, env);
 	return (exit_status);
 }
