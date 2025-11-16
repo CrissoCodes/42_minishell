@@ -16,9 +16,17 @@ static void	print_envar_list(t_list	*list, bool export_only)
 {
 	while (list)
 	{
-		if (!export_only || ((t_envvar *)(list->content))->export_env)
-			ft_printf("%s=%s\n", ((t_envvar *)(list->content))->name,
-				((t_envvar *)(list->content))->value);
+		if (
+			(!export_only || ((t_envvar *)(list->content))->export_env)
+			&& ((t_envvar *)(list->content))->value != NULL
+		)
+		{
+			ft_printf(
+				"%s=%s\n",
+				((t_envvar *)(list->content))->name,
+				((t_envvar *)(list->content))->value
+			);
+		}
 		list = list->next;
 	}
 }
