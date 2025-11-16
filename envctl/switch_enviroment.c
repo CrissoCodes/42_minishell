@@ -27,7 +27,10 @@ int	switch_enviroment_variable(t_hashtable env, t_assignment *loc_var)
 	if (ptr)
 	{
 		//ft_printf("env - %s : %s : %i\n", ptr->name, ptr->value, ptr->export_env);	// REMOVE
-		loc_var->value = ft_strdup(ptr->value);							// Can fail
+		if (ptr->value)
+			loc_var->value = ft_strdup(ptr->value);							// Can fail
+		else
+			loc_var->value = NULL;
 		loc_var->export_env = ptr->export_env;
 	}
 	else
