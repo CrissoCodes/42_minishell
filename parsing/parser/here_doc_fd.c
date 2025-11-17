@@ -160,7 +160,7 @@ void	ft_mkstmp(t_heredoc *heredoc, t_hashtable env)
 		++i;
 	}
 	name[bytes_read] = '\0';
-	heredoc->file_name = lookup_env_var_value("HOME", env);
+	heredoc->file_name = lookup_env_var_value("HOME", env); // Maybe it'd be best if we put this somewhere else, specially because HOME can be unset
 	heredoc->file_name = ft_strjoin(heredoc->file_name, name);
 	fd_tmp_file = open(heredoc->file_name, O_RDWR | O_CREAT | O_EXCL, 0600);//0600
 	heredoc->fd = fd_tmp_file;
@@ -193,6 +193,7 @@ bool setup_heredoc(t_list *redir, bool status, t_hashtable env )
 		return(false);
 	free(((t_redir *)redir->content)->file);
 
+	//ft_printf("[%s]\n", here_doc.file_name); // REMOVE
 	// ((t_redir *)redir->content)->file = here_doc.file_name;
 	// ((t_redir *)redir->content)->type = TOKEN_REDIR_IN;
 	((t_redir *)redir->content)->file = NULL;
