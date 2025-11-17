@@ -45,6 +45,9 @@ static int	open_redir_file(t_redir *redir)
 	else if (redir->type == TOKEN_APPEND)
 		fd = open(redir->file, (O_CREAT | O_WRONLY | O_APPEND),
 				(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
+	else if (redir->type == TOKEN_HERE_DOC)
+		fd = open(redir->file, O_RDONLY);
+//		fd = redir->fd_here_doc;
 	return (fd);
 }
 

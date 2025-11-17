@@ -24,7 +24,7 @@
 #include <sys/wait.h>
 #include <signal.h>
 
-static void	sigint_handler(int signal)
+/*static void	sigint_handler(int signal)
 {
 		//rl_on_new_line();
 		//rl_redisplay();
@@ -32,7 +32,7 @@ static void	sigint_handler(int signal)
 		rl_replace_line("", 0);
 		rl_on_new_line();
 		rl_redisplay();
-}
+}*/
 
 static char	*rl_gets(void)
 {
@@ -52,8 +52,8 @@ int	main(void)
 	// t_token		**tokens;
 	// t_ast_node	*root;
 
-	signal(SIGQUIT, SIG_IGN);
-	signal(SIGINT, sigint_handler);
+//	signal(SIGQUIT, SIG_IGN);
+//	signal(SIGINT, sigint_handler);
 	init_env_with_environ(env);
 	while (1)
 	{

@@ -122,8 +122,8 @@ void	reading_heredoc(t_heredoc *heredoc, t_hashtable env)
 		free(line);
 	}
 	close(heredoc->fd); 
-	heredoc->fd = open(heredoc->file_name, O_RDONLY);
-	unlink(heredoc->file_name);
+	// heredoc->fd = open(heredoc->file_name, O_RDONLY);
+	// unlink(here_doc.file_name);
 }
 
 void	ft_mkstmp(t_heredoc *heredoc, t_hashtable env)
@@ -138,7 +138,7 @@ void	ft_mkstmp(t_heredoc *heredoc, t_hashtable env)
 	int		i;
 
 	i = 1;
-	name[0] = '/';
+	name[0]='/';
 	fd_random = open("/dev/urandom", O_RDONLY);
 	if (fd_random < 0)
 		return ;
@@ -161,8 +161,7 @@ void	ft_mkstmp(t_heredoc *heredoc, t_hashtable env)
 	}
 	name[bytes_read] = '\0';
 	heredoc->file_name = lookup_env_var_value("HOME", env);
-
-	heredoc->file_name = ft_strjoin("heredoc->file_name",name);
+	heredoc->file_name = ft_strjoin(heredoc->file_name,name);
 	fd_tmp_file = open(heredoc->file_name, O_RDWR | O_CREAT | O_EXCL, 0600);//0600
 	heredoc->fd = fd_tmp_file;
 }
@@ -193,10 +192,10 @@ bool setup_heredoc(t_list *redir, bool status, t_hashtable env )
 		return(false);
 	free(((t_redir *)redir->content)->file);
 	
-	// ((t_redir *)redir->content)->file = here_doc.file_name;
-	// ((t_redir *)redir->content)->type = TOKEN_REDIR_IN;
-	((t_redir *)redir->content)->file = NULL;
-	((t_redir *)redir->content)->fd_here_doc = here_doc.fd;
+	((t_redir *)redir->content)->file = here_doc.file_name;
+	((t_redir *)redir->content)->type = TOKEN_REDIR_IN;
+	// ((t_redir *)redir->content)->file = NULL;
+	// ((t_redir *)redir->content)->fd_here_doc = here_doc.fd;
 	return (true);
 }
 

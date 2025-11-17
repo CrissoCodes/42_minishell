@@ -310,6 +310,8 @@ void	expand_redirs(t_list *redirs, t_hashtable env)
 	while (redirs != NULL)
 	{
 		file = ((t_redir *)redirs->content)->file;
+		if (!file)
+			continue ;
 		expander = (t_expansion){};
 		is_quoted(file, &expander);
 		expander.name = ft_strchr(file, '$');
