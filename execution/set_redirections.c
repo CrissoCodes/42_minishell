@@ -46,8 +46,8 @@ static int	open_redir_file(t_redir *redir)
 		fd = open(redir->file, (O_CREAT | O_WRONLY | O_APPEND),
 				(S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH));
 	else if (redir->type == TOKEN_HERE_DOC)
-		fd = open(redir->file, O_RDONLY);
-//		fd = redir->fd_here_doc;
+//		fd = open(redir->file, O_RDONLY);
+		fd = redir->fd_here_doc;
 	return (fd);
 }
 
@@ -66,7 +66,7 @@ int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
 	{
 		redir = (t_redir *)(redirs_lst->content);
 		tmp_fd = open_redir_file(redir);
-		if (redir->type == TOKEN_REDIR_IN)
+		if (redir->type == TOKEN_REDIR_IN || redir->type == TOKEN_HERE_DOC)
 			err = (tmp_fd < 0 || dup2(tmp_fd, STDIN_FILENO) == -1);
 		else
 			err = (tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1);

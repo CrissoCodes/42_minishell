@@ -165,6 +165,7 @@ void	ft_mkstmp(t_heredoc *heredoc, t_hashtable env)
 	fd_tmp_file = open(heredoc->file_name, O_RDWR | O_CREAT | O_EXCL, 0600);//0600
 	heredoc->fd = fd_tmp_file;
 }
+
 bool setup_heredoc(t_list *redir, bool status, t_hashtable env )
 {
 	t_heredoc	here_doc;
