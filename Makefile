@@ -1,15 +1,20 @@
 NAME :=	minishell
 
+# --- Directories ---
+
+ENVCTL_DIR := ./envctl
+BUILTINS_DIR := ./builtins
+EXECUTION_DIR := ./execution
+PARSING_DIR := ./parsing
 LIBFT_DIR := ./libft
+
 LIBFT := $(LIBFT_DIR)/libft.a
 
 DEPS :=	$(LIBFT_DIR)/libft.h \
 		./builtins/builtins.h \
 		./envctl/envctl.h \
 		./execution/execution.h \
-		./parsing/ast.h \
-		./parsing/tokens.h \
-		./parsing/expansion.h
+		$(wildcard ./parsing/*.h)
 
 SRCS :=	main.c \
 		$(wildcard ./builtins/*.c) \
@@ -24,7 +29,16 @@ OBJS :=		$(SRCS:%.c=$(OBJS_DIR)/%.o)
 
 CC = cc
 CWARN = #-Wall -Wextra -Werror
-CINCLUDES = -I. -I$(LIBFT_DIR)
+CINCLUDES =	-I. \
+			-I$(LIBFT_DIR) \
+			-I $(PARSING_DIR)/parser \
+			-I $(PARSING_DIR)/lexer \
+			-I $(PARSING_DIR)/expansion \
+			-I $(ENVCTL_DIR) \
+			-I $(ENVCTL_DIR) \
+			-I $(BUILTINS_DIR) \
+			-I $(EXECUTION_DIR) \
+			-I $(EXECUTION_DIR)/utils
 CFLAGS = $(CWARN) $(CINCLUDES)
 CLIBS = -L$(LIBFT_DIR) -lft -lreadline
 
