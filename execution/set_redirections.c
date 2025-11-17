@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "parsing/ast.h"
+#include "ast.h"
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>

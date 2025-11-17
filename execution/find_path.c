@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "envctl/envctl.h"
-#include "utils/utils.h"
+#include "envctl.h"
+#include "utils.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>

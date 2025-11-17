@@ -14,12 +14,14 @@ DEPS :=	$(LIBFT_DIR)/libft.h \
 		./builtins/builtins.h \
 		./envctl/envctl.h \
 		./execution/execution.h \
-		$(wildcard ./parsing/*.h)
+		$(wildcard ./parsing/*.h) \
+		$(wildcard ./parsing/*/*.h)
 
 SRCS :=	main.c \
 		$(wildcard ./builtins/*.c) \
 		$(wildcard ./envctl/*.c) \
 		$(wildcard ./parsing/*.c) \
+		$(wildcard ./parsing/*/*.c) \
 		$(wildcard ./execution/*.c) \
 		$(wildcard ./execution/utils/*.c)
 # REMOVE the wildcards
@@ -60,6 +62,9 @@ $(OBJS_DIR):
 	mkdir -p $(OBJS_DIR)/builtins/
 	mkdir -p $(OBJS_DIR)/envctl/
 	mkdir -p $(OBJS_DIR)/parsing/
+	mkdir -p $(OBJS_DIR)/parsing/expansion
+	mkdir -p $(OBJS_DIR)/parsing/lexer
+	mkdir -p $(OBJS_DIR)/parsing/parser
 	mkdir -p $(OBJS_DIR)/execution/
 	mkdir -p $(OBJS_DIR)/execution/utils/
 
@@ -67,6 +72,9 @@ clean:
 	rm -f $(OBJS)
 	rm -df $(OBJS_DIR)/builtins/
 	rm -df $(OBJS_DIR)/envctl/
+	rm -df $(OBJS_DIR)/parsing/expansion
+	rm -df $(OBJS_DIR)/parsing/lexer
+	rm -df $(OBJS_DIR)/parsing/parser
 	rm -df $(OBJS_DIR)/parsing/
 	rm -df $(OBJS_DIR)/execution/utils/
 	rm -df $(OBJS_DIR)/execution/

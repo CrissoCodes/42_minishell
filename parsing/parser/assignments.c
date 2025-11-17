@@ -1,0 +1,56 @@
+#include "ast.h"
+#include "tokens.h"
+#include <stdlib.h>
+#include "libft.h"
+
+bool is_valid_name(char **str)
+{
+	if (ft_isalpha(**str) == 0 && **str != '_')
+		return(false);
+	++(*str);
+	while (**str)
+	{
+		if (**str == '=')
+			return (true);
+		else if (ft_isalnum(**str) == 0 && **str != '_')
+			return (false);
+		++(*str);
+	}
+	return (true);
+}
+
+bool is_assignment(char	*str)
+{
+	if (is_valid_name(&str) && *str == '=')
+		return (true);
+	return (false);
+}
+
+void	add_assignment(t_list **assignment, t_parser *parser, bool export)
+{
+	t_assignment *new_assignment;
+	t_list *new_node;
+
+	new_assignment = malloc(sizeof(t_assignment));
+	if (new_assignment == NULL)
+	{
+		parser->status = ERR_ALLOC;
+		return;
+	}
+	new_assignment->export_env = export;
+	new_assignment->name = ft_strdup(parser->tokens[parser->indx]->value);
+	if (new_assignment->name == NULL)
+		parser->status = ERR_ALLOC;
+	new_assignment->value = ft_strchr(new_assignment->name, '=');
+	*new_assignment->value = '\0';
+	new_assignment->value = ft_strdup(new_assignment->value + 1);
+	++parser->indx;
+	if ( parser->status == ERR_ALLOC || new_assignment->value == NULL)
+	{
+		parser->status = ERR_ALLOC;
+		free(new_assignment);
+		return;
+	}
+	new_node = ft_lstnew(new_assignment);
+	ft_lstadd_back(assignment, new_node);
+}

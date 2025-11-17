@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "envctl.h"
+#include "hash.h"
 #include "libft.h"
 #include <stdlib.h>
 

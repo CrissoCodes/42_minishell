@@ -10,13 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../parsing/tokens.h"
-#include "../parsing/ast.h"
-#include "../libft/libft.h"
-#include "../execution/execution.h"
-#include "../execution/utils/utils.h"
-#include "../envctl/envctl.h"
+#include "tokens.h"
+// #include "../parsing/ast.h"
 #include "libft.h"
+// #include "../execution/execution.h"
+// #include "../execution/utils/utils.h"
+#include "envctl.h"
+#include "hash.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <readline/readline.h>
@@ -38,7 +38,7 @@ static char	*rl_gets(void)
 {
 	char	*line_read;
 
-	line_read = readline("> ");
+	line_read = readline("$ ");
 	//line_read = readline("");
 	if (line_read && *line_read)
 		add_history(line_read);
@@ -49,8 +49,8 @@ int	main(void)
 {
 	t_hashtable	env;
 	char		*input;
-	t_token		**tokens;
-	t_ast_node	*root;
+	// t_token		**tokens;
+	// t_ast_node	*root;
 
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, sigint_handler);
@@ -66,15 +66,15 @@ int	main(void)
 			ft_printf("INPUT: [%s]\n", input);*/
 		if (!input)
 			break ;
-		tokens = tokenize_line(input);
-		free(input);
+		tokenize_line(input, env);
+		//free(input);
 		//print_tokens(tokens);				// REMOVE
-		root = make_ast(tokens);
-		store_ast(root, env);
-		//print_tree(root, 0);				// REMOVE
-		tree_interpreter(root, env);
-		//destroy_ast(root);
-		store_ast(NULL, env);
+		//root = make_ast(tokens);
+		// store_ast(root, env);
+		// //print_tree(root, 0);				// REMOVE
+		// tree_interpreter(root, env);
+		// //destroy_ast(root);
+		// store_ast(NULL, env);
 		while (wait(NULL) != -1)
 			continue ;
 	}

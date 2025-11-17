@@ -15,7 +15,8 @@
 
 # include <stdbool.h>
 # include "libft.h"
-# include "parsing/ast.h"
+# include "hash.h"
+# include "ast.h"
 
 typedef struct s_enviroment_variable
 {
@@ -24,12 +25,12 @@ typedef struct s_enviroment_variable
 	bool	export_env;
 }	t_envvar;
 
-# define HASHSIZE 101
-# define TMP_VAR (HASHSIZE)
-# define EXITSTAT_VAR (HASHSIZE + 1)
-# define AST_VAR (HASHSIZE + 2)
+// # define HASHSIZE 101
+// # define TMP_VAR (HASHSIZE)
+// # define EXITSTAT_VAR (HASHSIZE + 1)
+// # define AST_VAR (HASHSIZE + 2)
 
-typedef t_list	*t_hashtable[HASHSIZE + 3];
+// typedef t_list	*t_hashtable[HASHSIZE + 3];
 
 unsigned int	hash(char *s);
 void			init_env(t_hashtable env, char **env_import);

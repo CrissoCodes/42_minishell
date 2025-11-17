@@ -12,7 +12,7 @@
 
 #ifndef BUILTINS_H
 # define BUILTINS_H
-# include "envctl/envctl.h"
+# include "hash.h"
 # include <stdbool.h>
 
 typedef enum e_builtin_type

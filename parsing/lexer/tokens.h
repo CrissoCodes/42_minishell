@@ -7,6 +7,8 @@
 # define IFS " \t\n"
 # define OPERATORS "<>|&()"
 
+# include "hash.h"
+
 typedef enum	e_lex_exit_status
 {
 	LEX_OK,
@@ -59,7 +61,6 @@ typedef struct s_token
  size -> total number of tokens that can hold
  count -> current number of tokens 
  pos-> current position in the line*/
-
 typedef struct	s_arg_lexer
 {
 	t_lexer_state		state;
@@ -71,21 +72,16 @@ typedef struct	s_arg_lexer
 	size_t				size;
 	size_t				count;
 	t_lex_exit_status	status;
+	bool				parenthesis;
 
 }	t_arg_lexer;
 
-t_token	**tokenize_line(char	*line);
-void	token_realloc(t_arg_lexer	*lexer);
-void	lexer_init(t_arg_lexer	*lexer, char *line);
+void	tokenize_line(char	*line, t_hashtable env);
+//void	lexer_handle_error(t_arg_lexer *lexer);
+//t_token	**tokenize_line(char	*line);
 void	lexer_make_token(t_arg_lexer *lexer, t_token_type cur_token);
-void	lexer_default_state(t_arg_lexer *lexer);
-void	lexer_squote_state(t_arg_lexer *lexer);
-void	lexer_dquote_state(t_arg_lexer *lexer);
-void	lexer_operator_state(t_arg_lexer *lexer);
-void	lexer_word_state(t_arg_lexer *lexer);
-void	lexer_handle_error(t_arg_lexer *lexer);
 void	lexer_destroy_tokens(t_token **tokens);
 void	print_tokens(t_token **tokens);
-bool	handle_fd(t_arg_lexer *lexer);
+//bool	handle_fd(t_arg_lexer *lexer);
 
 #endif

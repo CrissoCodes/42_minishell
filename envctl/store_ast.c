@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "envctl.h"
-#include "parsing/ast.h"
+#include "ast.h"
 #include "libft.h"
 
 static void	destroy_ast_mask(void *root)

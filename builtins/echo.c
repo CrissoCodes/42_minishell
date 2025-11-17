@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "envctl/envctl.h"
+#include "envctl.h"
 #include "libft.h"
 #include <unistd.h>
 #include <stdbool.h>

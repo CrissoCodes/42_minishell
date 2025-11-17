@@ -10,8 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution/execution.h"
-#include "parsing/ast.h"
+#include "execution.h"
+#include "ast.h"
+#include "envctl.h"
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>

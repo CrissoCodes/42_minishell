@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing/ast.h"
-#include "parsing/expansion.h"
-#include "envctl/envctl.h"
-#include "execution/execution.h"
+#include "ast.h"
+#include "expansion.h"
+#include "envctl.h"
+#include "execution.h"
 
 int	tree_interpreter(t_ast_node *node, t_hashtable env)
 {

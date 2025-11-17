@@ -12,8 +12,8 @@
 
 #ifndef EXECUTION_H
 # define EXECUTION_H
-# include "envctl/envctl.h"
-# include "parsing/ast.h"
+# include "hash.h"
+# include "ast.h"
 
 int		execute_command(t_ast_node *cmd_node, t_hashtable env);
 int		tree_interpreter(t_ast_node *node, t_hashtable env);

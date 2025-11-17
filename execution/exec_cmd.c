@@ -11,11 +11,11 @@
 /* ************************************************************************** */
 
 #include "execution.h"
-#include "builtins/builtins.h"
-#include "parsing/ast.h"
-#include "parsing/expansion.h"
-#include "envctl/envctl.h"
-#include "utils/utils.h"
+#include "builtins.h"
+#include "ast.h"
+#include "expansion.h"
+#include "envctl.h"
+#include "utils.h"
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>

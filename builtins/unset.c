@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "envctl/envctl.h"
+#include "envctl.h"
 
 int	unset_cmd(char **cmd_args, t_hashtable env)
 {

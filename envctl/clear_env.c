@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "envctl.h"
-#include "parsing/ast.h"
+#include "ast.h"
 #include "libft.h"
 #include <stdlib.h>
 
