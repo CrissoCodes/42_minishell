@@ -2,11 +2,11 @@ NAME :=	minishell
 
 # --- Directories ---
 
-ENVCTL_DIR := ./envctl
-BUILTINS_DIR := ./builtins
-EXECUTION_DIR := ./execution
-PARSING_DIR := ./parsing
-LIBFT_DIR := ./libft
+ENVCTL_DIR := envctl
+BUILTINS_DIR := builtins
+EXECUTION_DIR := execution
+PARSING_DIR := parsing
+LIBFT_DIR := libft
 
 LIBFT := $(LIBFT_DIR)/libft.a
 
@@ -18,12 +18,12 @@ DEPS :=	$(LIBFT_DIR)/libft.h \
 		$(wildcard ./parsing/*/*.h)
 
 SRCS :=	main.c \
-		$(wildcard ./builtins/*.c) \
-		$(wildcard ./envctl/*.c) \
-		$(wildcard ./parsing/*.c) \
-		$(wildcard ./parsing/*/*.c) \
-		$(wildcard ./execution/*.c) \
-		$(wildcard ./execution/utils/*.c)
+		$(wildcard builtins/*.c) \
+		$(wildcard envctl/*.c) \
+		$(wildcard parsing/*.c) \
+		$(wildcard parsing/*/*.c) \
+		$(wildcard execution/*.c) \
+		$(wildcard execution/utils/*.c)
 # REMOVE the wildcards
 
 OBJS_DIR :=	./objs
@@ -49,39 +49,45 @@ all: $(NAME)
 bonus: all
 
 $(NAME): $(OBJS) $(DEPS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(CLIBS) -o $(NAME)
+	@echo Compiling: $@
+	@$(CC) $(CFLAGS) $(OBJS) $(CLIBS) -o $(NAME)
 
 $(OBJS): $(OBJS_DIR)/%.o: %.c $(DEPS) | $(OBJS_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo Compiling: $@
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+	@ echo MAKE: libft
+	@$(MAKE) -C $(LIBFT_DIR)
 
 $(OBJS_DIR):
-	mkdir -p $(OBJS_DIR)
-	mkdir -p $(OBJS_DIR)/builtins/
-	mkdir -p $(OBJS_DIR)/envctl/
-	mkdir -p $(OBJS_DIR)/parsing/
-	mkdir -p $(OBJS_DIR)/parsing/expansion
-	mkdir -p $(OBJS_DIR)/parsing/lexer
-	mkdir -p $(OBJS_DIR)/parsing/parser
-	mkdir -p $(OBJS_DIR)/execution/
-	mkdir -p $(OBJS_DIR)/execution/utils/
+	@echo Creating objs dirs
+	@mkdir -p $(OBJS_DIR)
+	@mkdir -p $(OBJS_DIR)/builtins/
+	@mkdir -p $(OBJS_DIR)/envctl/
+	@mkdir -p $(OBJS_DIR)/parsing/
+	@mkdir -p $(OBJS_DIR)/parsing/expansion
+	@mkdir -p $(OBJS_DIR)/parsing/lexer
+	@mkdir -p $(OBJS_DIR)/parsing/parser
+	@mkdir -p $(OBJS_DIR)/execution/
+	@mkdir -p $(OBJS_DIR)/execution/utils/
 
 clean:
-	rm -f $(OBJS)
-	rm -df $(OBJS_DIR)/builtins/
-	rm -df $(OBJS_DIR)/envctl/
-	rm -df $(OBJS_DIR)/parsing/expansion
-	rm -df $(OBJS_DIR)/parsing/lexer
-	rm -df $(OBJS_DIR)/parsing/parser
-	rm -df $(OBJS_DIR)/parsing/
-	rm -df $(OBJS_DIR)/execution/utils/
-	rm -df $(OBJS_DIR)/execution/
-	rm -df $(OBJS_DIR)
+	@ echo CLEAN
+	@rm -f $(OBJS)
+	@rm -df $(OBJS_DIR)/builtins/
+	@rm -df $(OBJS_DIR)/envctl/
+	@rm -df $(OBJS_DIR)/parsing/expansion
+	@rm -df $(OBJS_DIR)/parsing/lexer
+	@rm -df $(OBJS_DIR)/parsing/parser
+	@rm -df $(OBJS_DIR)/parsing/
+	@rm -df $(OBJS_DIR)/execution/utils/
+	@rm -df $(OBJS_DIR)/execution/
+	@rm -df $(OBJS_DIR)
 
 fclean: clean
-	rm -f $(NAME)
+	@ echo FCLEAN
+	@rm -f $(NAME)
 
 re: fclean all
 
