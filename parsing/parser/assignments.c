@@ -1,6 +1,9 @@
 #include "ast.h"
 #include "tokens.h"
+#include "utilities_parser.h"
 #include <stdlib.h>
+#include <stdio.h>
+#include <errno.h>
 #include "libft.h"
 
 bool is_valid_name(char **str)
@@ -54,3 +57,30 @@ void	add_assignment(t_list **assignment, t_parser *parser, bool export)
 	new_node = ft_lstnew(new_assignment);
 	ft_lstadd_back(assignment, new_node);
 }
+
+t_ast_node	*cmd_just_assignments(t_parser *parser)
+{
+	t_list 		*assignments;
+	t_ast_node	*node;
+	
+	assignments = NULL;
+	node = NULL;
+	while(parser->tokens[parser->indx] != NULL &&
+	parser->tokens[parser->indx]->type == TOKEN_WORD && parser->status == SUCCESS)
+	{
+		if (is_assignment(parser->tokens[parser->indx]->value) == true)
+			add_assignment(&assignments, parser, false);
+		else
+			break;
+	}
+	if (parser->status == ERR_ALLOC)
+	{
+		ft_lstclear(&assignments, del_assingment);
+		return(NULL);
+	}
+	node = make_astnode(AST_ASSIGNMENT, parser);
+	if (node != NULL)
+		node->data = assignments;
+	return (node);
+}
+

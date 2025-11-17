@@ -47,15 +47,6 @@ typedef struct	s_command
 	t_list	*redirs; // lista de t_redir or t_heredoc
 }	t_command;
 
-typedef struct	s_heredoc
-{
-	char	*delimiter;
-	bool	expand_vars;
-	int		fd;
-	char	*file_name;
-	bool	status;
-}	t_heredoc;
-
 typedef struct s_redir
 {
 	t_token_type	type;
@@ -97,23 +88,14 @@ typedef struct s_parser
 // by matching the grammar's production rules.
 
 void	make_ast(t_token **tokens, t_hashtable env);
-//t_ast_node	*make_ast(t_token **tokens, env);
-//void	parse_handle_error(t_ast_node **ast);
-//void	destroy_ast(t_ast_node **ast);
-// t_ast_node *parse_simple_cmd( t_parser parser);
-// t_ast_node *parse_cmd( t_parser parser);
 t_ast_node *parse_compoud_cmd( t_parser *parser);
 t_command	*make_command(int n, t_parser *parser);
-//t_ast_node *parse_pipeline( t_parser parser);
-//t_ast_node *parse_subshell(t_token **tokens, bool *status);
 t_ast_node *make_astnode(t_node_type type,  t_parser *parser);
-bool is_redir(t_token_type type);
-void		add_redir(t_list **redirs,  t_parser *parser);
 bool	is_assignment(char	*str);
 void	add_assignment(t_list **assignment,  t_parser *parser, bool export);
 void		print_tree(t_ast_node *root, int level);
 void	destroy_ast(t_ast_node	*root);
 bool	search_heredoc(t_ast_node *root, bool status, t_hashtable env);
-bool		is_valid_name(char **str);
+bool	is_valid_name(char **str);
 
 #endif

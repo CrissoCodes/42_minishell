@@ -18,50 +18,6 @@ t_ast_node	*make_astnode( t_node_type type, t_parser *parser)
 	return(new);
 }
 
-t_ast_node *parse_simple_cmd(t_parser *parser)
-{
-	t_ast_node	*node;
-	t_command	*cmd;
-	t_list 		*assignments;
-	int			n;
-
-	if (parser->status != SUCCESS || parser->tokens[parser->indx] == NULL)
-		return (NULL);
-	assignments = NULL;
-	n = count_args(parser->tokens, parser->indx);
-	if (n != 0 || is_redir(parser->tokens[parser->indx]->type))
-	{
-		cmd = make_command(n, parser);
-		if (cmd == NULL)
-			return (NULL);
-		node = make_astnode(AST_SIMPLE_CMD, parser);
-		if (node != NULL)
-			node->data = cmd;
-	}
-	else if (n == 0 && parser->tokens[parser->indx] != NULL && parser->tokens[parser->indx]->type == TOKEN_WORD)
-	{
-		while(parser->tokens[parser->indx] != NULL &&
-		parser->tokens[parser->indx]->type == TOKEN_WORD && parser->status == SUCCESS)
-		{
- 			if (is_assignment(parser->tokens[parser->indx]->value) == true)
-				add_assignment(&assignments, parser, false);
-			else
-				break;
-		}
-		if (parser->status == ERR_ALLOC)
-		{
-			ft_lstclear(&assignments, del_assingment);
-			return(NULL);
-		}
-		node = make_astnode(AST_ASSIGNMENT, parser);
-		if (node != NULL)
-			node->data = assignments;
-	}
-	else
-		return(NULL);
-	return(node);
-}
-
 t_ast_node *parse_cmd(t_parser *parser)
 {
 	t_ast_node *node;
@@ -106,18 +62,30 @@ t_ast_node	*parse_pipeline(t_parser *parser)
 			return(left_node);
 		root->left =left_node;
 		root->right = parse_cmd(parser);
-		if (root->right == NULL || root->left == NULL)
-		{
-			if (parser->status == SUCCESS)
-				parser->status = INCOMPLETE_PIPE;
-			
-		}
+		if ((root->right == NULL || root->left == NULL) && parser->status == SUCCESS)
+			parser->status = INCOMPLETE_PIPE;
 		if (left_node != NULL)
 			root->left->root = root;
 		if (root->right != NULL)
 			root->right->root = root;
 	}
 	return(root);
+}
+
+void	node_compound_cmd(t_ast_node *root, t_parser *parser)
+{
+	root->right = parse_pipeline(parser);
+	if (root->left == NULL || root->right == NULL)
+	{
+		if (parser->status == SUCCESS && root->type == AST_AND)
+			parser->status = INCOMPLETE_AND;
+		else if (parser->status == SUCCESS && root->type == AST_OR)
+			parser->status = INCOMPLETE_OR;
+	}
+	if (root->left != NULL)
+			root->left->root = root;
+	if (root->right != NULL)
+			root->right->root = root;
 }
 
 t_ast_node *parse_compoud_cmd(t_parser *parser)
@@ -128,8 +96,9 @@ t_ast_node *parse_compoud_cmd(t_parser *parser)
 	if (parser->status != SUCCESS || parser->tokens[parser->indx] == NULL)
 		return (NULL);
 	root = parse_pipeline(parser);
-	while(parser->tokens[parser->indx] != NULL && (parser->tokens[parser->indx]->type == TOKEN_AND_IF 
-	|| parser->tokens[parser->indx]->type == TOKEN_OR_IF) && parser->status == SUCCESS)
+	while(parser->tokens[parser->indx] != NULL && parser->status == SUCCESS &&
+		(parser->tokens[parser->indx]->type == TOKEN_AND_IF 
+		|| parser->tokens[parser->indx]->type == TOKEN_OR_IF))
 	{
 		left_node = root;
 		if ( parser->tokens[parser->indx]->type == TOKEN_AND_IF )
@@ -139,20 +108,7 @@ t_ast_node *parse_compoud_cmd(t_parser *parser)
 		if (parser->status == ERR_ALLOC)
 			return(NULL);
 		root->left = left_node;
-		root->right = parse_pipeline(parser);
-		if (parser->status == ERR_ALLOC)
-			return (root);
-		if (root->left == NULL || root->right == NULL)
-		{
-			if (parser->status == SUCCESS && root->type == AST_AND)
-				parser->status = INCOMPLETE_AND;
-			else if (parser->status == SUCCESS && root->type == AST_OR)
-				parser->status = INCOMPLETE_OR;
-		}
-		if (left_node != NULL)
-				root->left->root = root;
-		if (root->right != NULL)
-				root->right->root = root;
+		node_compound_cmd(root, parser);
 	}
 	return (root);
 }

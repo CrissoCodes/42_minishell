@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:58:04 by karlarod          #+#    #+#             */
-/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/17 17:55:53 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,12 +87,11 @@ static void	ft_lexer(t_arg_lexer *lexer)
 void	tokenize_line(char *line, t_hashtable env)
 {
 	t_arg_lexer	lexer;
-	t_ast_node	*root;
 
 	if (*line == '\0')
 	{
 		//no se si tengo que hacer el salto de linea
-		//free(line);
+		free(line);
 		return ;
 	}
 	lexer = (t_arg_lexer){};
@@ -100,6 +99,7 @@ void	tokenize_line(char *line, t_hashtable env)
 	if(lexer.status != LEX_OK)
 	{
 		lexer_handle_error(&lexer);
+		free(line);
 		//no se si tengo qu ehacer le salto de linea
 		// free(line);
 
@@ -107,6 +107,7 @@ void	tokenize_line(char *line, t_hashtable env)
 	else
 	{
 		ft_lexer(&lexer);
+		free(line);
 		if (lexer.status != LEX_OK)
 		{
 			lexer_handle_error(&lexer);
