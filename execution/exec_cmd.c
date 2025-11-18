@@ -16,6 +16,7 @@
 #include "expansion.h"
 #include "envctl.h"
 #include "utils.h"
+#include "signaling.h"
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -61,6 +62,7 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	char	**env_arr;
 	int		exit_status;
 
+	set_default_signals();
 	cmd_path = check_exe_path((cmd_info->arguments)[0], &exit_status, env);
 	if (!exit_status)
 	{
@@ -102,8 +104,19 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 			return (perror("Error forking"), -1);
 		if (cpid == 0)
 			exec_wrap(cmd_info, env);
+		//signal(SIGQUIT, sighandler_cmd);
+		//signal(SIGINT, sighandler_cmd);
+		signal(SIGQUIT, SIG_IGN);
+		signal(SIGINT, SIG_IGN);
 		waitpid(cpid, &wstatus, 0);
-		exit_status = WEXITSTATUS(wstatus);
+		if (WIFEXITED(wstatus))
+			exit_status = WEXITSTATUS(wstatus);
+		else if (WIFSIGNALED(wstatus))
+		{
+			exit_status = WTERMSIG(wstatus) + 128;
+			write_to_tty("\n");
+		}
+		//ft_printf("%i\n", exit_status); // REMOVE
 	}
 	undo_redirections(stdio_bckup);
 	clear_tmp_vars(env);

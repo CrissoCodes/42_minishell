@@ -17,22 +17,13 @@
 // #include "../execution/utils/utils.h"
 #include "envctl.h"
 #include "hash.h"
+#include "signaling.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <readline/readline.h>
 #include <readline/history.h>
 #include <sys/wait.h>
 #include <signal.h>
-
-/*static void	sigint_handler(int signal)
-{
-		//rl_on_new_line();
-		//rl_redisplay();
-		ft_putendl_fd("", 1);
-		rl_replace_line("", 0);
-		rl_on_new_line();
-		rl_redisplay();
-}*/
 
 static char	*rl_gets(void)
 {
@@ -52,11 +43,10 @@ int	main(void)
 	// t_token		**tokens;
 	// t_ast_node	*root;
 
-//	signal(SIGQUIT, SIG_IGN);
-//	signal(SIGINT, sigint_handler);
 	init_env_with_environ(env);
 	while (1)
 	{
+		set_prompt_signals();
 		input = rl_gets();
 		/*if (!input)
 			ft_printf("INPUT: [%s]\n", "(null)");

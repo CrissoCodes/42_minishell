@@ -12,8 +12,10 @@ LIBFT := $(LIBFT_DIR)/libft.a
 
 DEPS :=	$(LIBFT_DIR)/libft.h \
 		./builtins/builtins.h \
-		./envctl/envctl.h \
-		./execution/execution.h \
+		$(wildcard ./envctl/*.h) \
+		$(wildcard ./execution/*.h) \
+		$(wildcard ./execution/*/*.h) \
+		$(wildcard signaling/*.h) \
 		$(wildcard ./parsing/*.h) \
 		$(wildcard ./parsing/*/*.h)
 
@@ -23,7 +25,8 @@ SRCS :=	main.c \
 		$(wildcard parsing/*.c) \
 		$(wildcard parsing/*/*.c) \
 		$(wildcard execution/*.c) \
-		$(wildcard execution/utils/*.c)
+		$(wildcard execution/utils/*.c) \
+		$(wildcard signaling/*.c)
 # REMOVE the wildcards
 
 OBJS_DIR :=	./objs
@@ -40,7 +43,8 @@ CINCLUDES =	-I. \
 			-I $(ENVCTL_DIR) \
 			-I $(BUILTINS_DIR) \
 			-I $(EXECUTION_DIR) \
-			-I $(EXECUTION_DIR)/utils
+			-I $(EXECUTION_DIR)/utils \
+			-I ./signaling
 CFLAGS = $(CWARN) $(CINCLUDES)
 CLIBS = -L$(LIBFT_DIR) -lft -lreadline
 
@@ -71,6 +75,7 @@ $(OBJS_DIR):
 	@mkdir -p $(OBJS_DIR)/parsing/parser
 	@mkdir -p $(OBJS_DIR)/execution/
 	@mkdir -p $(OBJS_DIR)/execution/utils/
+	@mkdir -p $(OBJS_DIR)/signaling
 
 clean:
 	@ echo CLEAN
@@ -83,6 +88,7 @@ clean:
 	@rm -df $(OBJS_DIR)/parsing/
 	@rm -df $(OBJS_DIR)/execution/utils/
 	@rm -df $(OBJS_DIR)/execution/
+	@rm -df $(OBJS_DIR)/signaling
 	@rm -df $(OBJS_DIR)
 
 fclean: clean

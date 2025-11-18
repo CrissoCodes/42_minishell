@@ -15,5 +15,6 @@
 
 char	**strict_split(char const *s, char c);
 void	free_arr(char ***arr);
+int		write_to_tty(char *str);
 
 #endif
