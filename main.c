@@ -6,14 +6,14 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 17:35:36 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:17:24 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokens.h"
 // #include "../parsing/ast.h"
 #include "libft.h"
-// #include "../execution/execution.h"
+#include "execution.h"
 // #include "../execution/utils/utils.h"
 #include "envctl.h"
 #include "hash.h"
@@ -40,13 +40,12 @@ int	main(void)
 {
 	t_hashtable	env;
 	char		*input;
-	// t_token		**tokens;
-	// t_ast_node	*root;
 
 	init_env_with_environ(env);
 	while (1)
 	{
-		set_prompt_signals();		// Change Ctl+C to continue
+		//write_to_tty("new prompt\n");	// REMOVE
+		set_prompt_signals();
 		input = rl_gets();
 		/*if (!input)
 			ft_printf("INPUT: [%s]\n", "(null)");
@@ -57,18 +56,11 @@ int	main(void)
 		if (!input)
 			break ;
 		tokenize_line(input, env);
-		//free(input);
-		//print_tokens(tokens);				// REMOVE
-		//root = make_ast(tokens);
-		// store_ast(root, env);
-		// //print_tree(root, 0);				// REMOVE
-		// tree_interpreter(root, env);
-		// //destroy_ast(root);
-		// store_ast(NULL, env);
-		set_heredoc_signals();		// REMOVE
 		while (wait(NULL) != -1)
 			continue ;
-		//write_to_tty("new prompt\n");	// REMOVE
+		//ft_printf("[%i]\n", g_sigstat);
+		if (g_sigstat == SIG_SIGINT) // || SIGQUIT?
+			write_to_tty("\n"); //COso);
 	}
 	clear_env(env);
 	rl_clear_history();

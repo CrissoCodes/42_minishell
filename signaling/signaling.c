@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 18:33:56 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 17:02:13 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 20:31:27 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,14 @@
 
 t_sigstat	g_sigstat = SIG_BASE;
 
+void	save_signal(int signal)
+{
+	g_sigstat = signal;
+}
+
 void	reset_prompt(int signal)
 {
+		//g_sigstat = SIG_SIGINT;
 		//rl_on_new_line();
 		//rl_redisplay();
 		//ft_putendl_fd("", STDOUT_FILENO);
@@ -41,6 +47,13 @@ void	set_prompt_signals(void)
 	g_sigstat = SIG_BASE;
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, reset_prompt);
+}
+
+void	set_execution_signals(void)
+{
+	g_sigstat = SIG_BASE;
+	signal(SIGQUIT, save_signal);
+	signal(SIGINT, save_signal);
 }
 
 void	set_default_signals(void)

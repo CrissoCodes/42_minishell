@@ -45,7 +45,7 @@ CINCLUDES =	-I. \
 			-I $(EXECUTION_DIR) \
 			-I $(EXECUTION_DIR)/utils \
 			-I ./signaling
-CFLAGS = $(CWARN) $(CINCLUDES) #-g -fsanitize=address
+CFLAGS = $(CWARN) $(CINCLUDES) -g -fsanitize=address
 CLIBS = -L$(LIBFT_DIR) -lft -lreadline
 
 all: $(NAME)

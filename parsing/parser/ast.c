@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:42:05 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 19:16:33 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:08:57 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ void	make_ast(t_token **tokens, t_hashtable env)
 		}
 	}
 	store_ast(root, env);
+	set_execution_signals();
 	tree_interpreter(root, env);
 	//destroy_ast(root);
 }
