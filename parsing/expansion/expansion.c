@@ -124,7 +124,7 @@ void	is_quoted(char	*arg, t_expansion *expander)
 // void find_next(t_expansion *expander)
 // {
 // 	int	len;
-	
+
 // 	expander->next = expander->name + 1;
 // 	while(*expander->next != '\0' && ft_strchr(END_NAME, *expander->next) == NULL)
 // 		++expander->next;
@@ -133,7 +133,7 @@ void	is_quoted(char	*arg, t_expansion *expander)
 // }
 
 void	is_expandable( t_expansion *expander)
-{	
+{
 	//expander->name = ft_strchr(arg, '$');
 	expander->expand = false;
 	if (expander->name == NULL)
@@ -206,7 +206,7 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 			}
 			else
 				expander->line = ft_strjoin(expanded, expander->name);
-			
+
 		}
 		else
 		{
@@ -248,7 +248,7 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 				}
 				else
 					expander->line = ft_strjoin(expanded, expander->value);
-				
+
 			}
 		}
 		free(expanded);
@@ -309,7 +309,7 @@ void	expand_redirs(t_list *redirs, t_hashtable env)
 	t_expansion	expander;
 	char 		*file;
 
-	
+
 	while (redirs != NULL)
 	{
 		file = ((t_redir *)redirs->content)->file;
@@ -342,7 +342,7 @@ void	expand_redirs(t_list *redirs, t_hashtable env)
 		redirs = redirs->next;
 
 	}
-	
+
 }
 // No hace IFS split
 //que pasa si en una asigna
@@ -367,7 +367,7 @@ void	expand_assignment(t_list *assignments, t_hashtable env)
 		if (expander.in_quotes == true)
 			remove_quotes(variable->value, &expander);
 		set_tmp_var(variable->name, variable->value, env);
-		ft_printf("Assignment %s\n", variable->value);
+		//ft_printf("Assignment %s\n", variable->value);	// REMOVE
 		assignments = assignments->next;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:27:18 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/03 16:27:18 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 16:30:18 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,12 @@ char	*find_path(char *file_name, t_hashtable env)
 	}
 	file_path = NULL;
 	path = strict_split(lookup_env_var_value("PATH", env), ':');
+	if (!path)
+		path = strict_split("", ':');
 	tmp = 0;
 	while (path && path[tmp])
 	{
+		//ft_printf("[%s]\n", path[tmp]);				REMOVE
 		file_path = path_join(path[tmp], file_name);
 		if (is_exe(file_path))
 			break ;

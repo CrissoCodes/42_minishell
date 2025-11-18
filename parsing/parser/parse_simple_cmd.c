@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_simple_cmd.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:40 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:44:41 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/18 16:18:10 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,7 @@ t_ast_node	*parse_simple_cmd(t_parser *parser)
 	}
 	else if (n == 0 && parser->tokens[parser->indx] != NULL
 		&& parser->tokens[parser->indx]->type == TOKEN_WORD)
-		cmd_just_assignments(parser);
+		node = cmd_just_assignments(parser);
 	else
 		return (NULL);
 	return (node);
