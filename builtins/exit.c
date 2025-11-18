@@ -6,15 +6,26 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 05:49:54 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/12 05:49:54 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 21:33:43 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envctl.h"
+#include "signaling.h"
 #include "libft.h"
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <unistd.h>
+
+static int	count_args(char **cmd_args)
+{
+	int	n_args;
+
+	n_args = 0;
+	while (cmd_args[n_args] != NULL)
+		n_args++;
+	return (n_args);
+}
 
 static int	is_number(char *s)
 {
@@ -32,9 +43,8 @@ int	exit_cmd(char **cmd_args, t_hashtable env)
 	int	exit_status;
 	int	n_args;
 
-	n_args = 0;
-	while (cmd_args[n_args] != NULL)
-		n_args++;
+	n_args = count_args(cmd_args);
+	write_to_tty("exit\n");
 	if (n_args > 2)
 	{
 		ft_putendl_fd("builtins: exit: too many arguments", STDERR_FILENO);
