@@ -18,16 +18,21 @@
 
 int	pwd_cmd(char **cmd_args, t_hashtable env)
 {
-	char	*wd;
+	char	*wd1;
+	char	*wd2;
 
-	wd = getcwd(NULL, 0);
-	if (!wd)
+	wd1 = lookup_env_var_value("PWD", env);
+	wd2 = getcwd(NULL, 0);
+	if (!wd1 && !wd2)
 	{
 		perror("builtin: pwd");
 		return (1);
 	}
-	ft_putendl_fd(wd, STDOUT_FILENO);
-	free(wd);
+	if (wd2)
+		ft_putendl_fd(wd2, STDOUT_FILENO);
+	else
+		ft_putendl_fd(wd1, STDOUT_FILENO);
+	free(wd2);
 	return (0);
 	// Werror silencers
 	cmd_args = cmd_args;

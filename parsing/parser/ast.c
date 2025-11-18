@@ -65,9 +65,9 @@ void	make_ast(t_token **tokens, t_hashtable env)
 		}
 	}
 	// store_ast(root, env);
-	print_tree(root,0);
+	//print_tree(root,0);
 	tree_interpreter(root, env);// que regresa tree_interpreter si falla y
-								//ya destruyo el arbol 
+								//ya destruyo el arbol
 	destroy_ast(root);
 	// store_ast(NULL, env);
 }
