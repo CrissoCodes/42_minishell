@@ -124,7 +124,7 @@ void	is_quoted(char	*arg, t_expansion *expander)
 // void find_next(t_expansion *expander)
 // {
 // 	int	len;
-
+	
 // 	expander->next = expander->name + 1;
 // 	while(*expander->next != '\0' && ft_strchr(END_NAME, *expander->next) == NULL)
 // 		++expander->next;
@@ -132,9 +132,10 @@ void	is_quoted(char	*arg, t_expansion *expander)
 // 	expander->name = ft_substr(expander->name, 1, len);
 // }
 
-void	is_expandable(char	*arg, t_expansion *expander)
-{
+void	is_expandable( t_expansion *expander)
+{	
 	//expander->name = ft_strchr(arg, '$');
+	expander->expand = false;
 	if (expander->name == NULL)
 	{
 		expander->expand = false;
@@ -189,10 +190,12 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 	{
 		expander->end_name = expander->name + 1;
 		is_valid_name(&expander->end_name);
-		if (*(expander->end_name) == '?') // Cris: Not quite sure what I am doing here, but it allows me to do "echo $?" which is all I could ever ask for
-			(expander->end_name)++;
-		expander->next = ft_strchr(expander->end_name, '$');
-		is_expandable(expander->name, expander);
+		if(*(expander->end_name) == '?') //&& (expander->name + 1) == expander->end_name)
+			++(expander->end_name);
+		expander->next = ft_strchr(expander->name + 1, '$');
+		is_expandable(expander);
+		if ((expander->name + 1) == expander->end_name)
+			expander->expand = false;
 		if(expander->expand == false)
 		{
 			if (expander->next != NULL)
@@ -203,7 +206,7 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 			}
 			else
 				expander->line = ft_strjoin(expanded, expander->name);
-
+			
 		}
 		else
 		{
@@ -245,7 +248,7 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 				}
 				else
 					expander->line = ft_strjoin(expanded, expander->value);
-
+				
 			}
 		}
 		free(expanded);
@@ -253,7 +256,7 @@ void	substitute_var(char	*arg, t_expansion *expander, t_hashtable env)
 		{
 			expanded = expander->line;
 			expander->name = expander->next;
-			is_expandable(expander->next, expander);
+			is_expandable(expander);
 		}
 		else
 			expander->name =NULL;
@@ -306,14 +309,14 @@ void	expand_redirs(t_list *redirs, t_hashtable env)
 	t_expansion	expander;
 	char 		*file;
 
-
+	
 	while (redirs != NULL)
 	{
 		file = ((t_redir *)redirs->content)->file;
 		if (!file)
 		{
 			redirs = redirs->next;
-			continue ;
+			continue;
 		}
 		expander = (t_expansion){};
 		is_quoted(file, &expander);
@@ -339,7 +342,7 @@ void	expand_redirs(t_list *redirs, t_hashtable env)
 		redirs = redirs->next;
 
 	}
-
+	
 }
 // No hace IFS split
 //que pasa si en una asigna

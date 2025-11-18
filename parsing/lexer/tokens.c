@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:58:04 by karlarod          #+#    #+#             */
-/*   Updated: 2025/10/28 19:58:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/17 17:55:53 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "lexer_state.h"
 #include <errno.h>
 #include "ast.h"
-#include <stdio.h> //lo necesito?
+#include <stdio.h> 
 #include <stdlib.h>
 
 void	lexer_destroy_tokens(t_token **tokens)
@@ -24,7 +24,7 @@ void	lexer_destroy_tokens(t_token **tokens)
 
 	i = 0;
 	if (tokens == NULL)
-		return;
+		return ;
 	while (tokens[i] != NULL)
 	{
 		if (tokens[i]->value != NULL)
@@ -33,7 +33,6 @@ void	lexer_destroy_tokens(t_token **tokens)
 		i++;
 	}
 	free(tokens);
-	//tokens = NULL;
 }
 
 void	lexer_handle_error(t_arg_lexer *lexer)
@@ -48,8 +47,7 @@ void	lexer_handle_error(t_arg_lexer *lexer)
 		ft_putendl_fd("minishell: syntax error unclosed parenthesis", 2);
 }
 
-
-static void lexer_init(t_arg_lexer	*lexer, char *line)
+static void	lexer_init(t_arg_lexer	*lexer, char *line)
 {
 	lexer->line = line;
 	lexer->size = 32;
@@ -63,13 +61,12 @@ static void lexer_init(t_arg_lexer	*lexer, char *line)
 	}
 }
 
-
 static void	ft_lexer(t_arg_lexer *lexer)
 {
 	while (lexer->status == LEX_OK && lexer->previous_token != TOKEN_EOF)
 	{
-		if (ft_strchr(IFS, lexer->line[lexer->pos]) != NULL 
-		|| lexer->line[lexer->pos] == '#' || lexer->line[lexer->pos] == '\0')
+		if (lexer->line[lexer->pos] == '#' || lexer->line[lexer->pos] == '\0'
+			|| ft_strchr(IFS, lexer->line[lexer->pos]) != NULL)
 			lexer_default_state(lexer);
 		else if (ft_strchr (OPERATORS, lexer->line[lexer->pos]) != NULL)
 			lexer_operator_state(lexer);
@@ -87,48 +84,28 @@ static void	ft_lexer(t_arg_lexer *lexer)
 void	tokenize_line(char *line, t_hashtable env)
 {
 	t_arg_lexer	lexer;
-	t_ast_node	*root;
 
 	if (*line == '\0')
 	{
-		//no se si tengo que hacer el salto de linea
-		//free(line);
+		free(line);
 		return ;
 	}
 	lexer = (t_arg_lexer){};
 	lexer_init(&lexer, line);
-	if(lexer.status != LEX_OK)
+	if (lexer.status != LEX_OK)
 	{
 		lexer_handle_error(&lexer);
-		//no se si tengo qu ehacer le salto de linea
-		// free(line);
-
+		free(line);
 	}
 	else
 	{
 		ft_lexer(&lexer);
+		free(line);
 		if (lexer.status != LEX_OK)
-		{
 			lexer_handle_error(&lexer);
-		}
 		else if (lexer.tokens[0] == NULL)
-		{
-			//talvez salto de linea
 			lexer_destroy_tokens(lexer.tokens);
-			return;
-		}
 		else
-		// {
 			make_ast(lexer.tokens, env);
-		// 	if (root != NULL)
-		// 	{
-		// 		//print_tree(root, 0);
-		// 		//destroy_ast(root);
-		// 	}
-		// }
-		// }
-		//free(line);
-		//return(lexer.tokens);
 	}
-	//return(NULL);
 }

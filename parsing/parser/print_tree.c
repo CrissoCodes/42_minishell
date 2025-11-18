@@ -51,7 +51,7 @@ void print_tree( t_ast_node *root, int level )
           ++i;
         }
         ft_printf("\n\n\n");
-        ft_printf("file %s",((t_redir *)((t_list *)root->data)->content)->file);
+        // ft_printf("file %s",((t_redir *)((t_list *)root->data)->content)->file);
 
       }
       ft_printf("\n");

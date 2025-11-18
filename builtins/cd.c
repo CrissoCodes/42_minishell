@@ -26,13 +26,50 @@ static int	count_args(char **cmd_args)
 	return (n_args);
 }
 
-// Std behavior: cd <no arg> = cd $HOME. Doesn't seem necessary to implement per subject spacifications
+static char	*path_join(char *root, char *branch)
+{
+	char	*path;
+	size_t	len_root;
+	size_t	len_branch;
+
+	len_root = ft_strlen(root);
+	len_branch = ft_strlen(branch);
+	if (len_root == 0)
+		path = ft_strdup(branch);
+	else
+		path = ft_calloc(len_root + len_branch + 2, sizeof(char));
+	if (!path)
+		return (perror("Error allocating memory"), NULL);
+	if (len_root == 0)
+		return (path);
+	ft_strlcpy(path, root, len_root + 1);
+	path[len_root] = '/';
+	ft_strlcat(path, branch, len_branch + len_root + 2);
+	return (path);
+}
+
+static void	set_pwd_vars(char *path, t_hashtable env)
+{
+	char	*pwd;
+
+	set_env_var("OLDPWD", lookup_env_var_value("PWD", env), true, env);
+	pwd =  getcwd(NULL, 0);
+	if (!pwd)
+	{
+		perror("builtins: cd: error retrieving current directory: getcwd");
+		if (path[0] != '.')
+			pwd = ft_strdup(path);
+		else
+			pwd = path_join(lookup_env_var_value("OLDPWD", env), path);
+	}
+	set_env_var("PWD", pwd, true, env);
+	free(pwd);
+}
+
 int	cd_cmd(char **cmd_args, t_hashtable env)
 {
-	int		ret;
 	char	*path;
 	int		n_args;
-	char	*pwd;
 
 	n_args = count_args(cmd_args);
 	if (n_args > 2)
@@ -44,13 +81,8 @@ int	cd_cmd(char **cmd_args, t_hashtable env)
 		path = cmd_args[1];
 	if (!path)
 		return (ft_putendl_fd("builtins: cd: HOME not set", STDERR_FILENO), 1);
-	pwd = getcwd(NULL, 0);
 	if (chdir(path))
-		return (perror("builtins: cd"), free(pwd), 1);
-	set_env_var("OLDPWD", pwd, true, env);
-	free(pwd);
-	pwd =  getcwd(NULL, 0);
-	set_env_var("PWD", pwd, true, env);
-	free(pwd);
+		return (perror("builtins: cd"), 1);
+	set_pwd_vars(path, env);
 	return (0);
 }

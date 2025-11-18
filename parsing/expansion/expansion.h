@@ -23,7 +23,7 @@ void	expand_cmd(t_command *cmd, t_hashtable env);
 void	del_args(char **args);
 void	remove_quotes(char *str, t_expansion *expander);
 void	expand_assignment(t_list *assignments, t_hashtable env );
-void	is_expandable(char *arg, t_expansion *expander);
+void	is_expandable( t_expansion *expander);
 void	is_quoted(char *arg, t_expansion *expander);
 
 #endif

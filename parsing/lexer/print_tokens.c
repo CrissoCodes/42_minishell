@@ -16,11 +16,8 @@ void	print_tokens(t_token	**tokens)
 		"REDIR_OUT",
 		"APPEND",
 		"HERE_DOC",
-		"DELIMITER",
 		"L_PARENTHESES",
 		"R_PARENTHESES",
-		"UNKOWN",
-		"DOLLAR",
 		"TOK_EOF"
 	};
 	if (tokens == NULL)
