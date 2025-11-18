@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:42:07 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 15:41:22 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:01:11 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,9 +95,9 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 		waitpid(pipe_pid, &wstatus, 0);
 		exit_status = WEXITSTATUS(wstatus);
 		set_exit_status_var(exit_status, env);
-		while (wait(NULL) != -1)
-			continue ;
 		return (exit_status);
 	}
+	while (wait(NULL) != -1)
+		continue ;
 	return (0);
 }

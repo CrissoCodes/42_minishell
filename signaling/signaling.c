@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 18:33:56 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 15:09:08 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:02:13 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	reset_prompt(int signal)
 		//rl_on_new_line();
 		//rl_redisplay();
 		//ft_putendl_fd("", STDOUT_FILENO);
-		write_to_tty("\n");
+		write_to_tty("\n");//("bbb\n"); // coso
 		rl_replace_line("", 0);
 		rl_on_new_line();
 		rl_redisplay();
@@ -32,7 +32,7 @@ void	reset_prompt(int signal)
 void	cancel_heredoc(int signal)
 {
 	g_sigstat = SIG_SIGINT;
-	write_to_tty("\n");
+	write_to_tty("\n");//("ccc\n"); // coso
 }
 
 void	set_prompt_signals(void)

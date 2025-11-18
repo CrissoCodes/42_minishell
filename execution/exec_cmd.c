@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/11 23:19:17 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:02:25 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,9 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 		else if (WIFSIGNALED(wstatus))
 		{
 			exit_status = WTERMSIG(wstatus) + 128;
-			write_to_tty("\n");
+			//write_to_tty(ft_itoa(exit_status));		// REMOVE
+			if (exit_status == 128 + SIGINT || exit_status == 128 + SIGQUIT)
+				write_to_tty("\n");//("aaa\n"); //COso
 		}
 		//ft_printf("%i\n", exit_status); // REMOVE
 	}
