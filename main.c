@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 17:04:37 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 17:35:36 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	main(void)
 	init_env_with_environ(env);
 	while (1)
 	{
-		set_prompt_signals();
+		set_prompt_signals();		// Change Ctl+C to continue
 		input = rl_gets();
 		/*if (!input)
 			ft_printf("INPUT: [%s]\n", "(null)");
@@ -65,6 +65,7 @@ int	main(void)
 		// tree_interpreter(root, env);
 		// //destroy_ast(root);
 		// store_ast(NULL, env);
+		set_heredoc_signals();		// REMOVE
 		while (wait(NULL) != -1)
 			continue ;
 		//write_to_tty("new prompt\n");	// REMOVE
