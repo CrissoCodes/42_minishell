@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   here_doc_utils.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/18 13:44:22 by karlarod          #+#    #+#             */
+/*   Updated: 2025/11/18 13:44:23 by karlarod         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "here_doc.h"
 #include "expansion.h"
 #include "envctl.h"
@@ -24,16 +36,19 @@ bool	not_expandable_var(char *expanded, t_expansion *expander)
 
 bool	set_expander_values(t_expansion *expander, t_hashtable env)
 {
+	size_t	len;
+
 	expander->end_name = expander->name + 1;
 	is_valid_name(&expander->end_name);
 	if(*(expander->end_name) == '?') //&& (expander->name + 1) == expander->end_name)
 		++(expander->end_name);
 	expander->next = ft_strchr(expander->name + 1, '$');
+	len = (expander->end_name - expander->name) - 1;
 	if ((expander->name + 1) == expander->end_name)
 		expander->expand = true;
 	else
 	{
-		expander->name = ft_substr(expander->name, 1, (expander->end_name - expander->name) - 1);
+		expander->name = ft_substr(expander->name, 1, len);
 		if (expander->name == NULL)
 			return (false);
 		expander->value = lookup_env_var_value(expander->name , env);
@@ -41,7 +56,6 @@ bool	set_expander_values(t_expansion *expander, t_hashtable env)
 		expander->expand = false;
 		expander->name = NULL;
 	}
-	
 	return (true);
 }
 
@@ -51,7 +65,7 @@ bool	value_not_null( char *expanded, t_expansion *expander)
 
 	if (*expander->end_name == '\0')
 		expander->line = ft_strjoin(expanded, expander->value);
-	else// value != NULL && end_name != NULL
+	else
 	{
 		if (expander->next != NULL && expander->end_name != expander->next)
 		{
@@ -87,14 +101,16 @@ bool	value_not_null( char *expanded, t_expansion *expander)
 bool	value_null( char *expanded, t_expansion *expander)
 {
 	char	*not_expandable;
+	size_t		len;
 	
+	len = expander->next - expander->end_name;
 	if (*expander->end_name == '\0')
 		expander->line = ft_strdup(expanded);
 	else
 	{
 		if (expander->next != NULL && expander->end_name != expander->next)
 		{
-			not_expandable = ft_substr(expander->end_name, 0, expander->next - expander->end_name);
+			not_expandable = ft_substr(expander->end_name, 0, len);
 			if (not_expandable == NULL)
 				return (false);
 			expander->line = ft_strjoin(expanded, not_expandable);
@@ -131,13 +147,8 @@ bool	substitute_var_here_doc(char	**line, t_hashtable env)
 		else
 			expander.status = not_expandable_var(expanded, &expander);
 		free(expanded);
-		// if (expander.next != NULL)
-		// {
 		expanded = expander.line;
 		expander.name = expander.next;
-		// }
-		// else
-		// 	expander.name =NULL;
 	}
 	free(*line);
 	*line = expander.line;

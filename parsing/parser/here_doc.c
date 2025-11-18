@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   here_doc.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/18 13:44:28 by karlarod          #+#    #+#             */
+/*   Updated: 2025/11/18 13:44:29 by karlarod         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <readline/history.h>
@@ -11,20 +23,6 @@
 #include "ast.h"
 #include "here_doc.h"
 #include "expansion.h"
-
-//Solo identifica el final de archivo si el delimeter aparece en una
-//nueva linea sin ningun espacio
-// Con comillas no expande
-//Las comillas pueden aparecer en cualquier parte del delimeter y pueden ser simples o dobles
-//ejem "EOF" o EO"F" 'EOF'
-// Si no se cierran las comillas se queda como abierto el archivo
-
-// yo recibo [n]<<[-]delimiter
-	// here-doc 
-// delimiter
-
-// tengo que devolver un token tipo redir
-
 
 void	reading_heredoc(t_heredoc *heredoc, t_hashtable env)
 {

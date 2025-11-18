@@ -1,6 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tokens.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/18 13:37:59 by karlarod          #+#    #+#             */
+/*   Updated: 2025/11/18 13:38:00 by karlarod         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef TOKENS_H
 # define TOKENS_H
-
 
 # include <stdbool.h>
 # include <stddef.h>
@@ -9,19 +20,15 @@
 
 # include "hash.h"
 
-typedef enum	e_lex_exit_status
+typedef enum e_lex_exit_status
 {
 	LEX_OK,
 	LEX_ERR_ALLOC,
-	LEX_ERR_UNKNOWN_TOKEN,
 	LEX_ERR_UNCLOSED_QUOTE,
-	LEX_ERR_UNCLOSED_PAREN,
-	LEX_ERR_UNEXPECTED_EOF,
-	LEX_ERR_GRAMMAR
-
+	LEX_ERR_UNCLOSED_PAREN
 }	t_lex_exit_status;
 
-typedef enum	e_token_type
+typedef enum e_token_type
 {
 	TOKEN_WORD,
 	TOKEN_PIPE,
@@ -31,22 +38,18 @@ typedef enum	e_token_type
 	TOKEN_REDIR_OUT,
 	TOKEN_APPEND,
 	TOKEN_HERE_DOC,
-	TOKEN_DELIMITER,
 	TOKEN_L_PAREN,
 	TOKEN_R_PAREN,
-	TOKEN_UNKNOWN,
 	TOKEN_EOF
-
 }	t_token_type;
 
-typedef enum	e_lexer_state
+typedef enum e_lexer_state
 {
 	LEX_DEFAULT,
 	LEX_IN_SQUOTES,
 	LEX_IN_DQUOTES,
 	LEX_IN_OPERATOR,
 	LEX_IN_WORD
-
 }	t_lexer_state;
 
 typedef struct s_token
@@ -57,11 +60,7 @@ typedef struct s_token
 
 }	t_token;
 
-/* **tokens -> array of tokens fixed size allocated
- size -> total number of tokens that can hold
- count -> current number of tokens 
- pos-> current position in the line*/
-typedef struct	s_arg_lexer
+typedef struct s_arg_lexer
 {
 	t_lexer_state		state;
 	t_token				**tokens;
@@ -77,11 +76,8 @@ typedef struct	s_arg_lexer
 }	t_arg_lexer;
 
 void	tokenize_line(char	*line, t_hashtable env);
-//void	lexer_handle_error(t_arg_lexer *lexer);
-//t_token	**tokenize_line(char	*line);
 void	lexer_make_token(t_arg_lexer *lexer, t_token_type cur_token);
 void	lexer_destroy_tokens(t_token **tokens);
 void	print_tokens(t_token **tokens);
-//bool	handle_fd(t_arg_lexer *lexer);
 
 #endif
