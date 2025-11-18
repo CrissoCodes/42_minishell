@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 18:33:56 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 14:37:39 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/18 15:09:08 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,14 @@
 #include <readline/readline.h>
 #include <unistd.h>
 
+t_sigstat	g_sigstat = SIG_BASE;
+
 void	reset_prompt(int signal)
 {
 		//rl_on_new_line();
 		//rl_redisplay();
-		ft_putendl_fd("", STDOUT_FILENO);
+		//ft_putendl_fd("", STDOUT_FILENO);
+		write_to_tty("\n");
 		rl_replace_line("", 0);
 		rl_on_new_line();
 		rl_redisplay();
@@ -28,13 +31,14 @@ void	reset_prompt(int signal)
 
 void	cancel_heredoc(int signal)
 {
-	g_signal = SIG_SIGINT;
+	g_sigstat = SIG_SIGINT;
+	write_to_tty("\n");
 }
 
 void	set_prompt_signals(void)
 {
-	ft_printf("SIG_STATUS: %i\n", g_signal);
-	g_signal = SIG_BASE;
+	//ft_printf("SIG_STATUS: %i\n", g_sigstat);
+	g_sigstat = SIG_BASE;
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, reset_prompt);
 }

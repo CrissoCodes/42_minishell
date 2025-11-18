@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:42:05 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:57:56 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/18 14:59:09 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include "execution.h"
 #include "libft.h"
 #include "utilities_parser.h"
+#include "signaling.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -68,6 +69,7 @@ void	make_ast(t_token **tokens, t_hashtable env)
 	}
 	else if (parser.here_doc == true)
 	{
+		set_heredoc_signals();
 		if (search_heredoc(root, true, env) == false)
 		{
 			destroy_ast(root);
