@@ -6,12 +6,11 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:20:40 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/02 16:41:00 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:50:20 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envctl.h"
-#include "hash.h"
 #include "libft.h"
 #include <stdlib.h>
 

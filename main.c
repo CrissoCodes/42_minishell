@@ -6,24 +6,18 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/19 18:24:54 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/19 19:07:34 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokens.h"
-// #include "../parsing/ast.h"
 #include "libft.h"
-#include "execution.h"
-// #include "../execution/utils/utils.h"
 #include "envctl.h"
-#include "hash.h"
 #include "signaling.h"
-#include <stdlib.h>
 #include <stdio.h>
 #include <readline/readline.h>
 #include <readline/history.h>
 #include <sys/wait.h>
-#include <signal.h>
 #include <unistd.h>
 
 static char	*rl_gets(void)
@@ -31,7 +25,6 @@ static char	*rl_gets(void)
 	char	*line_read;
 
 	line_read = readline("$ ");
-	//line_read = readline("");
 	if (line_read && *line_read)
 		add_history(line_read);
 	return (line_read);

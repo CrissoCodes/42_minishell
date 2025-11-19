@@ -33,7 +33,7 @@ OBJS_DIR :=	./objs
 OBJS :=		$(SRCS:%.c=$(OBJS_DIR)/%.o)
 
 CC = cc
-CWARN = #-Wall -Wextra -Werror
+CWARN = -Wall -Wextra -Werror
 CINCLUDES =	-I. \
 			-I$(LIBFT_DIR) \
 			-I $(PARSING_DIR)/parser \
