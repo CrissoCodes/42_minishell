@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 05:49:54 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 21:33:43 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/19 18:13:19 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ int	exit_cmd(char **cmd_args, t_hashtable env)
 	int	n_args;
 
 	n_args = count_args(cmd_args);
-	write_to_tty("exit\n");
 	if (n_args > 2)
 	{
 		ft_putendl_fd("builtins: exit: too many arguments", STDERR_FILENO);

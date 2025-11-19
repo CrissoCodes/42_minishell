@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 21:17:24 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/19 18:24:54 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 #include <readline/history.h>
 #include <sys/wait.h>
 #include <signal.h>
+#include <unistd.h>
 
 static char	*rl_gets(void)
 {
@@ -40,6 +41,7 @@ int	main(void)
 {
 	t_hashtable	env;
 	char		*input;
+	int			exit_status;
 
 	init_env_with_environ(env);
 	while (1)
@@ -62,7 +64,9 @@ int	main(void)
 		if (g_sigstat == SIG_SIGINT) // || SIGQUIT?
 			write_to_tty("\n"); //COso);
 	}
+	exit_status = ft_atoi(lookup_env_var_value("?", env));	// I think it is impossible for the str to be null, but if it is it will cause a segfault
 	clear_env(env);
 	rl_clear_history();
-	return (EXIT_SUCCESS);
+	ft_putendl_fd("exit", STDERR_FILENO);
+	return (exit_status);
 }
