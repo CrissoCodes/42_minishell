@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 19:41:26 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 20:14:43 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/19 17:37:52 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ int	tree_interpreter(t_ast_node *node, t_hashtable env)
 		if ((node->type == AST_AND && !exit_status)
 			|| (node->type == AST_OR && exit_status))
 			return (tree_interpreter(node->right, env));
+		else
+			return (exit_status);
 	}
 	else if (node->type == AST_PARENTHESES)
 		return (tree_interpreter(node->left, env));
