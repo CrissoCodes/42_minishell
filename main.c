@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/19 19:07:34 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 04:07:53 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ int	main(void)
 	char		*input;
 	int			exit_status;
 
-	init_env_with_environ(env);
+	if (init_env_with_environ(env))
+		return (ft_putendl_fd("Abort", STDERR_FILENO), 1);
 	while (1)
 	{
 		//write_to_tty("new prompt\n");	// REMOVE
@@ -60,6 +61,6 @@ int	main(void)
 	exit_status = ft_atoi(lookup_env_var_value("?", env));	// I think it is impossible for the str to be null, but if it is it will cause a segfault
 	clear_env(env);
 	rl_clear_history();
-	ft_putendl_fd("exit", STDERR_FILENO);
+	//ft_putendl_fd("exit", STDERR_FILENO);
 	return (exit_status);
 }
