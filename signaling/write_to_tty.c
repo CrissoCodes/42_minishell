@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 02:45:02 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 02:45:02 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:59:41 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 int	write_to_tty(char *str)
 {
 	int	ttyfd;
-// IS SAFE?
+
 	ttyfd = open("/dev/tty", O_RDWR);
 	ft_putstr_fd(str, ttyfd);
 	close(ttyfd);
