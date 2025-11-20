@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 04:43:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 05:26:58 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,10 @@ static void	main_loop(t_hashtable env)
 		input = rl_gets();
 		if (!input)
 			break ;
-		if (!tokenize_line(input, env))
-		{
-			set_execution_signals();
-			tree_interpreter((t_ast_node *)(env[AST_VAR]->content), env);
-		}
+		if (tokenize_line(input, env))
+			continue ;
+		set_execution_signals();
+		tree_interpreter((t_ast_node *)(env[AST_VAR]->content), env);
 		while (wait(NULL) != -1)
 			continue ;
 		if (g_sigstat == SIG_SIGINT) // || SIGQUIT?
