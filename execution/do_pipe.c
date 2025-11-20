@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 20:42:07 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 17:01:11 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 12:15:24 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static int	redir_and_cascade(bool rigth, int pipefd[2], t_ast_node *node,
 		next_node = node->left;
 	}
 	if (dup2(oldfd, newfd) == -1)
-		return (perror("Pipe error: dup2"), close_pipe(pipefd), -1);
+		return (perror("minishell: pipe error: dup2"), close_pipe(pipefd), -1);
 	close_pipe(pipefd);
 	exit_status = tree_interpreter(next_node, env);
 	return (exit_status);
@@ -63,7 +63,7 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 
 	pipe_pid = fork();
 	if (pipe_pid == -1)
-		return (perror("Error forking"), close_pipe(pipefd), -1);
+		return (perror("minishell: forking error:"), close_pipe(pipefd), -1);
 	if (pipe_pid == 0)
 	{
 		exit_status = redir_and_cascade(rigth, pipefd, node, env);
@@ -74,15 +74,30 @@ static pid_t	set_half_pipe(bool rigth, int pipefd[2], t_ast_node *node,
 	return (pipe_pid);
 }
 
+static int	pipe_exit_status(pid_t pipe_pid, t_hashtable env)
+{
+	int	wstatus;
+	int	exit_status;
+
+	waitpid(pipe_pid, &wstatus, 0);
+	exit_status = 1;
+	if (WIFEXITED(wstatus))
+		exit_status = WEXITSTATUS(wstatus);
+	else if (WIFSIGNALED(wstatus))
+		exit_status = WTERMSIG(wstatus) + 128;
+	if (set_exit_status_var(exit_status, env))
+		perror("minishell: cannot store exit status in enviroment");
+	return (exit_status);
+}
+
 int	do_pipe(t_ast_node *node, t_hashtable env)
 {
 	int		pipefd[2];
 	pid_t	pipe_pid;
-	int		wstatus;
 	int		exit_status;
 
 	if (pipe(pipefd) == -1)
-		return (perror("Error creating the pipe"), -1);
+		return (perror("minishell: pipe error:"), -1);
 	pipe_pid = set_half_pipe(false, pipefd, node, env);
 	if (pipe_pid == -1)
 		return (1);
@@ -90,14 +105,10 @@ int	do_pipe(t_ast_node *node, t_hashtable env)
 	if (pipe_pid == -1)
 		return (1);
 	close_pipe(pipefd);
+	exit_status = 0;
 	if (!(node->root) || node->root->type != AST_PIPE)
-	{
-		waitpid(pipe_pid, &wstatus, 0);
-		exit_status = WEXITSTATUS(wstatus);
-		set_exit_status_var(exit_status, env);
-		return (exit_status);
-	}
+		exit_status = pipe_exit_status(pipe_pid, env);
 	while (wait(NULL) != -1)
 		continue ;
-	return (0);
+	return (exit_status);
 }

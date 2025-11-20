@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 07:12:35 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 12:15:12 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,31 +63,57 @@ static void	exec_wrap(t_command *cmd_info, t_hashtable env)
 	int		exit_status;
 
 	cmd_path = check_exe_path((cmd_info->arguments)[0], &exit_status, env);
+	env_arr = export_env(env);
+	if (!env_arr)
+	{
+		perror("minishell: export_env: no enviroment export array generated");
+		exit_status = exit_status || 1;
+	}
 	if (!exit_status)
 	{
-		env_arr = export_env(env);
 		set_default_signals();
 		execve(cmd_path, cmd_info->arguments, env_arr);
-		perror("Error executing the command");
-		free_arr(&env_arr);
-		free(cmd_path);
+		ft_putstr_fd((cmd_info->arguments)[0], STDERR_FILENO);
+		perror(": error executing the command");
 		exit_status = 1;
 	}
+	free_arr(&env_arr);
+	free(cmd_path);
 	clear_env(env);
 	rl_clear_history();
 	exit(exit_status);
 }
 
+static	int	exec_non_builtin(t_command *cmd_info, t_hashtable env)
+{
+	pid_t	cpid;
+	int		exit_status;
+	int		wstatus;
+
+	cpid = fork();
+	if (cpid == -1)
+		return (perror("minishell: forking error:"), -1);
+	if (cpid == 0)
+		exec_wrap(cmd_info, env);
+	waitpid(cpid, &wstatus, 0);
+	exit_status = 1;
+	if (WIFEXITED(wstatus))
+		exit_status = WEXITSTATUS(wstatus);
+	else if (WIFSIGNALED(wstatus))
+		exit_status = WTERMSIG(wstatus) + 128;
+	return (exit_status);
+}
+
 int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 {
 	t_command	*cmd_info;
-	pid_t		cpid;
 	int			exit_status;
-	int			wstatus;
 	int			stdio_bckup[2];
 
 	cmd_info = (t_command *)(cmd_node->data);
-	expand_cmd(cmd_info, env);
+	expand_cmd(cmd_info, env); // CHANGE
+	//if (expand_cmd(cmd_info, env))
+	//	return (perror("minishell: cannot process command"), set_exit_status_var(1, env), 1);
 	if (set_redirections(cmd_info->redirs, stdio_bckup))
 	{
 		set_exit_status_var(1, env);
@@ -98,25 +124,10 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)
 		exit_status = exec_builtin(cmd_info->arguments, env);
 	else
-	{
-		cpid = fork();
-		if (cpid == -1)
-			return (perror("Error forking"), -1);
-		if (cpid == 0)
-			exec_wrap(cmd_info, env);
-		//signal(SIGQUIT, sighandler_cmd);
-		//signal(SIGINT, sighandler_cmd);
-		//signal(SIGQUIT, SIG_IGN);
-		//signal(SIGINT, SIG_IGN);
-		waitpid(cpid, &wstatus, 0);
-		if (WIFEXITED(wstatus))
-			exit_status = WEXITSTATUS(wstatus);
-		else if (WIFSIGNALED(wstatus))
-			exit_status = WTERMSIG(wstatus) + 128;
-		//ft_printf("%i\n", exit_status); // REMOVE
-	}
+		exit_status = exec_non_builtin(cmd_info, env);
 	undo_redirections(stdio_bckup);
 	clear_tmp_vars(env);
-	set_exit_status_var(exit_status, env);
+	if (set_exit_status_var(exit_status, env))
+		perror("minishell: cannot store exit status in enviroment");
 	return (exit_status);
 }

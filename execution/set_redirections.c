@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 00:03:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/09 20:03:00 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 12:16:30 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	undo_redirections(int stdio_bckup[2])
 	close(stdio_bckup[0]);
 	close(stdio_bckup[1]);
 	if (err)
-		return (perror("Redirection error"), 1);
+		perror("minishell: redirection error");
 	return (0);
 }
 
@@ -37,6 +37,7 @@ static int	open_redir_file(t_redir *redir)
 {
 	int	fd;
 
+	fd = -1;
 	if (redir->type == TOKEN_REDIR_IN)
 		fd = open(redir->file, O_RDONLY);
 	else if (redir->type == TOKEN_REDIR_OUT)
@@ -58,7 +59,13 @@ static int	backup_stdio(int stdio_bckup[2])
 		stdio_bckup[1] = dup(STDOUT_FILENO);
 	}
 	if (stdio_bckup && (stdio_bckup[0] == -1 || stdio_bckup[1] == -1))
+	{
+		if (stdio_bckup[0] != -1)
+			close(stdio_bckup[0]);
+		if (stdio_bckup[1] != -1)
+			close(stdio_bckup[1]);
 		return (1);
+	}
 	return (0);
 }
 
@@ -68,7 +75,8 @@ int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
 	int		tmp_fd;
 	int		err;
 
-	backup_stdio(stdio_bckup);
+	if (backup_stdio(stdio_bckup))
+		return (perror("minishell: redirection error"), 1);
 	while (redirs_lst)
 	{
 		redir = (t_redir *)(redirs_lst->content);
@@ -79,7 +87,7 @@ int	set_redirections(t_list *redirs_lst, int stdio_bckup[2])
 			err = (tmp_fd < 0 || dup2(tmp_fd, STDOUT_FILENO) == -1);
 		if (err)
 		{
-			perror("Redirection error");
+			perror("minishell: redirection error");
 			undo_redirections(stdio_bckup);
 			return (1);
 		}

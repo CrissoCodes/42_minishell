@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:27:18 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 07:12:35 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 11:42:56 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,16 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <sys/stat.h>
+
+static char	*file_path_cpy(char *file_name)
+{
+	char	*file_path;
+
+	file_path = ft_strdup(file_name);
+	if (!file_path)
+		perror("minishell: error interpreting cmd path");
+	return (file_path);
+}
 
 static char	*path_join(char *root, char *branch)
 {
@@ -31,7 +41,7 @@ static char	*path_join(char *root, char *branch)
 	else
 		path = ft_calloc(len_root + len_branch + 2, sizeof(char));
 	if (!path)
-		return (perror("Error allocating memory"), NULL);
+		return (NULL);
 	if (len_root == 0)
 		return (path);
 	ft_strlcpy(path, root, len_root + 1);
@@ -42,7 +52,7 @@ static char	*path_join(char *root, char *branch)
 
 static int	is_exe(char *path)
 {
-	struct stat file;
+	struct stat	file;
 
 	if (access(path, X_OK))
 		return (0);
@@ -52,34 +62,41 @@ static int	is_exe(char *path)
 	return (0);
 }
 
+static char	**split_the_path(t_hashtable env)
+{
+	char	**path_var;
+
+	if (lookup_env_var_value("PATH", env))
+		path_var = strict_split(lookup_env_var_value("PATH", env), ':');
+	else
+		path_var = strict_split("", ':');
+	if (!path_var)
+		perror("minishell: error interpreting cmd path");
+	return (path_var);
+}
+
 char	*find_path(char *file_name, t_hashtable env)
 {
-	char	**path;
+	char	**path_var;
 	char	*file_path;
 	size_t	tmp;
 
 	if (ft_strchr(file_name, '/'))
-	{
-		file_path = ft_strdup(file_name);
-		if (!file_path)
-			perror("Error allocating memory");
-		return (file_path);
-	}
+		return (file_path_cpy(file_name));
+	path_var = split_the_path(env);
 	file_path = NULL;
-	path = strict_split(lookup_env_var_value("PATH", env), ':');
-	if (!path)
-		path = strict_split("", ':');
 	tmp = 0;
-	while (path && path[tmp])
+	while (path_var && path_var[tmp])
 	{
-		//ft_printf("[%s]\n", path[tmp]);				REMOVE
-		file_path = path_join(path[tmp], file_name);
-		if (is_exe(file_path))
+		file_path = path_join(path_var[tmp], file_name);
+		if (!file_path)
+			perror("minishell: error interpreting cmd path");
+		if (!file_path || is_exe(file_path))
 			break ;
 		free(file_path);
 		file_path = NULL;
 		tmp++;
 	}
-	free_arr(&path);
+	free_arr(&path_var);
 	return (file_path);
 }

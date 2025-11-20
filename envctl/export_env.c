@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 16:00:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 07:41:50 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 10:15:52 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,6 @@ static void	helper_export_select(char	**export, t_list *node, size_t *explen,
 char	**export_env(t_hashtable env)
 {
 	size_t	i;
-	t_list	*node;
 	char	**export;
 	size_t	explen;
 
@@ -103,12 +102,8 @@ char	**export_env(t_hashtable env)
 	helper_export_all(export, env[TMP_VAR], &explen);
 	i = 0;
 	while (i < HASHSIZE)
-	{
-		node = env[i];
-		helper_export_select(export, env[i], &explen, env);
-		i++;
-	}
+		helper_export_select(export, env[i++], &explen, env);
 	if (explen != (size_t) -1)
-		perror("export_env: faulty enviroment export array generated");
+		free_arr(&export);
 	return (export);
 }
