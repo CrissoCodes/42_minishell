@@ -22,6 +22,7 @@ DEPS :=	$(LIBFT_DIR)/libft.h \
 SRCS :=	main.c \
 		$(wildcard builtins/*.c) \
 		$(wildcard envctl/*.c) \
+		$(wildcard envctl/utils/*.c) \
 		$(wildcard parsing/*.c) \
 		$(wildcard parsing/*/*.c) \
 		$(wildcard execution/*.c) \
@@ -43,7 +44,6 @@ CINCLUDES =	-I. \
 			-I $(ENVCTL_DIR) \
 			-I $(BUILTINS_DIR) \
 			-I $(EXECUTION_DIR) \
-			-I $(EXECUTION_DIR)/utils \
 			-I ./signaling
 CFLAGS = $(CWARN) $(CINCLUDES) -g -fsanitize=address
 CLIBS = -L$(LIBFT_DIR) -lft -lreadline
@@ -69,6 +69,7 @@ $(OBJS_DIR):
 	@mkdir -p $(OBJS_DIR)
 	@mkdir -p $(OBJS_DIR)/builtins/
 	@mkdir -p $(OBJS_DIR)/envctl/
+	@mkdir -p $(OBJS_DIR)/envctl/utils/
 	@mkdir -p $(OBJS_DIR)/parsing/
 	@mkdir -p $(OBJS_DIR)/parsing/expansion
 	@mkdir -p $(OBJS_DIR)/parsing/lexer
@@ -81,6 +82,7 @@ clean:
 	@ echo CLEAN
 	@rm -f $(OBJS)
 	@rm -df $(OBJS_DIR)/builtins/
+	@rm -df $(OBJS_DIR)/envctl/utils/
 	@rm -df $(OBJS_DIR)/envctl/
 	@rm -df $(OBJS_DIR)/parsing/expansion
 	@rm -df $(OBJS_DIR)/parsing/lexer

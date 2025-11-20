@@ -6,47 +6,18 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 16:00:42 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/07 21:11:38 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 07:41:50 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envctl.h"
+#include "libft.h"
+#include "./utils/utils.h"
+#include <stdio.h>
 
-#include <assert.h> // REMOVE
-
-static char	*sepjoin(char const *s1, char const *s2, char sep)
-{
-	char	*new;
-	size_t	len1;
-	size_t	len2;
-	size_t	tmp;
-
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	new = ft_calloc(len1 + len2 + 1 + 1, sizeof(char));
-	if (!new)
-		return (NULL);
-	tmp = 0;
-	while (tmp < len1)
-	{
-		new[tmp] = s1[tmp];
-		tmp++;
-	}
-	new[tmp] = sep;
-	tmp = 0;
-	while (tmp < len2)
-	{
-		new[len1 + tmp + 1] = s2[tmp];
-		tmp++;
-	}
-	new[len1 + len2 + 1] = '\0';
-	return (new);
-}
-
-static size_t	get_export_len(t_hashtable env)
+static size_t	tmp_var_lst_size(t_hashtable env)
 {
 	size_t	size;
-	size_t	i;
 	t_list	*node;
 
 	size = 0;
@@ -56,6 +27,16 @@ static size_t	get_export_len(t_hashtable env)
 		size++;
 		node = node->next;
 	}
+	return (size);
+}
+
+static size_t	get_export_len(t_hashtable env)
+{
+	size_t	size;
+	size_t	i;
+	t_list	*node;
+
+	size = tmp_var_lst_size(env);
 	i = 0;
 	while (i < HASHSIZE)
 	{
@@ -73,12 +54,36 @@ static size_t	get_export_len(t_hashtable env)
 	return (size);
 }
 
-static void	helper_export(char	**export, t_list *node, size_t *explen)
+static void	helper_export_all(char	**export, t_list *node, size_t *explen)
 {
 	while (node)
 	{
-		export[(*explen)--] = sepjoin(((t_envvar *)(node->content))->name,
-				((t_envvar *)(node->content))->value, '=');	// can fail
+		export[*explen] = sepjoin(
+				((t_envvar *)(node->content))->name,
+				((t_envvar *)(node->content))->value,
+				'=');
+		if (export[*explen])
+			(*explen)--;
+		node = node->next;
+	}
+}
+
+static void	helper_export_select(char	**export, t_list *node, size_t *explen,
+	t_hashtable env)
+{
+	while (node)
+	{
+		if (((t_envvar *)(node->content))->export_env
+			&& ((t_envvar *)(node->content))->value
+			&& !lookup_tmp_var(((t_envvar *)(node->content))->name, env))
+		{
+			export[*explen] = sepjoin(
+					((t_envvar *)(node->content))->name,
+					((t_envvar *)(node->content))->value,
+					'=');
+		}
+		if (export[*explen])
+			(*explen)--;
 		node = node->next;
 	}
 }
@@ -91,24 +96,19 @@ char	**export_env(t_hashtable env)
 	size_t	explen;
 
 	explen = get_export_len(env);
-	export = (char **)ft_calloc(explen + 1, sizeof(char *));	// can fail
+	export = (char **)ft_calloc(explen + 1, sizeof(char *));
+	if (!export)
+		return (NULL);
 	export[explen--] = NULL;
-	helper_export(export, env[TMP_VAR], &explen);
+	helper_export_all(export, env[TMP_VAR], &explen);
 	i = 0;
 	while (i < HASHSIZE)
 	{
 		node = env[i];
-		while (node)
-		{
-			if (((t_envvar *)(node->content))->export_env
-				&& ((t_envvar *)(node->content))->value
-				&& !lookup_tmp_var(((t_envvar *)(node->content))->name, env))
-				export[explen--] = sepjoin(((t_envvar *)(node->content))->name,
-						((t_envvar *)(node->content))->value, '=');	// can fail
-			node = node->next;
-		}
+		helper_export_select(export, env[i], &explen, env);
 		i++;
 	}
-	assert(explen == (size_t) -1); // REMOVE
+	if (explen != (size_t) -1)
+		perror("export_env: faulty enviroment export array generated");
 	return (export);
 }

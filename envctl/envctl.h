@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 14:23:13 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 04:06:08 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 06:19:59 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void			unset_env_var(char *name, t_hashtable env);
 void			print_env(t_hashtable env, bool sorted);
 int				set_tmp_var(char *name, char *value, t_hashtable env);
 t_envvar		*lookup_tmp_var(char *name, t_hashtable env);
-void			lock_tmp_vars(t_hashtable env);
+int				lock_tmp_vars(t_hashtable env);
 void			clear_tmp_vars(t_hashtable env);
 char			**export_env(t_hashtable env);
 int				set_exit_status_var(int value, t_hashtable env);

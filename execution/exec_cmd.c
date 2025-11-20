@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/18 21:02:34 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 07:12:35 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "ast.h"
 #include "expansion.h"
 #include "envctl.h"
-#include "utils.h"
+#include "./utils/utils.h"
 #include "signaling.h"
 #include <fcntl.h>
 #include <unistd.h>

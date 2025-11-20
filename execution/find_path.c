@@ -6,12 +6,12 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:27:18 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 06:37:16 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 07:12:35 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envctl.h"
-#include "utils.h"
+#include "./utils/utils.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
