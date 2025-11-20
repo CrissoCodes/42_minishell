@@ -6,15 +6,39 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 20:37:06 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 14:47:36 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 16:38:09 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "envctl.h"
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+static int	print_export_env(t_hashtable env)
+{
+	char	**env_arr;
+	size_t	i;
+
+	env_arr = meta_export(env);
+	if (!env_arr)
+	{
+		perror(
+			"minishell: env: export_env: no enviroment export array generated");
+		return (1);
+	}
+	i = 0;
+	while (env_arr[i] != NULL)
+	{
+		ft_putendl_fd(env_arr[i], STDOUT_FILENO);
+		free(env_arr[i]);
+		i++;
+	}
+	free(env_arr);
+	return (0);
+}
 
 static bool	is_valid(char *str)
 {
@@ -72,7 +96,7 @@ int	export_cmd(char **cmd_args, t_hashtable env)
 
 	err = 0;
 	if (!*(++cmd_args))
-		return (print_env(env, true), 0);
+		return (print_export_env(env));
 	while (*cmd_args && err != 1)
 	{
 		if (!check_valid_name(*cmd_args))
