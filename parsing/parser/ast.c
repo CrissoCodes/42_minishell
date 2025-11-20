@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:42:05 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 21:08:57 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 05:21:32 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	ast_handle_error(t_ast_node *node, t_parser *parser)
 		ft_putendl_fd ("minishell: syntax error near unxpected token '||'", 2);
 }
 
-void	make_ast(t_token **tokens, t_hashtable env)
+int	make_ast(t_token **tokens, t_hashtable env)
 {
 	t_ast_node	*root;
 	t_parser	parser;
@@ -66,7 +66,7 @@ void	make_ast(t_token **tokens, t_hashtable env)
 	if (parser.status != OK)
 	{
 		ast_handle_error(root, &parser);
-		return ;
+		return (1);
 	}
 	else if (parser.here_doc == true)
 	{
@@ -74,11 +74,9 @@ void	make_ast(t_token **tokens, t_hashtable env)
 		if (search_heredoc(root, true, env) == false)
 		{
 			destroy_ast(root);
-			return ;
+			return (1);
 		}
 	}
 	store_ast(root, env);
-	set_execution_signals();
-	tree_interpreter(root, env);
-	//destroy_ast(root);
+	return (0);
 }

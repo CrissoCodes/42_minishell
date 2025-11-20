@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:07 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:44:08 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 04:39:40 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ typedef struct s_parser
 	int					indx;
 }	t_parser;
 
-void		make_ast(t_token **tokens, t_hashtable env);
+int			make_ast(t_token **tokens, t_hashtable env);
 t_ast_node	*parse_compoud_cmd( t_parser *parser);
 t_ast_node	*make_astnode(t_node_type type, t_parser *parser);
 bool		is_assigmnt(char	*str);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:37:59 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:38:00 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 04:39:25 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ typedef struct s_arg_lexer
 
 }	t_arg_lexer;
 
-void	tokenize_line(char	*line, t_hashtable env);
+int		tokenize_line(char	*line, t_hashtable env);
 void	lexer_make_token(t_arg_lexer *lexer, t_token_type cur_token);
 void	lexer_destroy_tokens(t_token **tokens);
 void	print_tokens(t_token **tokens);

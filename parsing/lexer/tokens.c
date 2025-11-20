@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokens.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:58:04 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/17 17:55:53 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 04:44:08 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "lexer_state.h"
 #include <errno.h>
 #include "ast.h"
-#include <stdio.h> 
+#include <stdio.h>
 #include <stdlib.h>
 
 void	lexer_destroy_tokens(t_token **tokens)
@@ -81,14 +81,14 @@ static void	ft_lexer(t_arg_lexer *lexer)
 		lexer->status = LEX_ERR_UNCLOSED_PAREN;
 }
 
-void	tokenize_line(char *line, t_hashtable env)
+int	tokenize_line(char *line, t_hashtable env)
 {
 	t_arg_lexer	lexer;
 
 	if (*line == '\0')
 	{
 		free(line);
-		return ;
+		return (1);
 	}
 	lexer = (t_arg_lexer){};
 	lexer_init(&lexer, line);
@@ -106,6 +106,7 @@ void	tokenize_line(char *line, t_hashtable env)
 		else if (lexer.tokens[0] == NULL)
 			lexer_destroy_tokens(lexer.tokens);
 		else
-			make_ast(lexer.tokens, env);
+			return (make_ast(lexer.tokens, env));
 	}
+	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:40 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 16:18:10 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 05:17:37 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static t_command	*init_cmd(int n, t_parser *parser)
 {
 	t_command	*cmd;
 
-	cmd = malloc(sizeof(t_command));
+	cmd = ft_calloc(1, sizeof(t_command));
 	if (cmd == NULL)
 	{
 		parser->status = ERR_ALLOC;
@@ -60,7 +60,7 @@ static t_command	*init_cmd(int n, t_parser *parser)
 		cmd->arguments = NULL;
 	else
 	{
-		cmd->arguments = malloc(sizeof (char *) * (cmd->n_args + 1));
+		cmd->arguments = ft_calloc(1, sizeof (char *) * (cmd->n_args + 1));
 		if (cmd->arguments == NULL)
 		{
 			parser->status = ERR_ALLOC;
