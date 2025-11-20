@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 21:09:57 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 06:54:38 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 15:08:51 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	main_loop(t_hashtable env)
 		tree_interpreter((t_ast_node *)(env[AST_VAR]->content), env);
 		while (wait(NULL) != -1)
 			continue ;
-		if (g_sigstat == SIG_SIGINT) // || SIGQUIT?
+		if (g_sigstat == SIG_SIGINT)
 			write_to_tty("\n");
 	}
 }
@@ -61,13 +61,17 @@ int	main(void)
 {
 	t_hashtable	env;
 	int			exit_status;
+	char		*es_str;
 
 	if (init_env_with_environ(env))
 		return (ft_putendl_fd("Abort", STDERR_FILENO), 1);
 	main_loop(env);
-	exit_status = ft_atoi(lookup_env_var_value("?", env));	// I think it is impossible for the str to be null, but if it is it will cause a segfault
+	es_str = lookup_env_var_value("?", env);
+	exit_status = 1;
+	if (es_str)
+		exit_status = ft_atoi(es_str);
 	clear_env(env);
 	rl_clear_history();
-	//ft_putendl_fd("exit", STDERR_FILENO);
 	return (exit_status);
 }
+	//ft_putendl_fd("exit", STDERR_FILENO);
