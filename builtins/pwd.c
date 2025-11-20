@@ -6,10 +6,11 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 20:19:18 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/16 20:35:45 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:02:42 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "envctl.h"
 #include "libft.h"
 #include <unistd.h>
@@ -34,9 +35,5 @@ int	pwd_cmd(char **cmd_args, t_hashtable env)
 		ft_putendl_fd(wd1, STDOUT_FILENO);
 	free(wd2);
 	return (0);
-	// Werror silencers
-	cmd_args = cmd_args;
-	cmd_args = NULL;
-	env = env;
-	env = NULL;
+	do_nothing_builtins(cmd_args, env);
 }

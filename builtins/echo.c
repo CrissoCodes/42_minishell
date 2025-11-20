@@ -6,10 +6,11 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/25 19:23:39 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/16 20:35:15 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:01:30 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "builtins.h"
 #include "envctl.h"
 #include "libft.h"
 #include <unistd.h>
@@ -60,7 +61,5 @@ int	echo_cmd(char **cmd_args, t_hashtable env)
 	if (flag_n == 0)
 		ft_putchar_fd('\n', STDOUT_FILENO);
 	return (0);
-	// Werror silencers
-	env = env;
-	env = NULL;
+	do_nothing_builtins(cmd_args, env);
 }

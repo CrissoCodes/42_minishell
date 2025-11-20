@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 18:37:04 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/20 12:15:12 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 13:47:23 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,26 @@ static	int	exec_non_builtin(t_command *cmd_info, t_hashtable env)
 	return (exit_status);
 }
 
+static int	expansion_and_setup(t_command *cmd_info, t_hashtable env,
+	int stdio_bckup[2])
+{
+	int	err;
+
+	err = 0;
+	if (expand_cmd(cmd_info, env))
+	{
+		perror("minishell: cannot process command");
+		err = 1;
+	}
+	if (err || set_redirections(cmd_info->redirs, stdio_bckup))
+	{
+		if (set_exit_status_var(1, env))
+			perror("minishell: cannot store exit status in enviroment");
+		return (1);
+	}
+	return (0);
+}
+
 int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 {
 	t_command	*cmd_info;
@@ -111,14 +131,8 @@ int	execute_command(t_ast_node *cmd_node, t_hashtable env)
 	int			stdio_bckup[2];
 
 	cmd_info = (t_command *)(cmd_node->data);
-	expand_cmd(cmd_info, env); // CHANGE
-	//if (expand_cmd(cmd_info, env))
-	//	return (perror("minishell: cannot process command"), set_exit_status_var(1, env), 1);
-	if (set_redirections(cmd_info->redirs, stdio_bckup))
-	{
-		set_exit_status_var(1, env);
+	if (expansion_and_setup(cmd_info, env, stdio_bckup))
 		return (1);
-	}
 	if (cmd_info->arguments == NULL || cmd_info->arguments[0] == NULL)
 		exit_status = 0;
 	else if (which_builtin((cmd_info->arguments)[0]) != NOT_BUILTIN)

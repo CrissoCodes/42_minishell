@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 20:45:00 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/10/16 20:35:01 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:13:00 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static char	*path_join(char *root, char *branch)
 	else
 		path = ft_calloc(len_root + len_branch + 2, sizeof(char));
 	if (!path)
-		return (perror("Error allocating memory"), NULL);
+		return (NULL);
 	if (len_root == 0)
 		return (path);
 	ft_strlcpy(path, root, len_root + 1);
@@ -53,7 +53,7 @@ static void	set_pwd_vars(char *path, t_hashtable env)
 	char	*pwd;
 
 	set_env_var("OLDPWD", lookup_env_var_value("PWD", env), true, env);
-	pwd =  getcwd(NULL, 0);
+	pwd = getcwd(NULL, 0);
 	if (!pwd)
 	{
 		perror("builtins: cd: error retrieving current directory: getcwd");
@@ -62,7 +62,8 @@ static void	set_pwd_vars(char *path, t_hashtable env)
 		else
 			pwd = path_join(lookup_env_var_value("OLDPWD", env), path);
 	}
-	set_env_var("PWD", pwd, true, env);
+	if (set_env_var("PWD", pwd, true, env) || !pwd)
+		perror("builtins: cd: error setting PWD");
 	free(pwd);
 }
 
@@ -74,7 +75,7 @@ int	cd_cmd(char **cmd_args, t_hashtable env)
 	n_args = count_args(cmd_args);
 	if (n_args > 2)
 		return (ft_putendl_fd("builtins: cd: too many arguments",
-			STDERR_FILENO), 1);
+				STDERR_FILENO), 1);
 	if (n_args < 2)
 		path = lookup_env_var_value("HOME", env);
 	else

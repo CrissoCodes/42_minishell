@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 05:49:54 by crirodr2          #+#    #+#             */
-/*   Updated: 2025/11/19 18:13:19 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 14:26:10 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static int	is_number(char *s)
 {
 	while (s && *s)
 	{
-		if (!ft_isdigit(*s) && *s != '+'  && *s != '-')
+		if (!ft_isdigit(*s) && *s != '+' && *s != '-')
 			return (0);
 		s++;
 	}
@@ -40,15 +40,16 @@ static int	is_number(char *s)
 
 int	exit_cmd(char **cmd_args, t_hashtable env)
 {
-	int	exit_status;
-	int	n_args;
+	int		exit_status;
+	int		n_args;
+	char	*es_str;
 
 	n_args = count_args(cmd_args);
+	exit_status = 1;
+	es_str = lookup_env_var_value("?", env);
 	if (n_args > 2)
-	{
-		ft_putendl_fd("builtins: exit: too many arguments", STDERR_FILENO);
-		return (1);
-	}
+		return (ft_putendl_fd("builtins: exit: too many arguments",
+				STDERR_FILENO), 1);
 	if (n_args == 2 && !is_number(cmd_args[1]))
 	{
 		ft_putendl_fd("builtins: exit: numeric argument required",
@@ -57,8 +58,8 @@ int	exit_cmd(char **cmd_args, t_hashtable env)
 	}
 	else if (n_args == 2)
 		exit_status = ft_atoi(cmd_args[1]);
-	else
-		exit_status = ft_atoi(lookup_env_var_value("?", env));	// I think it is impossible for the str to be null, but if it is it will cause a segfault
+	else if (es_str)
+		exit_status = ft_atoi(es_str);
 	rl_clear_history();
 	clear_env(env);
 	exit(exit_status);
