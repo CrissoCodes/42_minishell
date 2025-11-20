@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   parse_simple_cmd.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:40 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/20 05:17:37 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 02:03:47 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ast.h"
 #include "utilities_parser.h"
 #include "tokens.h"
+#include "envctl.h"
 #include <stdlib.h>
 #include "libft.h"
 
@@ -49,24 +50,25 @@ static t_command	*init_cmd(int n, t_parser *parser)
 {
 	t_command	*cmd;
 
-	cmd = ft_calloc(1, sizeof(t_command));
+	cmd = malloc(sizeof(t_command));
 	if (cmd == NULL)
-	{
-		parser->status = ERR_ALLOC;
-		return (NULL);
-	}
+		return (parser->status = ERR_ALLOC, NULL);
 	cmd->n_args = n;
 	if (n == 0)
 		cmd->arguments = NULL;
 	else
 	{
-		cmd->arguments = ft_calloc(1, sizeof (char *) * (cmd->n_args + 1));
+		cmd->arguments = malloc(sizeof (char *) * (cmd->n_args + 1));
 		if (cmd->arguments == NULL)
 		{
 			parser->status = ERR_ALLOC;
 			return (NULL);
 		}
-		cmd->arguments[n] = NULL;
+		while (n >= 0)
+		{
+			cmd->arguments[n] = NULL;
+			--n;
+		}
 	}
 	cmd->redirs = NULL;
 	cmd->assignments = NULL;

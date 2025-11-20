@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/18 13:44:35 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:44:36 by karlarod         ###   ########.fr       */
+/*   Created: 2025/11/20 01:57:55 by karlarod          #+#    #+#             */
+/*   Updated: 2025/11/20 01:57:56 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@
 # include "hash.h"
 # include <stdbool.h>
 
-# define  VALID_NAME "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+# define VALID_NAME "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-typedef struct	s_heredoc
+typedef struct s_heredoc
 {
 	char	*delimiter;
 	bool	expand_vars;
@@ -27,7 +27,8 @@ typedef struct	s_heredoc
 	bool	status;
 }	t_heredoc;
 
-bool	substitute_var_here_doc(char	**line, t_hashtable env);
-
+int		substitute_var_here_doc(char	**line, t_hashtable env);
+void	reading_heredoc(t_heredoc *heredoc, t_hashtable env);
+bool	ft_mkstmp(t_heredoc *heredoc);
 
 #endif

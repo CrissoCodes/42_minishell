@@ -6,7 +6,7 @@
 /*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:47 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:44:48 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 07:16:25 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,22 +35,24 @@ static t_ast_node	*parse_cmd(t_parser *parser)
 {
 	t_ast_node	*node;
 
+	node = NULL;
 	if (parser->status != OK || parser->tokens[parser->indx] == NULL)
 		return (NULL);
 	if (parser->tokens[parser->indx]->type == TOKEN_L_PAREN)
 	{
+		if (parser->tokens[parser->indx + 1]->type == TOKEN_R_PAREN)
+		{
+			parser->status = MISSING_PARENTHESES;
+			return (NULL);
+		}
 		node = make_astnode(AST_PARENTHESES, parser);
 		if (parser->status == ERR_ALLOC)
 			return (NULL);
 		node->left = parse_compoud_cmd(parser);
 		if (parser->status == ERR_ALLOC)
 			return (node);
-		else if (node->left == NULL )
-			return (parser->status = MISSING_PARENTHESES, node);
 		if (parser->tokens[parser->indx]->type == TOKEN_R_PAREN)
 			++parser->indx;
-		else
-			return (parser->status = MISSING_PARENTHESES, node);
 		node->left->root = node;
 	}
 	else
@@ -88,7 +90,6 @@ static t_ast_node	*parse_pipeline(t_parser *parser)
 
 static void	node_compound_cmd(t_ast_node *root, t_parser *parser)
 {
-	root->right = parse_pipeline(parser);
 	if (root->left == NULL || root->right == NULL)
 	{
 		if (parser->status == OK && root->type == AST_AND)
@@ -122,6 +123,7 @@ t_ast_node	*parse_compoud_cmd(t_parser *parser)
 		if (parser->status == ERR_ALLOC)
 			return (NULL);
 		root->left = left_node;
+		root->right = parse_pipeline(parser);
 		node_compound_cmd(root, parser);
 	}
 	return (root);

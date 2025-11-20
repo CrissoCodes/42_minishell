@@ -6,7 +6,7 @@
 /*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:41:00 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:41:01 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 01:50:04 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,30 @@ bool	is_assigmnt(char	*str)
 	return (false);
 }
 
+static bool	fill_assignment(t_assignment *new, t_parser *parser, bool export)
+{
+	new->export_env = export;
+	new->name = ft_strdup(parser->tokens[parser->indx]->value);
+	if (new->name == NULL)
+	{
+		parser->status = ERR_ALLOC;
+		free(new);
+		return (false);
+	}
+	new->value = ft_strchr(new->name, '=');
+	*new->value = '\0';
+	new->value = ft_strdup(new->value + 1);
+	++parser->indx;
+	if (new->value == NULL)
+	{
+		parser->status = ERR_ALLOC;
+		free(new->name);
+		free(new);
+		return (false);
+	}
+	return (true);
+}
+
 void	add_assignment(t_list **assignment, t_parser *parser, bool export)
 {
 	t_assignment	*new_assignment;
@@ -52,20 +76,8 @@ void	add_assignment(t_list **assignment, t_parser *parser, bool export)
 		parser->status = ERR_ALLOC;
 		return ;
 	}
-	new_assignment->export_env = export;
-	new_assignment->name = ft_strdup(parser->tokens[parser->indx]->value);
-	if (new_assignment->name == NULL)
-		parser->status = ERR_ALLOC;
-	new_assignment->value = ft_strchr(new_assignment->name, '=');
-	*new_assignment->value = '\0';
-	new_assignment->value = ft_strdup(new_assignment->value + 1);
-	++parser->indx;
-	if (parser->status == ERR_ALLOC || new_assignment->value == NULL)
-	{
-		parser->status = ERR_ALLOC;
-		free(new_assignment);
+	if (fill_assignment(new_assignment, parser, export) == false)
 		return ;
-	}
 	new_node = ft_lstnew(new_assignment);
 	ft_lstadd_back(assignment, new_node);
 }

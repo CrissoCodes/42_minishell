@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:37:59 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/20 04:39:25 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 13:07:22 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ typedef struct s_arg_lexer
 	size_t				count;
 	t_lex_exit_status	status;
 	bool				parenthesis;
+	int					n_parenthesis;
 
 }	t_arg_lexer;
 

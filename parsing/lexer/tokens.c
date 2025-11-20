@@ -6,7 +6,7 @@
 /*   By: crirodr2 <crirodr2@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 19:58:04 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/20 04:44:08 by crirodr2         ###   ########.fr       */
+/*   Updated: 2025/11/20 13:07:23 by crirodr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ static void	lexer_init(t_arg_lexer	*lexer, char *line)
 {
 	lexer->line = line;
 	lexer->size = 32;
+	lexer->n_parenthesis = 0;
 	lexer->tokens = malloc(32 * sizeof(t_token));
 	if (lexer->tokens == NULL)
 		lexer->status = LEX_ERR_ALLOC;
@@ -77,7 +78,8 @@ static void	ft_lexer(t_arg_lexer *lexer)
 		else
 			lexer_word_state(lexer);
 	}
-	if (lexer->status == LEX_OK && lexer->parenthesis == true)
+	if (lexer->status == LEX_OK
+		&& (lexer->parenthesis == true || lexer->n_parenthesis != 0))
 		lexer->status = LEX_ERR_UNCLOSED_PAREN;
 }
 

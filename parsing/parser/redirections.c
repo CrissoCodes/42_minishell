@@ -6,7 +6,7 @@
 /*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:44:52 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:44:53 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 02:04:37 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,6 @@ void	add_redir(t_list **redirs, t_parser *parser)
 	new_reddir->fd = parser->tokens[parser->indx]->fd;
 	++parser->indx;
 	set_file_reddir(new_reddir, parser);
-	if (parser->status == OK)
-	{
-		new_node = ft_lstnew(new_reddir);
-		ft_lstadd_back(redirs, new_node);
-	}
-	else
-		free(new_reddir);
+	new_node = ft_lstnew(new_reddir);
+	ft_lstadd_back(redirs, new_node);
 }

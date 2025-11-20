@@ -6,7 +6,7 @@
 /*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 13:35:46 by karlarod          #+#    #+#             */
-/*   Updated: 2025/11/18 13:35:47 by karlarod         ###   ########.fr       */
+/*   Updated: 2025/11/20 06:49:57 by karlarod         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,12 @@ static void	operators_one_char(t_arg_lexer *lexer)
 	else if (*lexer->start_word == '(')
 	{
 		lexer->parenthesis = true;
+		++lexer->n_parenthesis;
 		lexer_make_token(lexer, TOKEN_L_PAREN);
 	}
 	else if (*lexer->start_word == ')')
 	{
-		if (lexer->parenthesis == false)
-			lexer->status = LEX_ERR_UNCLOSED_PAREN;
+		--lexer->n_parenthesis;
 		lexer->parenthesis = false;
 		lexer_make_token(lexer, TOKEN_R_PAREN);
 	}

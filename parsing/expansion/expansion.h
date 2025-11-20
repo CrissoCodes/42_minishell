@@ -1,8 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expansion.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: karlarod <karlarod@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/20 04:15:08 by karlarod          #+#    #+#             */
+/*   Updated: 2025/11/20 06:36:20 by karlarod         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef EXPANSION_H
 # define EXPANSION_H
 
 # include "ast.h"
 
+typedef enum e_quote_t
+{
+	SINGEL,
+	DOUBLE
+}	t_quote_t;
 
 typedef struct s_expansion
 {
@@ -14,25 +31,22 @@ typedef struct s_expansion
 	char		*start_quotes;
 	char		*end_quotes;
 	bool		in_quotes;
+	t_quote_t	type;	
 	bool		expand;
-	bool		status;
+	int			status;
 }	t_expansion;
 
-
-void	expand_cmd(t_command *cmd, t_hashtable env);
+int		expand_cmd(t_command *cmd, t_hashtable env);
 void	del_args(char **args);
 void	remove_quotes(char *str, t_expansion *expander);
-void	expand_assignment(t_list *assignments, t_hashtable env );
+int		expand_assignment(t_list *assignments, t_hashtable env );
 void	is_expandable( t_expansion *expander);
 void	is_quoted(char *arg, t_expansion *expander);
+int		not_expandable_var(char *expanded, t_expansion *expander);
+int		value_not_null( char *expanded, t_expansion *expander);
+int		value_null( char *expanded, t_expansion *expander);
+int		substitute_var_cmds(char *arg, t_expansion *expander, t_hashtable env);
+int		substitute_args(t_command *cmd, int i, t_expansion *expander);
+int		count_new_args(char *new);
 
 #endif
-//  2.8.2 Exit Status for Commands
-
-// Each command has an exit status that can influence the behavior of other shell commands. The exit status of commands that are not utilities is documented in this section. The exit status of the standard utilities is documented in their respective sections.
-
-// If a command is not found, the exit status shall be 127. If the command name is found, but it is not an executable utility, the exit status shall be 126. Applications that invoke utilities without using the shell should use these exit status values to report similar errors.
-
-// If a command fails during word expansion or redirection, its exit status shall be greater than zero.
-
-// Internally, for purposes of deciding whether a command exits with a non-zero exit status, the shell shall recognize the entire status value retrieved for the command by the equivalent of the wait() function WEXITSTATUS macro (as defined in the System Interfaces volume of IEEE Std 1003.1-2001). When reporting the exit status with the special parameter '?', the shell shall report the full eight bits of exit status available. The exit status of a command that terminated because it received a signal shall be reported as greater than 128.
